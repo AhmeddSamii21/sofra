@@ -1,5 +1,5 @@
 import { Fragment as _Fragment, jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react'; // Logo update deployment trigger
 import { chefs, getChefAverageRating, getUserReviews, } from './data/chefs';
 import Header from './components/Header';
 import Footer from './components/Footer';
