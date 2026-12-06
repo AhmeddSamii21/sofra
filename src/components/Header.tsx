@@ -37,7 +37,7 @@ const Header = ({ cartCount, favoritesCount }: { cartCount?: number; favoritesCo
     <header className="header">
       <div className="header-content">
         <div className="logo">
-          <img src="/logo.svg" alt="سفرة" className="logo-image" />
+          <img src="../assets/logo.svg" alt="سفرة" className="logo-image" />
           <span className="logo-text">سفرة</span>
         </div>
         
