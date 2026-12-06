@@ -1,15 +1,11 @@
-import { useState } from 'react'
-
 interface HeroProps {
+  searchValue: string
   onSearch: (query: string) => void
 }
 
-const Hero = ({ onSearch }: HeroProps) => {
-  const [searchValue, setSearchValue] = useState('')
-
-  const handleSearch = (e: React.FormEvent) => {
+const Hero = ({ searchValue, onSearch }: HeroProps) => {
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    // The search is already handled by the onChange event
   }
 
   return (
@@ -25,6 +21,7 @@ const Hero = ({ onSearch }: HeroProps) => {
           viewBox="0 0 24 24" 
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
         >
           <path 
             d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" 
@@ -40,9 +37,9 @@ const Hero = ({ onSearch }: HeroProps) => {
           placeholder="ابحث عن طبق أو شيف..."
           value={searchValue}
           onChange={(e) => {
-            setSearchValue(e.target.value)
             onSearch(e.target.value)
           }}
+          aria-label="ابحث عن شيف أو طبق"
         />
       </form>
     </section>

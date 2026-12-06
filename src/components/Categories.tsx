@@ -1,5 +1,3 @@
-
-
 interface CategoriesProps {
   selectedCategory: string
   onSelectCategory: (category: string) => void
@@ -17,13 +15,17 @@ const categories = [
 
 const Categories = ({ selectedCategory, onSelectCategory }: CategoriesProps) => {
   const handleCategoryClick = (category: string) => {
-    if (selectedCategory === category) {
-      // If clicking the active category, reset to "الكل"
+    if (category === 'الكل') {
       onSelectCategory('الكل')
-    } else {
-      // Otherwise, select the clicked category
-      onSelectCategory(category)
+      return
     }
+
+    if (selectedCategory === category) {
+      onSelectCategory('الكل')
+      return
+    }
+
+    onSelectCategory(category)
   }
 
   return (
@@ -34,6 +36,7 @@ const Categories = ({ selectedCategory, onSelectCategory }: CategoriesProps) => 
           {categories.map((category) => (
             <button
               key={category}
+              type="button"
               className={`category-btn ${selectedCategory === category ? 'active' : ''}`}
               onClick={() => handleCategoryClick(category)}
             >

@@ -1,16 +1,22 @@
+import type { CSSProperties } from 'react';
+
 interface StarIconProps {
   className?: string;
   filled?: boolean;
+  style?: CSSProperties;
 }
 
-const StarIcon = ({ className = "w-5 h-5", filled = false }: StarIconProps) => {
+const StarIcon = ({ className = "w-5 h-5", filled = false, style }: StarIconProps) => {
   return (
     <svg 
       className={className} 
+      style={style}
       fill={filled ? "currentColor" : "none"} 
       stroke="currentColor" 
       viewBox="0 0 24 24" 
       xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
     >
       <path 
         strokeLinecap="round" 

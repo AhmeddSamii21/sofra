@@ -41,10 +41,17 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
 }
 
 main {
   flex: 1;
+  min-width: 0;
+}
+
+img,
+svg {
+  max-width: 100%;
 }
 
 /* Header Styles */
@@ -65,6 +72,8 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
 .logo {
@@ -74,12 +83,17 @@ main {
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 .nav {
   display: flex;
-  gap: 2rem;
+  gap: 1rem;
   list-style: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
 }
 
 .nav a {
@@ -87,8 +101,10 @@ main {
   text-decoration: none;
   font-weight: 500;
   transition: var(--transition);
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 6px;
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .nav a:hover {
@@ -103,6 +119,7 @@ main {
   padding: 0.5rem;
   border-radius: 50%;
   transition: var(--transition);
+  flex-shrink: 0;
 }
 
 .theme-toggle:hover {
@@ -254,11 +271,13 @@ main {
   font-weight: bold;
   margin-bottom: 0.5rem;
   color: var(--primary-color);
+  overflow-wrap: anywhere;
 }
 
 .chef-area {
   color: var(--text-light);
   margin-bottom: 1rem;
+  overflow-wrap: anywhere;
 }
 
 .chef-rating {
@@ -305,6 +324,13 @@ main {
   color: var(--text-color);
   border-top: 1px solid var(--border-color);
   padding-top: 1rem;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+.chef-delivery,
+.chef-price {
+  overflow-wrap: anywhere;
 }
 
 /* Footer Styles */
@@ -323,6 +349,7 @@ main {
 
 .footer p {
   margin-bottom: 1rem;
+  overflow-wrap: anywhere;
 }
 
 .footer-links {
@@ -330,6 +357,7 @@ main {
   justify-content: center;
   gap: 2rem;
   margin-bottom: 1rem;
+  flex-wrap: wrap;
 }
 
 .footer-links a {
@@ -342,6 +370,14 @@ main {
   color: var(--primary-color);
 }
 
+.empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
 /* Responsive Styles */
 @media (max-width: 768px) {
   .hero h1 {
@@ -350,15 +386,6 @@ main {
 
   .hero p {
     font-size: 1rem;
-  }
-
-  .nav {
-    gap: 1rem;
-  }
-
-  .nav a {
-    padding: 0.3rem 0.5rem;
-    font-size: 0.9rem;
   }
 
   .categories-grid {
@@ -376,72 +403,141 @@ main {
   }
 }
 
+@media (max-width: 600px) {
+  .header-content {
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .logo {
+    font-size: 1.7rem;
+  }
+
+  .header-content nav {
+    width: 100%;
+    order: 3;
+  }
+
+  .nav {
+    width: 100%;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .nav a {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .theme-toggle {
+    order: 2;
+  }
+}
+
 @media (max-width: 390px) {
+  .header-content {
+    padding: 0 0.75rem;
+    gap: 0.75rem;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+  }
+
+  .nav {
+    gap: 0.35rem;
+  }
+
+  .nav a {
+    padding: 0.35rem 0.45rem;
+    font-size: 0.82rem;
+  }
+
+  .theme-toggle {
+    padding: 0.35rem;
+  }
+
   .hero {
-    padding: 2rem 1rem;
+    padding: 2rem 0.75rem;
   }
 
   .hero h1 {
     font-size: 1.5rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
   }
 
   .hero p {
     font-size: 0.9rem;
+    overflow-wrap: anywhere;
   }
 
   .search-box {
     max-width: 100%;
   }
 
+  .search-input {
+    padding: 0.9rem 2.5rem 0.9rem 0.9rem;
+    font-size: 0.95rem;
+  }
+
   .categories {
-    padding: 2rem 1rem;
+    padding: 2rem 0.75rem;
+  }
+
+  .categories h2,
+  .featured-chefs h2 {
+    font-size: 1.5rem;
   }
 
   .featured-chefs {
-    padding: 2rem 1rem;
+    padding: 2rem 0.75rem;
   }
 
   .chefs-grid {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .chef-card {
-    margin-bottom: 1rem;
+    margin-bottom: 0;
   }
 
-  .nav {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-  
-  .nav a {
-    padding: 0.3rem 0.5rem;
-    font-size: 0.8rem;
+  .chef-info {
+    padding: 1rem;
   }
 
   .category-btn {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.8rem;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.82rem;
   }
-  
+
   .chef-name {
     font-size: 1.1rem;
   }
-  
-  .chef-area {
-    font-size: 0.8rem;
-  }
-  
+
+  .chef-area,
+  .chef-delivery,
+  .chef-price,
   .chef-signature {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
   }
-  
+
+  .footer {
+    padding: 1.5rem 0.75rem;
+  }
+
   .footer-links {
     flex-direction: column;
     gap: 0.5rem;
   }
-  
+
   .footer-links a {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .empty-state {
+    padding: 1.5rem 0.75rem;
+    font-size: 1rem;
   }
 }

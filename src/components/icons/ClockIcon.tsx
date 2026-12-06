@@ -1,15 +1,21 @@
+import type { CSSProperties } from 'react';
+
 interface ClockIconProps {
   className?: string;
+  style?: CSSProperties;
 }
 
-const ClockIcon = ({ className = "w-5 h-5" }: ClockIconProps) => {
+const ClockIcon = ({ className = "w-5 h-5", style }: ClockIconProps) => {
   return (
     <svg 
       className={className} 
+      style={style}
       fill="none" 
       stroke="currentColor" 
       viewBox="0 0 24 24" 
       xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      focusable="false"
     >
       <path 
         strokeLinecap="round" 
