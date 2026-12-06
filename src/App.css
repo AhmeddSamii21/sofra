@@ -1758,6 +1758,19 @@ svg {
   }
 }
 
+/* Logo Image Styles */
+.logo-image {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%);
+  transition: filter 0.3s ease;
+}
+
+[data-theme="dark"] .logo-image {
+  filter: brightness(1) saturate(100%);
+}
+
 
 /* Responsive additions for new pages */
 @media (max-width: 768px) {
