@@ -797,6 +797,37 @@ svg {
   background-color: var(--secondary-color);
 }
 
+/* Keep every SVG inside the dish modal small so the layout never stretches */
+.dish-modal svg {
+  max-width: 24px;
+  max-height: 24px;
+}
+
+.dish-favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  color: var(--text-color);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dish-favorite-btn.active {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.dish-favorite-btn svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
 /* Cart Page Styles */
 .cart-page {
   max-width: 800px;
