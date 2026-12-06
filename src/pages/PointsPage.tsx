@@ -10,8 +10,23 @@ const PointsPage: React.FC = () => {
   const [successMessage, setSuccessMessage] = useState<string>('');
 
   useEffect(() => {
-    // Set balance to 94 for demo purposes
-    setTotalPoints(94);
+    // Load balance from localStorage or set to 94 for demo purposes
+    const savedBalance = localStorage.getItem('رصيد_النقاط');
+    if (savedBalance) {
+      try {
+        const balance = parseInt(savedBalance, 10);
+        if (!isNaN(balance)) {
+          setTotalPoints(balance);
+        } else {
+          setTotalPoints(94);
+        }
+      } catch (error) {
+        console.error('Error parsing saved balance:', error);
+        setTotalPoints(94);
+      }
+    } else {
+      setTotalPoints(94);
+    }
     
     // Load redeemed rewards from localStorage with enhanced validation
     const savedRedeemed = localStorage.getItem('نقاطي');
@@ -53,6 +68,13 @@ const PointsPage: React.FC = () => {
       // Update state
       setTotalPoints(newPoints);
       setRedeemedRewards(newRedeemed);
+      
+      // Save balance to localStorage
+      try {
+        localStorage.setItem('رصيد_النقاط', newPoints.toString());
+      } catch (error) {
+        console.error('Error saving balance to localStorage:', error);
+      }
       
       // Show success message
       setSuccessMessage(`تم استبدال ${reward.name} بنجاح!`);
@@ -96,12 +118,12 @@ const PointsPage: React.FC = () => {
     <div className="points-container">
       {/* Success Message */}
       {showSuccess && (
-        <div className={`success-message ${localStorage.getItem('dark-mode') === 'true' ? 'dark-mode' : ''}`}>
+        <div className={`success-message ${document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark-mode' : ''}`}>
           {successMessage}
         </div>
       )}
       
-      <div className={`points-balance-card ${localStorage.getItem('dark-mode') === 'true' ? 'dark-mode' : ''}`}>
+      <div className={`points-balance-card ${document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark-mode' : ''}`}>
         <h2 className="balance-title">رصيدك النقاطي</h2>
         <div className="balance-amount">
           <span className="points-number">{totalPoints}</span>

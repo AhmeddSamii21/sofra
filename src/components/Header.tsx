@@ -46,6 +46,8 @@ const Header = ({ cartCount, favoritesCount }: { cartCount?: number; favoritesCo
             <li><a href="#home">الرئيسية</a></li>
             <li><a href="#chefs">الشيفات</a></li>
             <li><a href="#dishes">الأطباق</a></li>
+            <li><a href="#/contact">تواصل</a></li>
+            <li><a href="#/map">خريطة الشيفات</a></li>
             <li><a href="#/offers">عروض</a></li>
             <li>
               <a href="#/favorites" className="favorites-link">
@@ -79,6 +81,7 @@ const Header = ({ cartCount, favoritesCount }: { cartCount?: number; favoritesCo
                   <li><a href="#/points">نقاطي</a></li>
                   <li><a href="#/dish-of-the-day">طبق اليوم</a></li>
                   <li><a href="#/about">من نحن</a></li>
+                  <li><a href="#/terms">الشروط والأحكام</a></li>
                 </ul>
               </details>
             </li>

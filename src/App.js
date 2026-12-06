@@ -23,6 +23,9 @@ import PackagesPage from './packages/packages-page';
 import PointsPage from './pages/PointsPage';
 import DishOfTheDayPage from './pages/DishOfTheDayPage';
 import AboutPage from './pages/AboutPage';
+import ContactPage from './pages/ContactPage';
+import ChefsMapPage from './pages/ChefsMapPage';
+import TermsPage from './pages/TermsPage';
 import { applyPromoCode } from './utils/pricing';
 import { navigate, useHashRoute } from './router';
 import './App.css';
@@ -275,6 +278,15 @@ function App() {
         }
         if (route === '/about') {
             return _jsx(AboutPage, {});
+        }
+        if (route === '/contact') {
+            return _jsx(ContactPage, {});
+        }
+        if (route === '/map') {
+            return _jsx(ChefsMapPage, {});
+        }
+        if (route === '/terms') {
+            return _jsx(TermsPage, {});
         }
         if (route === '/checkout') {
             return (_jsx(CheckoutPage, { items: cart, nextOrderNumber: nextOrderNumber, onPlaceOrder: placeOrder, onBack: () => navigate('/cart'), promoCode: promoCode }));

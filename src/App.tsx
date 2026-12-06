@@ -29,6 +29,9 @@ import PackagesPage from './packages/packages-page'
 import PointsPage from './pages/PointsPage'
 import DishOfTheDayPage from './pages/DishOfTheDayPage'
 import AboutPage from './pages/AboutPage'
+import ContactPage from './pages/ContactPage'
+import ChefsMapPage from './pages/ChefsMapPage'
+import TermsPage from './pages/TermsPage'
 import { applyPromoCode } from './utils/pricing'
 
 import { navigate, useHashRoute } from './router'
@@ -350,6 +353,18 @@ function App() {
 
     if (route === '/about') {
       return <AboutPage />
+    }
+
+    if (route === '/contact') {
+      return <ContactPage />
+    }
+
+    if (route === '/map') {
+      return <ChefsMapPage />
+    }
+
+    if (route === '/terms') {
+      return <TermsPage />
     }
 
     if (route === '/checkout') {
