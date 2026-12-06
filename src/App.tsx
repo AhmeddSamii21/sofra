@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react' // Logo update deployment trigger
 import {
   chefs,
   getChefAverageRating,
