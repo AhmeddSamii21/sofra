@@ -1,4 +1,5 @@
 import { useRef, useState, useEffect } from 'react'
+import logo from '../assets/logo.svg'
 
 const Header = ({ cartCount, favoritesCount }: { cartCount?: number; favoritesCount?: number }) => {
   const [isDarkMode, setIsDarkMode] = useState(false)
@@ -37,7 +38,7 @@ const Header = ({ cartCount, favoritesCount }: { cartCount?: number; favoritesCo
     <header className="header">
       <div className="header-content">
         <div className="logo">
-          <img src="/logo.svg" alt="سفرة" className="logo-image" />
+          <img src={logo} alt="سفرة" className="logo-image" />
           <span className="logo-text">سفرة</span>
         </div>
         
