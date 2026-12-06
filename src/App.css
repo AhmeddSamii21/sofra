@@ -1763,12 +1763,20 @@ svg {
   width: 32px;
   height: 32px;
   object-fit: contain;
-  filter: brightness(0) saturate(100%);
   transition: filter 0.3s ease;
 }
 
-[data-theme="dark"] .logo-image {
-  filter: brightness(1) saturate(100%);
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color, #333);
 }
 
 
