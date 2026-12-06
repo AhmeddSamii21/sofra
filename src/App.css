@@ -2770,3 +2770,92 @@ svg {
     padding: 1rem;
   }
 }
+
+/* Header "more" menu */
+.nav-more {
+  position: relative;
+}
+
+.nav-more details {
+  position: relative;
+}
+
+.nav-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--text-color);
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  list-style: none;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.nav-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-more summary::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg) translateY(-2px);
+  transition: var(--transition);
+}
+
+.nav-more details[open] summary,
+.nav-more summary:hover {
+  color: var(--primary-color);
+  background-color: var(--card-bg);
+}
+
+.nav-more details[open] summary::after {
+  transform: rotate(135deg) translateY(-2px);
+}
+
+.nav-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.4rem;
+  list-style: none;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  z-index: 120;
+}
+
+.nav-menu a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .nav-more summary {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .nav-more summary {
+    padding: 0.35rem 0.45rem;
+    font-size: 0.82rem;
+  }
+
+  .nav-menu {
+    min-width: 170px;
+  }
+}

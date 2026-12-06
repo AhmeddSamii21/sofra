@@ -18,6 +18,13 @@ import CheckoutPage from './components/CheckoutPage'
 import OrdersPage from './components/OrdersPage'
 import FavoritesPage from './components/FavoritesPage'
 import OffersPage from './components/OffersPage'
+import SubscriptionsPage from './pages/SubscriptionsPage'
+import JoinChefPage from './pages/JoinChefPage'
+import ProfilePage from './pages/ProfilePage'
+import NotificationsPage from './pages/NotificationsPage'
+import ChefDashboardPage from './pages/ChefDashboardPage'
+import OrderTrackingPage from './pages/OrderTrackingPage'
+import FaqPage from './pages/FaqPage'
 import { applyPromoCode } from './utils/pricing'
 
 import { navigate, useHashRoute } from './router'
@@ -295,6 +302,34 @@ function App() {
 
     if (route === '/orders') {
       return <OrdersPage orders={orders} />
+    }
+
+    if (route === '/tracking') {
+      return <OrderTrackingPage />
+    }
+
+    if (route === '/subscriptions') {
+      return <SubscriptionsPage />
+    }
+
+    if (route === '/join-chef') {
+      return <JoinChefPage />
+    }
+
+    if (route === '/profile') {
+      return <ProfilePage />
+    }
+
+    if (route === '/notifications') {
+      return <NotificationsPage />
+    }
+
+    if (route === '/chef-dashboard') {
+      return <ChefDashboardPage />
+    }
+
+    if (route === '/faq') {
+      return <FaqPage />
     }
 
     if (route === '/checkout') {

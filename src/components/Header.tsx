@@ -1,7 +1,16 @@
-import { useState, useEffect } from 'react'
+import { useRef, useState, useEffect } from 'react'
 
 const Header = ({ cartCount, favoritesCount }: { cartCount?: number; favoritesCount?: number }) => {
   const [isDarkMode, setIsDarkMode] = useState(false)
+  const menuRef = useRef<HTMLDetailsElement>(null)
+
+  useEffect(() => {
+    const closeMenu = () => {
+      if (menuRef.current) menuRef.current.open = false
+    }
+    window.addEventListener('hashchange', closeMenu)
+    return () => window.removeEventListener('hashchange', closeMenu)
+  }, [])
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme')
@@ -58,6 +67,20 @@ const Header = ({ cartCount, favoritesCount }: { cartCount?: number; favoritesCo
                 </svg>
                 {(cartCount ?? 0) > 0 && <span className="cart-badge">{cartCount}</span>}
               </a>
+            </li>
+            <li className="nav-more">
+              <details ref={menuRef}>
+                <summary>المزيد</summary>
+                <ul className="nav-menu">
+                  <li><a href="#/profile">حسابي</a></li>
+                  <li><a href="#/tracking">تتبع الطلب</a></li>
+                  <li><a href="#/notifications">الإشعارات</a></li>
+                  <li><a href="#/subscriptions">الاشتراكات</a></li>
+                  <li><a href="#/join-chef">انضم كشيف</a></li>
+                  <li><a href="#/chef-dashboard">لوحة الشيف</a></li>
+                  <li><a href="#/faq">الأسئلة الشائعة</a></li>
+                </ul>
+              </details>
             </li>
           </ul>
         </nav>
