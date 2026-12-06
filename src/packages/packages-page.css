@@ -5,6 +5,18 @@
   min-height: 100vh;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   box-sizing: border-box;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Override any container constraints from main CSS */
+.packages-container > * {
+  max-width: none !important;
+}
+
+.packages-container .packages-grid {
+  max-width: none !important;
+  width: 100% !important;
 }
 
 @media (min-width: 1200px) {
@@ -39,7 +51,9 @@
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 2rem;
   width: 100%;
+  max-width: none !important;
   margin: 0 0 2rem;
+  box-sizing: border-box;
 }
 
 .package-card {

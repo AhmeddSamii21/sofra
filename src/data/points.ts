@@ -66,20 +66,20 @@ export const demoTransactions: PointsTransaction[] = [
 export const rewards: Reward[] = [
   {
     id: 'reward-1',
+    name: 'خصم 10 جنيه',
+    pointsRequired: 50,
+    description: 'خصم 10 جنيه من قيمة طلبك القادم'
+  },
+  {
+    id: 'reward-2',
     name: 'خصم 20 جنيه',
     pointsRequired: 100,
     description: 'خصم 20 جنيه من قيمة طلبك القادم'
   },
   {
-    id: 'reward-2',
-    name: 'خصم 50 جنيه',
-    pointsRequired: 200,
-    description: 'خصم 50 جنيه من قيمة طلبك القادم'
-  },
-  {
     id: 'reward-3',
-    name: 'توصيل مجاني لمدة شهر',
-    pointsRequired: 500,
-    description: 'توصيل مجاني على جميع الطلبات لمدة شهر كامل'
+    name: 'خصم 30 جنيه',
+    pointsRequired: 150,
+    description: 'خصم 30 جنيه من قيمة طلبك القادم'
   }
 ];

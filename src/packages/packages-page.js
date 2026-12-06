@@ -1,6 +1,8 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useState, useEffect } from 'react';
 import { packagesData } from '../data/packages';
+import './packages-page.css';
+import './packages-page.css';
 const PackagesPage = () => {
     const [selectedPackages, setSelectedPackages] = useState(new Set());
     useEffect(() => {
