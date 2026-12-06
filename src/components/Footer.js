@@ -1,0 +1,5 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+const Footer = () => {
+    return (_jsx("footer", { className: "footer", children: _jsxs("div", { className: "footer-content", children: [_jsx("p", { children: "\u00A9 \u0662\u0660\u0662\u0666. \u062C\u0645\u064A\u0639 \u0627\u0644\u062D\u0642\u0648\u0642 \u0645\u062D\u0641\u0648\u0638\u0629." }), _jsxs("div", { className: "footer-links", children: [_jsx("a", { href: "#privacy", children: "\u0633\u064A\u0627\u0633\u0629 \u0627\u0644\u062E\u0635\u0648\u0635\u064A\u0629" }), _jsx("a", { href: "#terms", children: "\u0627\u0644\u0634\u0631\u0648\u0637 \u0648\u0627\u0644\u0623\u062D\u0643\u0627\u0645" }), _jsx("a", { href: "#contact", children: "\u0627\u062A\u0635\u0644 \u0628\u0646\u0627" }), _jsx("a", { href: "#about", children: "\u0645\u0646 \u0646\u062D\u0646" })] }), _jsx("p", { children: "\u062A\u0637\u0628\u064A\u0642 - \u0648\u062C\u0628\u0627\u062A \u0645\u0646\u0632\u0644\u064A\u0629 \u0637\u0627\u0632\u062C\u0629" })] }) }));
+};
+export default Footer;
