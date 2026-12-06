@@ -1,10 +1,16 @@
 /* Packages Page Styles - Pure Arabic RTL */
 .packages-container {
   padding: 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
+  width: 100%;
   min-height: 100vh;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  box-sizing: border-box;
+}
+
+@media (min-width: 1200px) {
+  .packages-container {
+    padding: 3rem;
+  }
 }
 
 .packages-title {
@@ -30,18 +36,20 @@
 
 .packages-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 2rem;
-  margin-bottom: 2rem;
+  width: 100%;
+  margin: 0 0 2rem;
 }
 
 .package-card {
   background: white;
   border-radius: 16px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-  overflow: hidden;
+  overflow: visible;
   transition: all 0.3s ease;
   border: 1px solid #e0e0e0;
+  word-wrap: break-word;
 }
 
 .package-card:hover {
@@ -87,6 +95,7 @@
 
 .package-content {
   padding: 1.5rem;
+  box-sizing: border-box;
 }
 
 .package-dishes {
@@ -115,6 +124,8 @@
   font-size: 0.95rem;
   color: #495057;
   transition: all 0.2s ease;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .dish-item:hover {

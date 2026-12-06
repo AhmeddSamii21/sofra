@@ -22,19 +22,38 @@ const weeklyDishes: Dish[] = [
 
 export default function DishOfTheDayPage() {
   const [todayDish] = useState<Dish>(weeklyDishes[new Date().getDay()]);
-  const [timeLeft, setTimeLeft] = useState('');
+  const [timeLeft, setTimeLeft] = useState('جاري حساب الوقت...');
   const [buttonText, setButtonText] = useState('اطلب طبق اليوم');
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    const updateTimer = () => {
       const now = new Date();
       const endOfDay = new Date();
       endOfDay.setHours(23, 59, 59, 999);
       const diff = endOfDay.getTime() - now.getTime();
+      
+      if (diff <= 0) {
+        setTimeLeft('انتهى العرض');
+        return;
+      }
+      
       const hours = Math.floor(diff / (1000 * 60 * 60));
       const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      setTimeLeft(`${hours} ساعة و ${minutes} دقيقة`);
-    }, 60000);
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      
+      // Format with leading zeros for better display
+      const formattedHours = hours.toString().padStart(2, '0');
+      const formattedMinutes = minutes.toString().padStart(2, '0');
+      const formattedSeconds = seconds.toString().padStart(2, '0');
+      
+      setTimeLeft(`${formattedHours}:${formattedMinutes}:${formattedSeconds}`);
+    };
+
+    // Initial call
+    updateTimer();
+    
+    // Update every second for smooth countdown
+    const timer = setInterval(updateTimer, 1000);
 
     return () => clearInterval(timer);
   }, []);
@@ -63,13 +82,32 @@ export default function DishOfTheDayPage() {
           <span className="new-price">{todayDish.discountedPrice} جنيه</span>
         </div>
         <p className="timer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign: 'middle', marginLeft: '0.5rem'}}>
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
-          ينتهي العرض خلال: {timeLeft}
+          {timeLeft === 'انتهى العرض' ? (
+            <>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign: 'middle', marginRight: '0.5rem'}}>
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              {timeLeft}
+            </>
+          ) : (
+            <>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign: 'middle', marginRight: '0.5rem'}}>
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              الوقت المتبقي: {timeLeft}
+            </>
+          )}
         </p>
-        <button className="order-button" onClick={handleOrder}>{buttonText}</button>
+        <button 
+          className={`order-button ${timeLeft === 'انتهى العرض' ? 'disabled' : ''}`} 
+          onClick={handleOrder} 
+          disabled={timeLeft === 'انتهى العرض'}
+        >
+          {buttonText}
+        </button>
       </div>
 
       <h2 className="section-title">قائمة الأسبوع</h2>
