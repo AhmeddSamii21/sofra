@@ -6,14 +6,14 @@ interface FeaturedChefsProps {
 }
 
 const chefImages = [
-  'https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=400&h=300&fit=crop&crop=center',
-  'https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=400&h=300&fit=crop&crop=center',
-  'https://images.unsplash.com/photo-1556911220-dcaaec9b2b1b?w=400&h=300&fit=crop&crop=center',
-  'https://images.unsplash.com/photo-1565164144896-3e621ea642bc?w=400&h=300&fit=crop&crop=center',
-  'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop&crop=center',
-  'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop&crop=center',
-  'https://images.unsplash.com/photo-1565966320373-8f1ddcd73245?w=400&h=300&fit=crop&crop=center',
-  'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=300&fit=crop&crop=center'
+  'https://images.unsplash.com/photo-1653233797467-1a528819fd4f?w=400&h=300&fit=crop&crop=center',
+  'https://images.unsplash.com/photo-1572715376701-98568319fd0b?w=400&h=300&fit=crop&crop=center',
+  'https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=400&h=300&fit=crop&crop=center',
+  'https://images.unsplash.com/photo-1681270543584-8e541a1bb056?w=400&h=300&fit=crop&crop=center',
+  'https://images.unsplash.com/photo-1577219492769-b63a779fac28?w=400&h=300&fit=crop&crop=center',
+  'https://images.unsplash.com/photo-1622021142947-da7dedc7c39a?w=400&h=300&fit=crop&crop=center',
+  'https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=400&h=300&fit=crop&crop=center',
+  'https://images.unsplash.com/photo-1514986888952-8cd320577b68?w=400&h=300&fit=crop&crop=center'
 ]
 
 const FeaturedChefs = ({ chefs }: FeaturedChefsProps) => {
