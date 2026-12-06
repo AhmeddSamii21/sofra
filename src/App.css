@@ -270,6 +270,22 @@ main {
 
 .rating-stars {
   color: #ffc107;
+  display: inline-flex;
+  gap: 2px;
+}
+
+.rating-stars svg {
+  width: 16px;
+  height: 16px;
+}
+
+.chef-delivery svg,
+.chef-price svg,
+.chef-signature svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin-right: 4px;
 }
 
 .chef-delivery {
@@ -391,5 +407,41 @@ main {
 
   .chef-card {
     margin-bottom: 1rem;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .nav a {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .category-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .chef-name {
+    font-size: 1.1rem;
+  }
+  
+  .chef-area {
+    font-size: 0.8rem;
+  }
+  
+  .chef-signature {
+    font-size: 0.8rem;
+  }
+  
+  .footer-links {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .footer-links a {
+    font-size: 0.8rem;
   }
 }

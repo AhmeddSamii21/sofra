@@ -9,7 +9,7 @@ import './App.css'
 
 function App() {
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedCategory, setSelectedCategory] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('الكل')
   const [filteredChefs, setFilteredChefs] = useState(chefs)
 
   useEffect(() => {
@@ -25,8 +25,8 @@ function App() {
       )
     }
 
-    // Filter by category (for now we'll just filter by signature dish keywords)
-    if (selectedCategory) {
+    // Filter by category (skip "الكل" category)
+    if (selectedCategory && selectedCategory !== 'الكل') {
       filtered = filtered.filter(chef =>
         chef.signatureDish.includes(selectedCategory)
       )

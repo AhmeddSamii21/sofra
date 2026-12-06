@@ -6,6 +6,7 @@ interface CategoriesProps {
 }
 
 const categories = [
+  'الكل',
   'مشويات',
   'محاشي',
   'حلويات',
@@ -15,6 +16,16 @@ const categories = [
 ]
 
 const Categories = ({ selectedCategory, onSelectCategory }: CategoriesProps) => {
+  const handleCategoryClick = (category: string) => {
+    if (selectedCategory === category) {
+      // If clicking the active category, deselect it
+      onSelectCategory('')
+    } else {
+      // Otherwise, select the clicked category
+      onSelectCategory(category)
+    }
+  }
+
   return (
     <section className="categories" id="categories">
       <div className="categories-container">
@@ -24,7 +35,7 @@ const Categories = ({ selectedCategory, onSelectCategory }: CategoriesProps) => 
             <button
               key={category}
               className={`category-btn ${selectedCategory === category ? 'active' : ''}`}
-              onClick={() => onSelectCategory(category)}
+              onClick={() => handleCategoryClick(category)}
             >
               {category}
             </button>

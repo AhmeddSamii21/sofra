@@ -21,7 +21,7 @@ export const chefs: Chef[] = [
     name: "أمينة الشيف",
     area: "القاهرة",
     rating: 4.8,
-    deliveryTime: "30-45 دقيقة",
+    deliveryTime: "20-30 دقيقة",
     startingPrice: 120,
     signatureDish: "مشويات كاملة",
     dishes: [
@@ -73,7 +73,7 @@ export const chefs: Chef[] = [
     name: "فاطمة المبدعة",
     area: "أكتوبر",
     rating: 4.9,
-    deliveryTime: "20-35 دقيقة",
+    deliveryTime: "15-25 دقيقة",
     startingPrice: 150,
     signatureDish: "حلويات سورية",
     dishes: [
@@ -99,7 +99,7 @@ export const chefs: Chef[] = [
     name: "محمد الشيف",
     area: "مدينة نصر",
     rating: 4.7,
-    deliveryTime: "35-50 دقيقة",
+    deliveryTime: "30-45 دقيقة",
     startingPrice: 130,
     signatureDish: "فطار مصري",
     dishes: [
@@ -125,7 +125,7 @@ export const chefs: Chef[] = [
     name: "نورا الصحيحة",
     area: "المعادي",
     rating: 4.5,
-    deliveryTime: "30-45 دقيقة",
+    deliveryTime: "35-50 دقيقة",
     startingPrice: 110,
     signatureDish: "سلطة صحية",
     dishes: [
@@ -151,7 +151,7 @@ export const chefs: Chef[] = [
     name: "كريم المميز",
     area: "التجمع",
     rating: 4.8,
-    deliveryTime: "25-40 دقيقة",
+    deliveryTime: "20-30 دقيقة",
     startingPrice: 140,
     signatureDish: "عزوم عائلية",
     dishes: [
@@ -177,7 +177,7 @@ export const chefs: Chef[] = [
     name: "سارة الحلوة",
     area: "حلوان",
     rating: 4.6,
-    deliveryTime: "20-35 دقيقة",
+    deliveryTime: "25-40 دقيقة",
     startingPrice: 90,
     signatureDish: "حلويات مصرية",
     dishes: [
