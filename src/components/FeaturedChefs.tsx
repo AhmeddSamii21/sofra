@@ -5,6 +5,7 @@ import { ClockIcon, PinIcon, StarIcon } from './icons/index'
 
 interface FeaturedChefsProps {
   chefs: Chef[]
+  onChefClick?: (chefId: number) => void
 }
 
 const STAR_SIZE = 16
@@ -62,7 +63,7 @@ const RatingStars = ({ rating }: { rating: number }) => {
   )
 }
 
-const FeaturedChefs = ({ chefs }: FeaturedChefsProps) => {
+const FeaturedChefs = ({ chefs, onChefClick }: FeaturedChefsProps) => {
   const handleImageError = (e: SyntheticEvent<HTMLImageElement>) => {
     const img = e.currentTarget
     if (img.dataset.fallbackApplied === 'true') return
@@ -76,7 +77,7 @@ const FeaturedChefs = ({ chefs }: FeaturedChefsProps) => {
         <h2>أشهر الشيفات</h2>
         <div className="chefs-grid">
           {chefs.map((chef) => (
-            <div key={chef.id} className="chef-card">
+            <div key={chef.id} className="chef-card" style={{ cursor: 'pointer' }} onClick={() => onChefClick?.(chef.id)}>
               <img
                 className="chef-image"
                 src={chefImages[chef.id] ?? chefImageFallback}

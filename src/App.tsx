@@ -1,10 +1,16 @@
-import { useState } from 'react'
-import { chefs } from './data/chefs'
+import { useEffect, useState } from 'react'
+import { chefs, type Chef } from './data/chefs'
+import type { CartItem, Order } from './types'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Categories from './components/Categories'
 import FeaturedChefs from './components/FeaturedChefs'
+import ChefPage from './components/ChefPage'
+import CartPage from './components/CartPage'
+import CheckoutPage from './components/CheckoutPage'
+import OrdersPage from './components/OrdersPage'
+import { navigate, useHashRoute } from './router'
 import './App.css'
 
 const normalizeArabic = (value: string): string => {
@@ -39,6 +45,71 @@ const matchesCategory = (signatureDish: string, selectedCategory: string): boole
 function App() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('الكل')
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem('cart')
+      const parsed: unknown = saved ? JSON.parse(saved) : []
+      return Array.isArray(parsed) ? (parsed as CartItem[]) : []
+    } catch {
+      return []
+    }
+  })
+  const [orders, setOrders] = useState<Order[]>(() => {
+    try {
+      const saved = localStorage.getItem('طلباتي')
+      const parsed: unknown = saved ? JSON.parse(saved) : []
+      return Array.isArray(parsed) ? (parsed as Order[]) : []
+    } catch {
+      return []
+    }
+  })
+  const route = useHashRoute()
+
+  useEffect(() => {
+    localStorage.setItem('cart', JSON.stringify(cart))
+  }, [cart])
+
+  useEffect(() => {
+    localStorage.setItem('طلباتي', JSON.stringify(orders))
+  }, [orders])
+
+  const addToCart = (chefId: number, dishName: string, quantity: number) => {
+    setCart((current) => {
+      const existingItem = current.find(
+        (item) => item.chefId === chefId && item.dishName === dishName,
+      )
+      if (existingItem) {
+        return current.map((item) =>
+          item.chefId === chefId && item.dishName === dishName
+            ? { ...item, quantity: item.quantity + quantity }
+            : item,
+        )
+      }
+      return [...current, { chefId, dishName, quantity }]
+    })
+  }
+
+  const updateQuantity = (chefId: number, dishName: string, quantity: number) => {
+    setCart((current) =>
+      current.map((item) =>
+        item.chefId === chefId && item.dishName === dishName ? { ...item, quantity } : item,
+      ),
+    )
+  }
+
+  const removeItem = (chefId: number, dishName: string) => {
+    setCart((current) =>
+      current.filter((item) => !(item.chefId === chefId && item.dishName === dishName)),
+    )
+  }
+
+  const placeOrder = (order: Order) => {
+    setOrders((current) => [...current, order])
+    setCart([])
+  }
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
+  const nextOrderNumber = 1000 + orders.length + 1
 
   const normalizedQuery = normalizeArabic(searchQuery)
 
@@ -54,20 +125,61 @@ function App() {
     return matchesSearch && matchesSelectedCategory
   })
 
-  return (
-    <div className="app">
-      <Header />
-      <main>
+  const chefMatch = /^\/chef\/(\d+)$/.exec(route)
+  const chef: Chef | undefined = chefMatch
+    ? chefs.find((candidate) => candidate.id === Number(chefMatch[1]))
+    : undefined
+
+  const renderPage = () => {
+    if (route === '/cart') {
+      return (
+        <CartPage
+          items={cart}
+          onUpdateQuantity={updateQuantity}
+          onRemove={removeItem}
+          onCheckout={() => navigate('/checkout')}
+        />
+      )
+    }
+
+    if (route === '/orders') {
+      return <OrdersPage orders={orders} />
+    }
+
+    if (route === '/checkout') {
+      return (
+        <CheckoutPage
+          items={cart}
+          nextOrderNumber={nextOrderNumber}
+          onPlaceOrder={placeOrder}
+          onBack={() => navigate('/cart')}
+        />
+      )
+    }
+
+    if (chef) {
+      return <ChefPage chef={chef} onAddToCart={addToCart} />
+    }
+
+    return (
+      <>
         <Hero searchValue={searchQuery} onSearch={setSearchQuery} />
         <Categories selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
         {filteredChefs.length > 0 ? (
-          <FeaturedChefs chefs={filteredChefs} />
+          <FeaturedChefs chefs={filteredChefs} onChefClick={(id) => navigate(`/chef/${id}`)} />
         ) : (
           <section className="empty-state">
             <p>لم نجد شيفاً أو طبقاً مطابقاً لبحثك</p>
           </section>
         )}
-      </main>
+      </>
+    )
+  }
+
+  return (
+    <div className="app">
+      <Header cartCount={cartCount} />
+      <main>{renderPage()}</main>
       <Footer />
     </div>
   )

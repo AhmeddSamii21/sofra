@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-const Header = () => {
+const Header = ({ cartCount }: { cartCount?: number }) => {
   const [isDarkMode, setIsDarkMode] = useState(false)
 
   useEffect(() => {
@@ -42,6 +42,14 @@ const Header = () => {
             <li><a href="#chefs">الشيفات</a></li>
             <li><a href="#dishes">الأطباق</a></li>
             <li><a href="#offers">عروض</a></li>
+            <li>
+              <a href="#/cart" className="cart-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l1.65 2.67a2 2 0 0 0 2.65 1.33H17a2 2 0 0 0 2-1.61l1.74-8.16A2 2 0 0 0 20.4 5H6.4a2 2 0 0 0-1.94 1.74z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+                {(cartCount ?? 0) > 0 && <span className="cart-badge">{cartCount}</span>}
+              </a>
+            </li>
           </ul>
         </nav>
         
