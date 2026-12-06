@@ -163,6 +163,10 @@ svg {
   transition: var(--transition);
 }
 
+[data-theme="dark"] .search-input {
+  color: #333;
+}
+
 .search-input:focus {
   outline: none;
   background-color: white;
@@ -175,6 +179,10 @@ svg {
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-light);
+}
+
+[data-theme="dark"] .search-icon {
+  color: #666;
 }
 
 /* Categories Styles */
