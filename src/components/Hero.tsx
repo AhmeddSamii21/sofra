@@ -9,7 +9,7 @@ const Hero = ({ onSearch }: HeroProps) => {
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
-    onSearch(searchValue)
+    // The search is already handled by the onChange event
   }
 
   return (
@@ -39,7 +39,10 @@ const Hero = ({ onSearch }: HeroProps) => {
           className="search-input"
           placeholder="ابحث عن طبق أو شيف..."
           value={searchValue}
-          onChange={(e) => setSearchValue(e.target.value)}
+          onChange={(e) => {
+            setSearchValue(e.target.value)
+            onSearch(e.target.value)
+          }}
         />
       </form>
     </section>

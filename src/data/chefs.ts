@@ -125,7 +125,7 @@ export const chefs: Chef[] = [
     name: "نورا الصحيحة",
     area: "المعادي",
     rating: 4.5,
-    deliveryTime: "35-50 دقيقة",
+    deliveryTime: "15-25 دقيقة",
     startingPrice: 110,
     signatureDish: "سلطة صحية",
     dishes: [

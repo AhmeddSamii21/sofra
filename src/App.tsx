@@ -25,7 +25,7 @@ function App() {
       )
     }
 
-    // Filter by category (skip "الكل" category)
+    // Filter by category (only filter if not "الكل")
     if (selectedCategory && selectedCategory !== 'الكل') {
       filtered = filtered.filter(chef =>
         chef.signatureDish.includes(selectedCategory)

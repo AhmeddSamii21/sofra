@@ -18,8 +18,8 @@ const categories = [
 const Categories = ({ selectedCategory, onSelectCategory }: CategoriesProps) => {
   const handleCategoryClick = (category: string) => {
     if (selectedCategory === category) {
-      // If clicking the active category, deselect it
-      onSelectCategory('')
+      // If clicking the active category, reset to "الكل"
+      onSelectCategory('الكل')
     } else {
       // Otherwise, select the clicked category
       onSelectCategory(category)
