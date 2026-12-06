@@ -75,6 +75,10 @@ const Header = ({ cartCount, favoritesCount }: { cartCount?: number; favoritesCo
                   <li><a href="#/join-chef">انضم كشيف</a></li>
                   <li><a href="#/chef-dashboard">لوحة الشيف</a></li>
                   <li><a href="#/faq">الأسئلة الشائعة</a></li>
+                  <li><a href="#/packages">الباقات</a></li>
+                  <li><a href="#/points">نقاطي</a></li>
+                  <li><a href="#/dish-of-the-day">طبق اليوم</a></li>
+                  <li><a href="#/about">من نحن</a></li>
                 </ul>
               </details>
             </li>

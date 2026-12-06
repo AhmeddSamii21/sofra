@@ -25,6 +25,10 @@ import NotificationsPage from './pages/NotificationsPage'
 import ChefDashboardPage from './pages/ChefDashboardPage'
 import OrderTrackingPage from './pages/OrderTrackingPage'
 import FaqPage from './pages/FaqPage'
+import PackagesPage from './packages/packages-page'
+import PointsPage from './pages/PointsPage'
+import DishOfTheDayPage from './pages/DishOfTheDayPage'
+import AboutPage from './pages/AboutPage'
 import { applyPromoCode } from './utils/pricing'
 
 import { navigate, useHashRoute } from './router'
@@ -330,6 +334,22 @@ function App() {
 
     if (route === '/faq') {
       return <FaqPage />
+    }
+
+    if (route === '/packages') {
+      return <PackagesPage />
+    }
+
+    if (route === '/points') {
+      return <PointsPage />
+    }
+
+    if (route === '/dish-of-the-day') {
+      return <DishOfTheDayPage />
+    }
+
+    if (route === '/about') {
+      return <AboutPage />
     }
 
     if (route === '/checkout') {

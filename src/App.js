@@ -19,6 +19,10 @@ import NotificationsPage from './pages/NotificationsPage';
 import ChefDashboardPage from './pages/ChefDashboardPage';
 import OrderTrackingPage from './pages/OrderTrackingPage';
 import FaqPage from './pages/FaqPage';
+import PackagesPage from './packages/packages-page';
+import PointsPage from './pages/PointsPage';
+import DishOfTheDayPage from './pages/DishOfTheDayPage';
+import AboutPage from './pages/AboutPage';
 import { applyPromoCode } from './utils/pricing';
 import { navigate, useHashRoute } from './router';
 import './App.css';
@@ -259,6 +263,18 @@ function App() {
         }
         if (route === '/faq') {
             return _jsx(FaqPage, {});
+        }
+        if (route === '/packages') {
+            return _jsx(PackagesPage, {});
+        }
+        if (route === '/points') {
+            return _jsx(PointsPage, {});
+        }
+        if (route === '/dish-of-the-day') {
+            return _jsx(DishOfTheDayPage, {});
+        }
+        if (route === '/about') {
+            return _jsx(AboutPage, {});
         }
         if (route === '/checkout') {
             return (_jsx(CheckoutPage, { items: cart, nextOrderNumber: nextOrderNumber, onPlaceOrder: placeOrder, onBack: () => navigate('/cart'), promoCode: promoCode }));
