@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { chefs } from '../data/chefs'
+import { calculatePricing } from '../utils/pricing'
 import type { CartItem, Order, OrderItem } from '../types'
 
 interface CheckoutPageProps {
@@ -8,11 +9,18 @@ interface CheckoutPageProps {
   nextOrderNumber: number
   onPlaceOrder: (order: Order) => void
   onBack: () => void
+  promoCode: string | null
 }
 
 const PHONE_REGEX = /^01\d{9}$/
 
-const CheckoutPage = ({ items, nextOrderNumber, onPlaceOrder, onBack }: CheckoutPageProps) => {
+const CheckoutPage = ({
+  items,
+  nextOrderNumber,
+  onPlaceOrder,
+  onBack,
+  promoCode,
+}: CheckoutPageProps) => {
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
@@ -23,6 +31,14 @@ const CheckoutPage = ({ items, nextOrderNumber, onPlaceOrder, onBack }: Checkout
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null)
 
   const deliverySlot = `${deliveryDay} - ${deliveryTime}`
+
+  const subtotal = items.reduce((sum, item) => {
+    const chef = chefs.find((c) => c.id === item.chefId)
+    const dish = chef?.dishes.find((d) => d.name === item.dishName)
+    return sum + (dish?.price ?? 0) * item.quantity
+  }, 0)
+
+  const pricing = calculatePricing(subtotal, promoCode)
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -51,6 +67,8 @@ const CheckoutPage = ({ items, nextOrderNumber, onPlaceOrder, onBack }: Checkout
       deliverySlot,
       status: 'قيد التحضير',
       createdAt: new Date().toISOString(),
+      total: pricing.total,
+      discount: pricing.discount,
     }
     onPlaceOrder(order)
     setPlacedOrder(order)
@@ -70,6 +88,30 @@ const CheckoutPage = ({ items, nextOrderNumber, onPlaceOrder, onBack }: Checkout
   return (
     <section className="checkout-page">
       <h2 className="checkout-title">إتمام الشراء</h2>
+      <aside className="cart-summary checkout-summary">
+        <h3 className="checkout-summary-title">ملخص الطلب</h3>
+        <ul className="checkout-summary-items">
+          {items.map((item) => {
+            const chef = chefs.find((c) => c.id === item.chefId)
+            const dish = chef?.dishes.find((d) => d.name === item.dishName)
+            const lineTotal = (dish?.price ?? 0) * item.quantity
+            return (
+              <li key={`${item.chefId}-${item.dishName}`} className="checkout-summary-item">
+                <span className="checkout-summary-name">
+                  {item.dishName} × {item.quantity}
+                </span>
+                <span className="checkout-summary-price">{lineTotal} جنيه</span>
+              </li>
+            )
+          })}
+        </ul>
+        <p className="cart-subtotal">المجموع الفرعي: {pricing.subtotal} جنيه</p>
+        {pricing.discount > 0 && (
+          <p className="cart-discount">خصم الكود {promoCode}: -{pricing.discount} جنيه</p>
+        )}
+        <p className="cart-fee">رسوم التوصيل: {pricing.deliveryFee} جنيه</p>
+        <p className="cart-total">الإجمالي: {pricing.total} جنيه</p>
+      </aside>
       <form className="checkout-form" onSubmit={handleSubmit}>
         <div className="form-group">
           <label className="form-label" htmlFor="customerName">

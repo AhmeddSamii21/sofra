@@ -1,4 +1,8 @@
+import { useState } from 'react'
+import type { FormEvent, SyntheticEvent } from 'react'
 import { chefs } from '../data/chefs'
+import { chefImageFallback } from '../data/chefImages'
+import { calculatePricing } from '../utils/pricing'
 import type { CartItem } from '../types'
 
 interface CartPageProps {
@@ -6,11 +10,23 @@ interface CartPageProps {
   onUpdateQuantity: (chefId: number, dishName: string, quantity: number) => void
   onRemove: (chefId: number, dishName: string) => void
   onCheckout: () => void
+  promoCode: string | null
+  onApplyPromo: (code: string) => string | null
+  onClearPromo: () => void
 }
 
-const DELIVERY_FEE = 20
+const CartPage = ({
+  items,
+  onUpdateQuantity,
+  onRemove,
+  onCheckout,
+  promoCode,
+  onApplyPromo,
+  onClearPromo,
+}: CartPageProps) => {
+  const [promoInput, setPromoInput] = useState('')
+  const [promoError, setPromoError] = useState('')
 
-const CartPage = ({ items, onUpdateQuantity, onRemove, onCheckout }: CartPageProps) => {
   if (items.length === 0) {
     return (
       <section className="cart-page">
@@ -26,12 +42,51 @@ const CartPage = ({ items, onUpdateQuantity, onRemove, onCheckout }: CartPagePro
     return sum + (dish?.price ?? 0) * item.quantity
   }, 0)
 
-  const deliveryFee = DELIVERY_FEE
-  const total = subtotal + deliveryFee
+  const pricing = calculatePricing(subtotal, promoCode)
+
+  const handleApplyPromo = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const error = onApplyPromo(promoInput)
+    if (error) {
+      setPromoError(error)
+      return
+    }
+    setPromoError('')
+    setPromoInput('')
+  }
+
+  const handleImageError = (e: SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget
+    if (img.dataset.fallbackApplied === 'true') return
+    img.dataset.fallbackApplied = 'true'
+    img.src = chefImageFallback
+  }
 
   return (
     <section className="cart-page">
       <h2 className="cart-title">سلة التسوق</h2>
+      <form className="promo-box" onSubmit={handleApplyPromo}>
+        <input
+          type="text"
+          className="promo-input"
+          value={promoInput}
+          onChange={(e) => setPromoInput(e.target.value)}
+          placeholder="أدخل كود الخصم"
+          aria-label="كود الخصم"
+        />
+        <button type="submit" className="promo-btn">
+          تطبيق
+        </button>
+      </form>
+      {promoError && <p className="promo-error">{promoError}</p>}
+      {promoCode && (
+        <p className="promo-applied">
+          تم تطبيق الكود {promoCode}{' '}
+          <button type="button" className="promo-clear" onClick={onClearPromo}>
+            إزالة الكود
+          </button>
+        </p>
+      )}
       <div className="cart-items">
         {items.map((item) => {
           const chef = chefs.find((c) => c.id === item.chefId)
@@ -40,6 +95,12 @@ const CartPage = ({ items, onUpdateQuantity, onRemove, onCheckout }: CartPagePro
           const lineTotal = price * item.quantity
           return (
             <div key={`${item.chefId}-${item.dishName}`} className="cart-item">
+              <img
+                className="cart-item-photo"
+                src={dish?.photo ?? chefImageFallback}
+                alt={item.dishName}
+                onError={handleImageError}
+              />
               <div className="cart-item-info">
                 <p className="cart-item-name">{item.dishName}</p>
                 <p className="cart-item-chef">{chef?.name ?? ''}</p>
@@ -77,9 +138,12 @@ const CartPage = ({ items, onUpdateQuantity, onRemove, onCheckout }: CartPagePro
         })}
       </div>
       <aside className="cart-summary">
-        <p className="cart-subtotal">المجموع الفرعي: {subtotal} جنيه</p>
-        <p className="cart-fee">رسوم التوصيل: {deliveryFee} جنيه</p>
-        <p className="cart-total">الإجمالي: {total} جنيه</p>
+        <p className="cart-subtotal">المجموع الفرعي: {pricing.subtotal} جنيه</p>
+        {pricing.discount > 0 && (
+          <p className="cart-discount">خصم الكود {promoCode}: -{pricing.discount} جنيه</p>
+        )}
+        <p className="cart-fee">رسوم التوصيل: {pricing.deliveryFee} جنيه</p>
+        <p className="cart-total">الإجمالي: {pricing.total} جنيه</p>
         <button type="button" className="cart-actions" onClick={onCheckout}>
           إتمام الشراء
         </button>

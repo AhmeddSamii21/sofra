@@ -22,4 +22,26 @@ export interface Order {
   deliverySlot: string
   status: string
   createdAt: string
+  total?: number
+  discount?: number
+}
+
+export interface FavoriteDish {
+  chefId: number
+  dishName: string
+}
+
+export interface FavoritesState {
+  chefIds: number[]
+  dishes: FavoriteDish[]
+}
+
+export interface Notification {
+  id: string
+  title: string
+  message: string
+  type: 'orders' | 'offers' | 'chefs'
+  time: string
+  read: boolean
+  createdAt: string
 }

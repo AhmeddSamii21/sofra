@@ -1,10 +1,27 @@
 import type { Order } from '../types'
+import { DELIVERY_FEE } from '../utils/pricing'
 
 interface OrdersPageProps {
   orders: Order[]
 }
 
 const OrdersPage = ({ orders }: OrdersPageProps) => {
+  const formatOrderDate = (createdAt: string) => {
+    const date = new Date(createdAt)
+    if (Number.isNaN(date.getTime())) return ''
+    return new Intl.DateTimeFormat('ar-EG', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(date)
+  }
+
+  const getOrderSubtotal = (order: Order) =>
+    order.items.reduce((sum, item) => sum + item.price * item.quantity, 0)
+
+  const getOrderTotal = (order: Order) =>
+    typeof order.total === 'number' ? order.total : getOrderSubtotal(order) + DELIVERY_FEE
+
   return (
     <section className="orders-page">
       <h2 className="orders-title">طلباتي</h2>
@@ -25,6 +42,9 @@ const OrdersPage = ({ orders }: OrdersPageProps) => {
                   </li>
                 ))}
               </ul>
+              <p className="order-date">التاريخ: {formatOrderDate(order.createdAt)}</p>
+              <p className="order-address">العنوان: {order.address}</p>
+              <p className="order-total">الإجمالي: {getOrderTotal(order)} جنيه</p>
             </div>
           ))}
         </div>

@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react'
-import { chefs, type Chef } from './data/chefs'
-import type { CartItem, Order } from './types'
+import {
+  chefs,
+  getChefAverageRating,
+  getUserReviews,
+  type Chef,
+  type ChefReview,
+} from './data/chefs'
+import type { CartItem, Order, FavoritesState } from './types'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
@@ -10,6 +16,10 @@ import ChefPage from './components/ChefPage'
 import CartPage from './components/CartPage'
 import CheckoutPage from './components/CheckoutPage'
 import OrdersPage from './components/OrdersPage'
+import FavoritesPage from './components/FavoritesPage'
+import OffersPage from './components/OffersPage'
+import { applyPromoCode } from './utils/pricing'
+
 import { navigate, useHashRoute } from './router'
 import './App.css'
 
@@ -42,9 +52,41 @@ const matchesCategory = (signatureDish: string, selectedCategory: string): boole
   return keywords.some((keyword) => normalizedDish.includes(normalizeArabic(keyword)))
 }
 
+const getDeliveryMinutes = (deliveryTime: string): number => {
+  const numbers = deliveryTime.match(/\d+/g)?.map((number) => Number(number)) ?? []
+  return numbers.length > 0 ? numbers[0] : 0
+}
+
+const loadFavorites = (): FavoritesState => {
+  try {
+    const saved = localStorage.getItem('favorites')
+    const parsed: unknown = saved ? JSON.parse(saved) : null
+    if (
+      parsed &&
+      typeof parsed === 'object' &&
+      !Array.isArray(parsed) &&
+      Array.isArray((parsed as FavoritesState).chefIds) &&
+      Array.isArray((parsed as FavoritesState).dishes)
+    ) {
+      const state = parsed as FavoritesState
+      return {
+        chefIds: state.chefIds.filter((id) => typeof id === 'number'),
+        dishes: state.dishes.filter(
+          (dish) => typeof dish?.chefId === 'number' && typeof dish?.dishName === 'string',
+        ),
+      }
+    }
+  } catch {
+    // ignore corrupted storage
+  }
+  return { chefIds: [], dishes: [] }
+}
+
 function App() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('الكل')
+  const [areaFilter, setAreaFilter] = useState('الكل')
+  const [sortBy, setSortBy] = useState('none')
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('cart')
@@ -63,6 +105,15 @@ function App() {
       return []
     }
   })
+  const [favorites, setFavorites] = useState<FavoritesState>(loadFavorites)
+  const [promoCode, setPromoCode] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem('promoCode')
+    } catch {
+      return null
+    }
+  })
+  const [reviewsVersion, setReviewsVersion] = useState(0)
   const route = useHashRoute()
 
   useEffect(() => {
@@ -72,6 +123,18 @@ function App() {
   useEffect(() => {
     localStorage.setItem('طلباتي', JSON.stringify(orders))
   }, [orders])
+
+  useEffect(() => {
+    localStorage.setItem('favorites', JSON.stringify(favorites))
+  }, [favorites])
+
+  useEffect(() => {
+    if (promoCode) {
+      localStorage.setItem('promoCode', promoCode)
+    } else {
+      localStorage.removeItem('promoCode')
+    }
+  }, [promoCode])
 
   const addToCart = (chefId: number, dishName: string, quantity: number) => {
     setCart((current) => {
@@ -106,24 +169,94 @@ function App() {
   const placeOrder = (order: Order) => {
     setOrders((current) => [...current, order])
     setCart([])
+    setPromoCode(null)
   }
 
+  const addUserReview = (chefId: number, author: string, rating: number, comment: string) => {
+    const allReviews = getUserReviews()
+    const key = String(chefId)
+    const review: ChefReview = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      author,
+      rating,
+      comment,
+      createdAt: new Date().toISOString(),
+    }
+    const next = { ...allReviews, [key]: [...(allReviews[key] ?? []), review] }
+    try {
+      localStorage.setItem('reviews', JSON.stringify(next))
+    } catch {
+      // ignore storage failures
+    }
+    setReviewsVersion((version) => version + 1)
+  }
+
+  const handleApplyPromo = (code: string): string | null => {
+    const applied = applyPromoCode(code)
+    if (!applied) return 'الكود غير صحيح'
+    setPromoCode(applied)
+    return null
+  }
+
+  const toggleFavoriteChef = (chefId: number) => {
+    setFavorites((current) => {
+      const exists = current.chefIds.includes(chefId)
+      return {
+        chefIds: exists
+          ? current.chefIds.filter((id) => id !== chefId)
+          : [...current.chefIds, chefId],
+        dishes: current.dishes,
+      }
+    })
+  }
+
+  const toggleFavoriteDish = (chefId: number, dishName: string) => {
+    setFavorites((current) => {
+      const exists = current.dishes.some(
+        (dish) => dish.chefId === chefId && dish.dishName === dishName,
+      )
+      const dishes = exists
+        ? current.dishes.filter((dish) => !(dish.chefId === chefId && dish.dishName === dishName))
+        : [...current.dishes, { chefId, dishName }]
+      return { chefIds: current.chefIds, dishes }
+    })
+  }
+
+  
+
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
+  const favoritesCount = favorites.chefIds.length + favorites.dishes.length
   const nextOrderNumber = 1000 + orders.length + 1
 
   const normalizedQuery = normalizeArabic(searchQuery)
 
-  const filteredChefs = chefs.filter((chef) => {
-    const matchesSearch =
-      normalizedQuery.length === 0 ||
-      normalizeArabic(chef.name).includes(normalizedQuery) ||
-      normalizeArabic(chef.signatureDish).includes(normalizedQuery) ||
-      chef.dishes.some((dish) => normalizeArabic(dish.name).includes(normalizedQuery))
+  const filteredChefs = chefs
+    .filter((chef) => {
+      const matchesSearch =
+        normalizedQuery.length === 0 ||
+        normalizeArabic(chef.name).includes(normalizedQuery) ||
+        normalizeArabic(chef.signatureDish).includes(normalizedQuery) ||
+        chef.dishes.some((dish) => normalizeArabic(dish.name).includes(normalizedQuery))
 
-    const matchesSelectedCategory = matchesCategory(chef.signatureDish, selectedCategory)
+      const matchesSelectedCategory = matchesCategory(chef.signatureDish, selectedCategory)
+      const matchesSelectedArea = areaFilter === 'الكل' || chef.area === areaFilter
 
-    return matchesSearch && matchesSelectedCategory
-  })
+      return matchesSearch && matchesSelectedCategory && matchesSelectedArea
+    })
+    .sort((a, b) => {
+      if (sortBy === 'rating') {
+        return getChefAverageRating(b) - getChefAverageRating(a)
+      }
+      if (sortBy === 'price') {
+        return a.startingPrice - b.startingPrice
+      }
+      if (sortBy === 'delivery') {
+        return getDeliveryMinutes(a.deliveryTime) - getDeliveryMinutes(b.deliveryTime)
+      }
+      return 0
+    })
+
+  const areas = Array.from(new Set(chefs.map((chef) => chef.area)))
 
   const chefMatch = /^\/chef\/(\d+)$/.exec(route)
   const chef: Chef | undefined = chefMatch
@@ -131,6 +264,21 @@ function App() {
     : undefined
 
   const renderPage = () => {
+    if (route === '/favorites') {
+      return (
+        <FavoritesPage
+          favorites={favorites}
+          onRemoveChef={toggleFavoriteChef}
+          onRemoveDish={toggleFavoriteDish}
+          onChefClick={(id) => navigate(`/chef/${id}`)}
+        />
+      )
+    }
+
+    if (route === '/offers') {
+      return <OffersPage onApplyPromo={handleApplyPromo} />
+    }
+
     if (route === '/cart') {
       return (
         <CartPage
@@ -138,6 +286,9 @@ function App() {
           onUpdateQuantity={updateQuantity}
           onRemove={removeItem}
           onCheckout={() => navigate('/checkout')}
+          promoCode={promoCode}
+          onApplyPromo={handleApplyPromo}
+          onClearPromo={() => setPromoCode(null)}
         />
       )
     }
@@ -153,20 +304,69 @@ function App() {
           nextOrderNumber={nextOrderNumber}
           onPlaceOrder={placeOrder}
           onBack={() => navigate('/cart')}
+          promoCode={promoCode}
         />
       )
     }
 
     if (chef) {
-      return <ChefPage chef={chef} onAddToCart={addToCart} />
+      return (
+        <ChefPage
+          key={`chef-${chef.id}-${reviewsVersion}`}
+          chef={chef}
+          onAddToCart={addToCart}
+          favorites={favorites}
+          onToggleFavoriteChef={toggleFavoriteChef}
+          onToggleFavoriteDish={toggleFavoriteDish}
+          onAddUserReview={addUserReview}
+        />
+      )
     }
 
     return (
       <>
         <Hero searchValue={searchQuery} onSearch={setSearchQuery} />
         <Categories selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
+        <div className="home-filters">
+          <label className="filter-field">
+            <span className="filter-label">المنطقة</span>
+            <select
+              className="filter-select"
+              value={areaFilter}
+              onChange={(event) => setAreaFilter(event.target.value)}
+              aria-label="المنطقة"
+            >
+              <option value="الكل">كل المناطق</option>
+              {areas.map((area) => (
+                <option key={area} value={area}>
+                  {area}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="filter-field">
+            <span className="filter-label">الترتيب</span>
+            <select
+              className="filter-select"
+              value={sortBy}
+              onChange={(event) => setSortBy(event.target.value)}
+              aria-label="ترتيب النتائج"
+            >
+              <option value="none">الترتيب الافتراضي</option>
+              <option value="rating">الأعلى تقييماً</option>
+              <option value="price">الأقل سعراً</option>
+              <option value="delivery">الأسرع توصيلاً</option>
+            </select>
+          </label>
+        </div>
         {filteredChefs.length > 0 ? (
-          <FeaturedChefs chefs={filteredChefs} onChefClick={(id) => navigate(`/chef/${id}`)} />
+          <FeaturedChefs
+            chefs={filteredChefs}
+            favorites={favorites}
+            onChefClick={(id) => navigate(`/chef/${id}`)}
+            onToggleFavoriteChef={toggleFavoriteChef}
+            onToggleFavoriteDish={toggleFavoriteDish}
+          />
         ) : (
           <section className="empty-state">
             <p>لم نجد شيفاً أو طبقاً مطابقاً لبحثك</p>
@@ -178,7 +378,7 @@ function App() {
 
   return (
     <div className="app">
-      <Header cartCount={cartCount} />
+      <Header cartCount={cartCount} favoritesCount={favoritesCount} />
       <main>{renderPage()}</main>
       <Footer />
     </div>

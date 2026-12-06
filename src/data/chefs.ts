@@ -6,6 +6,14 @@ export interface Dish {
   photo: string;
 }
 
+export interface ChefReview {
+  id: string;
+  author: string;
+  rating: number;
+  comment: string;
+  createdAt: string;
+}
+
 export interface Chef {
   id: number;
   name: string;
@@ -15,8 +23,42 @@ export interface Chef {
   startingPrice: number;
   signatureDish: string;
   bio: string;
+  reviews: ChefReview[];
   dishes: Dish[];
 }
+
+const REVIEWS_STORAGE_KEY = 'reviews'
+
+export const getUserReviews = (): Record<string, ChefReview[]> => {
+  try {
+    const saved = localStorage.getItem(REVIEWS_STORAGE_KEY)
+    const parsed: unknown = saved ? JSON.parse(saved) : {}
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      const result: Record<string, ChefReview[]> = {}
+      for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
+        if (Array.isArray(value)) {
+          result[key] = value as ChefReview[]
+        }
+      }
+      return result
+    }
+  } catch {
+    // ignore corrupted storage
+  }
+  return {}
+}
+
+export const getChefReviews = (chef: Chef): ChefReview[] => [
+  ...chef.reviews,
+  ...(getUserReviews()[String(chef.id)] ?? []),
+]
+
+export const getChefAverageRating = (chef: Chef): number => {
+  const reviews = getChefReviews(chef)
+  if (reviews.length === 0) return chef.rating
+  const total = reviews.reduce((sum, review) => sum + (Number(review?.rating) || 0), 0)
+  return total / reviews.length
+};
 
 export const chefs: Chef[] = [
   {
@@ -28,6 +70,29 @@ export const chefs: Chef[] = [
     startingPrice: 120,
     signatureDish: "مشويات كاملة",
     bio: "أمينة طاهية تاريخية تشتهر بمشويات الأصالة واللحوم الطازجة",
+    reviews: [
+      {
+        id: "r1",
+        author: "محمد علي",
+        rating: 5,
+        comment: "مشويات لا تُنسى، اللحوم الطازجة والنكهة أصيلة وشرقية",
+        createdAt: "2026-11-18T10:30:00.000Z",
+      },
+      {
+        id: "r2",
+        author: "سارة هندي",
+        rating: 4,
+        comment: "تجربة رائعة، التوصيل كان خلال خمس عشرة دقيقة",
+        createdAt: "2026-12-01T18:15:00.000Z",
+      },
+      {
+        id: "r3",
+        author: "أحمد رمزي",
+        rating: 5,
+        comment: "الكبدة المشوية بهذه الصلصة الفواكهية مذهلة حقا",
+        createdAt: "2026-12-04T20:05:00.000Z",
+      },
+    ],
     dishes: [
       {
         name: "مشويات كاملة",
@@ -44,10 +109,10 @@ export const chefs: Chef[] = [
         photo: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=600&h=400&q=80"
       },
       {
-        name: "مشروح بالأرز",
+        name: "مشويات بالأرز",
         price: 150,
-        description: "مشروح مع أرز بري وصوص الطماطم",
-        ingredients: ["مشروح", "أرز بري", "طماطم", "بهارات"],
+        description: "مشوي مع أرز بري وصوص الطماطم",
+        ingredients: ["مشوي", "أرز بري", "طماطم", "بهارات"],
         photo: "https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=600&h=400&q=80"
       },
       {
@@ -75,6 +140,22 @@ export const chefs: Chef[] = [
     startingPrice: 100,
     signatureDish: "محشي دجاج",
     bio: "أحمد شيف متخصص في أطباق الدجاج التقليدية والتراث الشرقي",
+    reviews: [
+      {
+        id: "r1",
+        author: "فاطمة نصر",
+        rating: 5,
+        comment: "المحشي مثالي لعشاء العائلة، الأرز والبقدونس والدجاج مميزون",
+        createdAt: "2026-11-22T12:00:00.000Z",
+      },
+      {
+        id: "r2",
+        author: "خالد منصور",
+        rating: 4,
+        comment: "نكهة تاريخية حقيقية، لكن التوصيل أطول قليلا من المعتاد",
+        createdAt: "2026-12-02T09:40:00.000Z",
+      },
+    ],
     dishes: [
       {
         name: "محشي دجاج",
@@ -122,6 +203,22 @@ export const chefs: Chef[] = [
     startingPrice: 150,
     signatureDish: "حلويات سورية",
     bio: "فاطمة حلويات بريميير تحب الحفاظ على أصالة الحلويات الشرقية",
+    reviews: [
+      {
+        id: "r1",
+        author: "نور الكندي",
+        rating: 5,
+        comment: "بقلاوة نابلسية وكنافة طرية، الحلويات بريميير نادرة ومحبة",
+        createdAt: "2026-11-19T16:20:00.000Z",
+      },
+      {
+        id: "r2",
+        author: "زينب أحمد",
+        rating: 5,
+        comment: "مهلبية بالشاي والهيل والدقيق تجربة لا تُنسى",
+        createdAt: "2026-12-03T21:10:00.000Z",
+      },
+    ],
     dishes: [
       {
         name: "بقلاوة",
@@ -169,6 +266,22 @@ export const chefs: Chef[] = [
     startingPrice: 130,
     signatureDish: "فطار مصري",
     bio: "محمد شيف فطور مصري يقدم نكهات الصباح الأصيلة والعائلية",
+    reviews: [
+      {
+        id: "r1",
+        author: "عبدالله محطم",
+        rating: 5,
+        comment: "الكشري والطعمية أصالة الطعام المصري في بيته",
+        createdAt: "2026-11-25T08:00:00.000Z",
+      },
+      {
+        id: "r2",
+        author: "مريم سليم",
+        rating: 4,
+        comment: "الفول المدشوش من أفضل ما جربنا في المدينة",
+        createdAt: "2026-12-02T14:45:00.000Z",
+      },
+    ],
     dishes: [
       {
         name: "فول مدشوش",
@@ -216,6 +329,22 @@ export const chefs: Chef[] = [
     startingPrice: 110,
     signatureDish: "سلطة صحية",
     bio: "نورا متخصصة في الأطباق الصحية الهاضمة من الخضروات والأسماك",
+    reviews: [
+      {
+        id: "r1",
+        author: "يوسف عابد",
+        rating: 5,
+        comment: "السمك المشوي بالأعشاب الطازجة فطور صحي حقيقي",
+        createdAt: "2026-11-28T11:00:00.000Z",
+      },
+      {
+        id: "r2",
+        author: "هدى جمال",
+        rating: 4,
+        comment: "جرجر بالدجاج المشوي منظمة وشيفحة",
+        createdAt: "2026-12-01T19:30:00.000Z",
+      },
+    ],
     dishes: [
       {
         name: "سلطة كاملة",
@@ -263,6 +392,22 @@ export const chefs: Chef[] = [
     startingPrice: 140,
     signatureDish: "عزوم عائلية",
     bio: "كريم شيف متخصص في العزومات العائلية الكبيرة والمشاورات",
+    reviews: [
+      {
+        id: "r1",
+        author: "عم أحمد",
+        rating: 5,
+        comment: "مشوار عائلي للعيلة كاملة، الأطباق متنوعة ولذيذة",
+        createdAt: "2026-11-27T13:10:00.000Z",
+      },
+      {
+        id: "r2",
+        author: "رنا فاروق",
+        rating: 5,
+        comment: "عزوم خاصة بسندوتشات اللحم والسمك ممتازة",
+        createdAt: "2026-12-05T17:25:00.000Z",
+      },
+    ],
     dishes: [
       {
         name: "مشوار عائلي",
@@ -310,6 +455,22 @@ export const chefs: Chef[] = [
     startingPrice: 90,
     signatureDish: "حلويات مصرية",
     bio: "سارة حلويات حلوان الشهيرة بمحبة العائلات والمحلاة",
+    reviews: [
+      {
+        id: "r1",
+        author: "ليلى الحسيني",
+        rating: 5,
+        comment: "حلاوة بالمكسرات والعصير قمر الدين مذهل",
+        createdAt: "2026-11-30T15:40:00.000Z",
+      },
+      {
+        id: "r2",
+        author: "محمد قندق",
+        rating: 4,
+        comment: "بمبة بالحليب والزعفران لذيذة جدا",
+        createdAt: "2026-12-03T10:05:00.000Z",
+      },
+    ],
     dishes: [
       {
         name: "عصير قمر الدين",
@@ -357,6 +518,22 @@ export const chefs: Chef[] = [
     startingPrice: 120,
     signatureDish: "مشويات خاصة",
     bio: "عمر شيف المشويات الخاصة يجمع بين البهارات الشرقية واللحوم المشوية",
+    reviews: [
+      {
+        id: "r1",
+        author: "أسامة رشيد",
+        rating: 5,
+        comment: "مشويات لحم مع صلصة الفلفل والبهارات جودة ممتازة",
+        createdAt: "2026-12-01T20:30:00.000Z",
+      },
+      {
+        id: "r2",
+        author: "نوره محمود",
+        rating: 5,
+        comment: "كبدة مشوية خاصة بطريقة المشويات الخاصة كلاسيكية",
+        createdAt: "2026-12-04T21:50:00.000Z",
+      },
+    ],
     dishes: [
       {
         name: "كبدة مشوية خاصة",

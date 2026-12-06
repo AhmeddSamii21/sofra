@@ -1,17 +1,27 @@
 import { useState } from 'react'
 import type { SyntheticEvent } from 'react'
 import type { Chef, Dish } from '../data/chefs'
+import { HeartIcon } from './icons/index'
 
 interface DishModalProps {
   chef: Chef
   dish: Dish
   onClose: () => void
   onAddToCart: (chefId: number, dishName: string, quantity: number) => void
+  isFavorite?: boolean
+  onToggleFavorite?: (chefId: number, dishName: string) => void
 }
 
 type DishWithIngredients = Dish & { ingredients?: string[] }
 
-const DishModal = ({ chef, dish, onClose, onAddToCart }: DishModalProps) => {
+const DishModal = ({
+  chef,
+  dish,
+  onClose,
+  onAddToCart,
+  isFavorite = false,
+  onToggleFavorite,
+}: DishModalProps) => {
   const [quantity, setQuantity] = useState(1)
   const ingredients: string[] = (dish as DishWithIngredients).ingredients ?? []
   const total = dish.price * quantity
@@ -78,6 +88,16 @@ const DishModal = ({ chef, dish, onClose, onAddToCart }: DishModalProps) => {
               </button>
             </div>
             <p className="dish-total">{total} جنيه</p>
+            {onToggleFavorite && (
+              <button
+                type="button"
+                className={`dish-favorite-btn ${isFavorite ? 'active' : ''}`}
+                onClick={() => onToggleFavorite(chef.id, dish.name)}
+              >
+                <HeartIcon filled={isFavorite} />
+                <span>{isFavorite ? 'إزالته من المفضلة' : 'إضافته للمفضلة'}</span>
+              </button>
+            )}
             <button type="button" className="dish-actions" onClick={handleAddToCart}>
               أضف للسلة
             </button>
