@@ -185,7 +185,7 @@ svg {
 }
 
 [data-theme="dark"] .hero {
-  background: linear-gradient(135deg, #bf360c, #e64a19);
+  background: linear-gradient(135deg, #5a230e, #783014);
 }
 
 .search-input:focus {
