@@ -12,7 +12,7 @@ import ChefIcon from '../components/icons/ChefIcon';
 
 const NotificationsPage = () => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [filter, setFilter] = useState<'all' | 'orders' | 'offers' | 'chefs'>('all');
+  const [filter, setFilter] = useState<'all' | 'طلبات' | 'عروض' | 'شيفات'>('all');
 
   useEffect(() => {
     setNotifications(getNotifications());
@@ -45,26 +45,26 @@ const NotificationsPage = () => {
     setNotifications(getNotifications());
   };
 
-  const getNotificationIcon = (type: 'orders' | 'offers' | 'chefs') => {
+  const getNotificationIcon = (type: 'طلبات' | 'عروض' | 'شيفات') => {
     switch (type) {
-      case 'orders':
+      case 'طلبات':
         return <OrderIcon className="w-5 h-5" style={{ color: '#ff5722' }} />;
-      case 'offers':
+      case 'عروض':
         return <OfferIcon className="w-5 h-5" style={{ color: '#ff7043' }} />;
-      case 'chefs':
+      case 'شيفات':
         return <ChefIcon className="w-5 h-5" style={{ color: '#ff8a65' }} />;
       default:
         return <OrderIcon className="w-5 h-5" style={{ color: '#ff5722' }} />;
     }
   };
 
-  const getNotificationTypeText = (type: 'orders' | 'offers' | 'chefs') => {
+  const getNotificationTypeText = (type: 'طلبات' | 'عروض' | 'شيفات') => {
     switch (type) {
-      case 'orders':
+      case 'طلبات':
         return 'طلبات';
-      case 'offers':
+      case 'عروض':
         return 'عروض';
-      case 'chefs':
+      case 'شيفات':
         return 'شيفات';
       default:
         return 'طلبات';
@@ -98,20 +98,20 @@ const NotificationsPage = () => {
             الكل
           </button>
           <button
-            onClick={() => setFilter('orders')}
-            className={`filter-btn ${filter === 'orders' ? 'active' : ''}`}
+            onClick={() => setFilter('طلبات')}
+            className={`filter-btn ${filter === 'طلبات' ? 'active' : ''}`}
           >
             طلبات
           </button>
           <button
-            onClick={() => setFilter('offers')}
-            className={`filter-btn ${filter === 'offers' ? 'active' : ''}`}
+            onClick={() => setFilter('عروض')}
+            className={`filter-btn ${filter === 'عروض' ? 'active' : ''}`}
           >
             عروض
           </button>
           <button
-            onClick={() => setFilter('chefs')}
-            className={`filter-btn ${filter === 'chefs' ? 'active' : ''}`}
+            onClick={() => setFilter('شيفات')}
+            className={`filter-btn ${filter === 'شيفات' ? 'active' : ''}`}
           >
             شيفات
           </button>

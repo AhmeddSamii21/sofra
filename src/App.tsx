@@ -94,7 +94,7 @@ const loadFavorites = (): FavoritesState => {
       }
     }
   } catch {
-    // ignore corrupted storage
+    // تجاهل التخزين التالف
   }
   return { chefIds: [], dishes: [] }
 }
@@ -207,11 +207,11 @@ function App() {
           orderNumber: order.number,
           date: order.createdAt,
           points: earnedPoints,
-          type: 'earned',
+          type: 'اكسبت',
         }
         localStorage.setItem('معاملات_النقاط', JSON.stringify([transaction, ...existing]))
       } catch {
-        // ignore points storage failures
+        // تجاهل فشل تخزين النقاط
       }
     }
   }
@@ -230,7 +230,7 @@ function App() {
     try {
       localStorage.setItem('reviews', JSON.stringify(next))
     } catch {
-      // ignore storage failures
+      // تجاهل فشل التخزين
     }
     setReviewsVersion((version) => version + 1)
   }

@@ -20,7 +20,7 @@ const loadTransactions = (): PointsTransaction[] => {
       );
     }
   } catch {
-    // ignore corrupted storage
+    // تجاهل التخزين التالف
   }
   return demoTransactions;
 };
@@ -33,7 +33,7 @@ const loadRedeemed = (): Set<string> => {
       return new Set(parsed.filter((item): item is string => typeof item === 'string'));
     }
   } catch {
-    // ignore corrupted storage
+    // تجاهل التخزين التالف
   }
   return new Set();
 };
@@ -87,7 +87,7 @@ const PointsPage: React.FC = () => {
       orderNumber: `استبدال - ${reward.name}`,
       date: new Date().toISOString(),
       points: -reward.pointsRequired,
-      type: 'spent',
+      type: 'أنفقت',
     };
     const updatedTransactions = [newTransaction, ...transactions];
     const newRedeemed = new Set(redeemedRewards);
@@ -192,7 +192,7 @@ const PointsPage: React.FC = () => {
           <div className="step-item">
             <div className="step-number">2</div>
             <div className="step-content">
-              <h4 className="step-title">اكسب نقطة لكل 10 جنيه</h4>
+              <h4 className="step-title">يكسب نقطة لكل 10 جنيه</h4>
               <p className="step-description">لكل 10 جنيه تنفقها تكسب نقطة واحدة</p>
             </div>
           </div>

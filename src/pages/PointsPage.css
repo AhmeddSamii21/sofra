@@ -141,17 +141,17 @@
   white-space: nowrap;
 }
 
-.transaction-points.earned {
+.transaction-points.اكسبت {
   background-color: rgba(255, 87, 34, 0.14);
   color: var(--primary-color);
 }
 
-.transaction-points.spent {
+.transaction-points.أنفقت {
   background-color: rgba(231, 76, 60, 0.14);
   color: #b34724;
 }
 
-[data-theme="dark"] .transaction-points.spent {
+[data-theme="dark"] .transaction-points.أنفقت {
   color: #ff9b90;
 }
 

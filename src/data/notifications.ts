@@ -5,7 +5,7 @@ export const seedNotifications: Notification[] = [
     id: '1',
     title: 'طلبك قيد التحضير',
     message: 'الشيف يجهز طلبك الآن، وسيصلك خلال 25 دقيقة',
-    type: 'orders',
+    type: 'طلبات',
     time: 'منذ 10 دقائق',
     read: false,
     createdAt: new Date(Date.now() - 10 * 60 * 1000).toISOString()
@@ -14,7 +14,7 @@ export const seedNotifications: Notification[] = [
     id: '2',
     title: 'تم توصيل طلبك',
     message: 'آمل أن تستمتع بالوجبة! يمكنك تقييمها الآن',
-    type: 'orders',
+    type: 'طلبات',
     time: 'منذ ساعة',
     read: false,
     createdAt: new Date(Date.now() - 60 * 60 * 1000).toISOString()
@@ -23,7 +23,7 @@ export const seedNotifications: Notification[] = [
     id: '3',
     title: 'خصم 10% على أول طلب',
     message: 'استخدم الكود SOFRA10 عند الدفع لتوفير 10%',
-    type: 'offers',
+    type: 'عروض',
     time: 'منذ ساعتين',
     read: false,
     createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
@@ -32,7 +32,7 @@ export const seedNotifications: Notification[] = [
     id: '4',
     title: 'شيف جديد بالقرب منك',
     message: 'أمينة تقدم أفضل أطباق المشويات في القاهرة',
-    type: 'chefs',
+    type: 'شيفات',
     time: 'منذ 3 ساعات',
     read: false,
     createdAt: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString()
@@ -41,7 +41,7 @@ export const seedNotifications: Notification[] = [
     id: '5',
     title: 'تذكير بالاشتراك',
     message: 'اشتراكك الأسبوعي سينتهي بعد 5 أيام',
-    type: 'offers',
+    type: 'عروض',
     time: 'أمس',
     read: true,
     createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
@@ -50,7 +50,7 @@ export const seedNotifications: Notification[] = [
     id: '6',
     title: 'تحديث حالة طلبك',
     message: 'تم تأكيد طلبك وسيبدأ الشيف في تحضيره قريباً',
-    type: 'orders',
+    type: 'طلبات',
     time: 'منذ يومين',
     read: true,
     createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
@@ -59,7 +59,7 @@ export const seedNotifications: Notification[] = [
     id: '7',
     title: 'طلب مراجعة',
     message: 'كيف كانت تجربتك مع الشيف أحمد؟',
-    type: 'orders',
+    type: 'طلبات',
     time: 'منذ 3 أيام',
     read: true,
     createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
@@ -68,7 +68,7 @@ export const seedNotifications: Notification[] = [
     id: '8',
     title: 'شيف مميز بالقرب منك',
     message: 'محمد يقدم أفضل الأطباق المصرية التقليدية',
-    type: 'chefs',
+    type: 'شيفات',
     time: 'منذ أسبوع',
     read: true,
     createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
@@ -85,7 +85,7 @@ export const getNotifications = (): Notification[] => {
       }
     }
   } catch {
-    // ignore corrupted storage
+    // تجاهل التخزين التالف
   }
   return seedNotifications
 }

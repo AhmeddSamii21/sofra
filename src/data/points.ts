@@ -10,7 +10,7 @@ export interface PointsTransaction {
   orderNumber: string;
   date: string;
   points: number;
-  type: 'earned' | 'spent';
+  type: 'اكسبت' | 'أنفقت';
 }
 
 export interface Reward {
@@ -21,8 +21,8 @@ export interface Reward {
 }
 
 export const pointsRules = {
-  conversionRate: 10, // 10 جنيه = 1 point
-  pointsToValue: 10 // 10 points = 10 جنيه discount
+  conversionRate: 10, // 10 جنيه = 1 نقطة
+  pointsToValue: 10 // 10 نقاط = 10 جنيه خصم
 };
 
 export const demoTransactions: PointsTransaction[] = [
@@ -31,35 +31,35 @@ export const demoTransactions: PointsTransaction[] = [
     orderNumber: 'SF-1001',
     date: '2026-12-01',
     points: 24,
-    type: 'earned'
+    type: 'اكسبت'
   },
   {
     id: '2',
     orderNumber: 'SF-1002',
     date: '2026-12-03',
     points: 15,
-    type: 'earned'
+    type: 'اكسبت'
   },
   {
     id: '3',
     orderNumber: 'SF-1003',
     date: '2026-12-05',
     points: 8,
-    type: 'earned'
+    type: 'اكسبت'
   },
   {
     id: '4',
     orderNumber: 'استبدال - خصم 10 جنيه',
     date: '2026-12-06',
     points: -50,
-    type: 'spent'
+    type: 'أنفقت'
   },
   {
     id: '5',
     orderNumber: 'SF-1004',
     date: '2026-12-07',
     points: 30,
-    type: 'earned'
+    type: 'اكسبت'
   }
 ];
 

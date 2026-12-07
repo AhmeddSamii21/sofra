@@ -40,7 +40,7 @@ export interface Notification {
   id: string
   title: string
   message: string
-  type: 'orders' | 'offers' | 'chefs'
+  type: 'طلبات' | 'عروض' | 'شيفات'
   time: string
   read: boolean
   createdAt: string

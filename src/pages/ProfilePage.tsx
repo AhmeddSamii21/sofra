@@ -28,7 +28,7 @@ interface Subscription {
 }
 
 const ProfilePage = () => {
-  // User profile state
+  // حالة الملف الشخصي للمستخدم
   const [userProfile, setUserProfile] = useState<UserProfile>({
     name: '',
     phone: '',
@@ -36,7 +36,7 @@ const ProfilePage = () => {
     defaultAddress: ''
   });
 
-  // Addresses state
+  // حالة العناوين
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [showAddAddressForm, setShowAddAddressForm] = useState(false);
   const [newAddress, setNewAddress] = useState<Omit<Address, 'id'>>({
@@ -47,19 +47,19 @@ const ProfilePage = () => {
     isDefault: false
   });
 
-  // Orders state
+  // حالة الطلبات
   const [orders, setOrders] = useState<Order[]>([]);
 
-  // Subscriptions state
+  // حالة الاشتراكات
   const [subscriptions, setSubscriptions] = useState<Subscription[]>([]);
 
-  // Favorites state
+  // حالة المفضلات
   const [favorites, setFavorites] = useState<{ chefIds: number[]; dishes: any[] }>({
     chefIds: [],
     dishes: []
   });
 
-  // Load data from localStorage on component mount
+  // تحميل البيانات من التخزين المحلي عند تحميل المكون
   useEffect(() => {
     // Load user profile
     const savedProfile = localStorage.getItem('الملف_الشخصي');
@@ -96,19 +96,19 @@ const ProfilePage = () => {
     }
   }, []);
 
-  // Save user profile to localStorage
+  // حفظ الملف الشخصي للمستخدم في التخزين المحلي
   const saveUserProfile = (profile: UserProfile) => {
     setUserProfile(profile);
     localStorage.setItem('الملف_الشخصي', JSON.stringify(profile));
   };
 
-  // Save addresses to localStorage
+  // حفظ العناوين في التخزين المحلي
   const saveAddresses = (addressList: Address[]) => {
     setAddresses(addressList);
     localStorage.setItem('عناويني', JSON.stringify(addressList));
   };
 
-  // Handle profile form changes
+  // التعامل مع تغييرات نموذج الملف الشخصي
   const handleProfileChange = (field: keyof UserProfile, value: string) => {
     saveUserProfile({
       ...userProfile,
@@ -116,12 +116,12 @@ const ProfilePage = () => {
     });
   };
 
-  // Handle phone validation
+  // التعامل مع تحقق صحة رقم الهاتف
   const validatePhone = (phone: string): boolean => {
     return /^\d{11}$/.test(phone) && phone.startsWith('01');
   };
 
-  // Handle address form changes
+  // التعامل مع تغييرات نموذج العنوان
   const handleAddressChange = (field: keyof Omit<Address, 'id'>, value: string | boolean) => {
     setNewAddress({
       ...newAddress,
@@ -129,7 +129,7 @@ const ProfilePage = () => {
     });
   };
 
-  // Add new address
+  // إضافة عنوان جديد
   const addAddress = () => {
     if (!newAddress.name || !newAddress.phone || !newAddress.area || !newAddress.address) {
       return;
@@ -164,7 +164,7 @@ const ProfilePage = () => {
     setShowAddAddressForm(false);
   };
 
-  // Delete address
+  // حذف العنوان
   const deleteAddress = (id: string) => {
     const updatedAddresses = addresses.filter(addr => addr.id !== id);
     
@@ -176,7 +176,7 @@ const ProfilePage = () => {
     saveAddresses(updatedAddresses);
   };
 
-  // Set default address
+  // تعيين عنوان افتراضي
   const setDefaultAddress = (id: string) => {
     const updatedAddresses = addresses.map(addr => ({
       ...addr,

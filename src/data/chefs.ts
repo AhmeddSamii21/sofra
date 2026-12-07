@@ -43,7 +43,7 @@ export const getUserReviews = (): Record<string, ChefReview[]> => {
       return result
     }
   } catch {
-    // ignore corrupted storage
+    // تجاهل التخزين التالف
   }
   return {}
 }
