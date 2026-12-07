@@ -79,7 +79,7 @@ const FeaturedChefs = ({
                     من {chef.startingPrice} جنيه
                   </p>
                   <p className="chef-signature" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <StarIcon filled={true} style={{ width: 16, height: 16, flexShrink: 0, color: '#f59e0b' }} />
+                    <StarIcon filled={true} style={{ width: 16, height: 16, flexShrink: 0, color: '#ff5722' }} />
                     <span>طبق مميز: {chef.signatureDish}</span>
                   </p>
                 </div>

@@ -1,85 +1,58 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import './ChefsMapPage.css';
 import { chefs } from '../data/chefs';
 
-interface ChefMarker {
-  id: number;
-  name: string;
-  area: string;
+interface AreaPosition {
   x: number;
   y: number;
-  rating: number;
+  labelX: number;
+  labelY: number;
+  anchor: 'start' | 'middle' | 'end';
 }
+
+const areaPositions: Record<string, AreaPosition> = {
+  'شبرا': { x: 300, y: 128, labelX: 300, labelY: 96, anchor: 'middle' },
+  'القاهرة': { x: 400, y: 198, labelX: 400, labelY: 236, anchor: 'middle' },
+  'مدينة نصر': { x: 540, y: 208, labelX: 540, labelY: 176, anchor: 'middle' },
+  'التجمع': { x: 662, y: 262, labelX: 662, labelY: 230, anchor: 'middle' },
+  'المعادي': { x: 430, y: 368, labelX: 430, labelY: 406, anchor: 'middle' },
+  'حلوان': { x: 388, y: 474, labelX: 388, labelY: 512, anchor: 'middle' },
+  'الجيزة': { x: 252, y: 300, labelX: 214, labelY: 300, anchor: 'end' },
+  'أكتوبر': { x: 112, y: 252, labelX: 112, labelY: 220, anchor: 'middle' },
+};
 
 const ChefsMapPage: React.FC = () => {
   const [selectedArea, setSelectedArea] = useState<string>('الكل');
   const [hoveredChef, setHoveredChef] = useState<number | null>(null);
-  const [chefMarkers, setChefMarkers] = useState<ChefMarker[]>([]);
 
-  // Define positions for each area on the map
-  const areaPositions: Record<string, { x: number; y: number }> = {
-    'الكل': { x: 50, y: 50 },
-    'القاهرة': { x: 40, y: 30 },
-    'الجيزة': { x: 30, y: 50 },
-    'أكتوبر': { x: 20, y: 40 },
-    'مدينة نصر': { x: 50, y: 40 },
-    'المعادي': { x: 45, y: 55 },
-    'التجمع': { x: 70, y: 45 },
-    'حلوان': { x: 40, y: 70 },
-    'شبرا': { x: 60, y: 30 }
-  };
+  const areas = Array.from(new Set(chefs.map((chef) => chef.area)));
 
-  useEffect(() => {
-    // Create chef markers with positions
-    const markers: ChefMarker[] = chefs.map(chef => {
-      const areaPos = areaPositions[chef.area] || areaPositions['الكل'];
-      // Add some randomness to prevent overlap
-      const x = areaPos.x + (Math.random() - 0.5) * 15;
-      const y = areaPos.y + (Math.random() - 0.5) * 15;
-      
-      return {
-        id: chef.id,
-        name: chef.name,
-        area: chef.area,
-        x: Math.max(10, Math.min(90, x)), // Keep within bounds
-        y: Math.max(10, Math.min(90, y)), // Keep within bounds
-        rating: chef.rating
-      };
-    });
-    
-    setChefMarkers(markers);
-  }, []);
-
-  const filteredChefs = selectedArea === 'الكل' 
-    ? chefs 
-    : chefs.filter(chef => chef.area === selectedArea);
-
-  const getChefById = (id: number) => chefs.find(chef => chef.id === id);
+  const filteredChefs =
+    selectedArea === 'الكل' ? chefs : chefs.filter((chef) => chef.area === selectedArea);
 
   return (
     <div className="صفحة-الخريطة">
-      {/* Hero section */}
       <section className="بطاقة-زجاجية">
         <h1>خريطة الشيفات</h1>
-        <p>استكشف شيفاتك المفضلة في مناطقك</p>
+        <p>استكشف شيفاتك المفضلين في القاهرة والجيزة وأكتوبر والمناطق المحيطة.</p>
       </section>
 
-      {/* Map section */}
       <section className="شبكة-أقسام">
-        {/* Area filter */}
         <div className="فلتر-مناطق">
           <div className="بطاقة-زجاجية">
             <h2>اختر المنطقة</h2>
             <div className="أزرار-المناطق">
-              <button 
+              <button
+                type="button"
                 className={`زر-منطقة ${selectedArea === 'الكل' ? 'محدد' : ''}`}
                 onClick={() => setSelectedArea('الكل')}
               >
                 الكل
               </button>
-              {Array.from(new Set(chefs.map(chef => chef.area))).map(area => (
-                <button 
+              {areas.map((area) => (
+                <button
                   key={area}
+                  type="button"
                   className={`زر-منطقة ${selectedArea === area ? 'محدد' : ''}`}
                   onClick={() => setSelectedArea(area)}
                 >
@@ -90,80 +63,73 @@ const ChefsMapPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Map visualization */}
         <div className="خريطة-الشيفات">
+          <p className="خريطة-تنبيه">خريطة تقريبية لمناطق التغطية، وليست خريطة جغرافية دقيقة.</p>
           <div className="خريطة-خلفية">
-            <svg viewBox="0 0 100 100" className="خريطة-سفري">
-              {/* Map background */}
-              <rect x="0" y="0" width="100" height="100" className="خريطة-خلفية-رسمية" />
-              
-              {/* Area markers */}
-              {Object.entries(areaPositions).map(([area, pos]) => {
-                if (area === 'الكل') return null;
-                
-                const chefsInArea = chefs.filter(chef => chef.area === area);
+            <svg viewBox="0 0 800 560" className="خريطة-سفري" role="img" aria-label="خريطة مناطق الشيفات">
+              <rect x="0" y="0" width="800" height="560" rx="20" className="خريطة-خلفية-رسمية" />
+
+              {/* النيل */}
+              <path
+                d="M470 20 C 445 110, 465 190, 440 260 C 415 330, 435 420, 405 540"
+                className="نهر-النيل"
+              />
+
+              {/* حدود المناطق */}
+              <path d="M60 240 L 210 200 L 300 250 L 300 360 L 150 400 L 60 340 Z" className="حد-منطقة" />
+              <path d="M300 70 L 470 70 L 500 190 L 380 230 L 280 180 Z" className="حد-منطقة" />
+              <path d="M500 90 L 740 120 L 720 320 L 500 300 L 470 190 Z" className="حد-منطقة" />
+              <path d="M300 380 L 520 360 L 560 520 L 300 540 L 260 460 Z" className="حد-منطقة" />
+
+              {/* أسماء المدن الكبرى */}
+              <text x="400" y="150" textAnchor="middle" className="نص-مدينة">القاهرة</text>
+              <text x="168" y="256" textAnchor="middle" className="نص-مدينة">الجيزة</text>
+              <text x="112" y="352" textAnchor="middle" className="نص-مدينة">أكتوبر</text>
+
+              {chefs.map((chef) => {
+                const pos = areaPositions[chef.area];
+                if (!pos) return null;
+                const isVisible = selectedArea === 'الكل' || chef.area === selectedArea;
+                if (!isVisible) return null;
                 return (
-                  <g key={area}>
-                    <circle 
-                      cx={pos.x} 
-                      cy={pos.y} 
-                      r="3" 
-                      className="دائرة-منطقة"
-                    />
-                    <text 
-                      x={pos.x} 
-                      y={pos.y - 5} 
-                      textAnchor="middle"
-                      className="نص-منطقة"
-                    >
-                      {area}
-                    </text>
-                    <text 
-                      x={pos.x} 
-                      y={pos.y + 8} 
-                      textAnchor="middle"
-                      className="نص-عدد-الشيفات"
-                    >
-                      {chefsInArea.length} شيف
-                    </text>
-                  </g>
-                );
-              })}
-              
-              {/* Chef markers */}
-              {chefMarkers.map(marker => {
-                const chef = getChefById(marker.id);
-                if (!chef) return null;
-                
-                if (selectedArea !== 'الكل' && chef.area !== selectedArea) {
-                  return null;
-                }
-                
-                return (
-                  <g 
-                    key={marker.id}
+                  <g
+                    key={chef.id}
                     className="مجموعة-شيف"
-                    onMouseEnter={() => setHoveredChef(marker.id)}
+                    onMouseEnter={() => setHoveredChef(chef.id)}
                     onMouseLeave={() => setHoveredChef(null)}
                   >
-                    <circle 
-                      cx={marker.x} 
-                      cy={marker.y} 
-                      r={hoveredChef === marker.id ? "2.5" : "2"}
-                      className={`دائرة-شيف ${hoveredChef === marker.id ? 'محددة' : ''}`}
+                    <circle
+                      cx={pos.x}
+                      cy={pos.y}
+                      r={hoveredChef === chef.id ? 12 : 9}
+                      className={`دائرة-شيف ${hoveredChef === chef.id ? 'محددة' : ''}`}
                     />
-                    {hoveredChef === marker.id && (
-                      <foreignObject 
-                        x={marker.x - 15} 
-                        y={marker.y - 25} 
-                        width="30" 
-                        height="20"
-                      >
-                        <div className="مطوية-معلومات-الشيف">
-                          <div className="اسم-الشيف">{chef.name}</div>
-                          <div className="تقييم-الشيف">⭐ {chef.rating}</div>
-                        </div>
-                      </foreignObject>
+                    <circle cx={pos.x} cy={pos.y} r="3" className="نقطة-شيف" />
+                    <text
+                      x={pos.labelX}
+                      y={pos.labelY}
+                      textAnchor={pos.anchor}
+                      className="نص-شيف"
+                    >
+                      {chef.name}
+                    </text>
+                    {hoveredChef === chef.id && (
+                      <g>
+                        <rect
+                          x={pos.x - 72}
+                          y={pos.y - 62}
+                          width="144"
+                          height="40"
+                          rx="8"
+                          className="خلفية-معلومات-الشيف"
+                        />
+                        <text x={pos.x} y={pos.y - 45} textAnchor="middle" className="معلومات-اسم-الشيف">
+                          {chef.name}
+                        </text>
+                        <text x={pos.x} y={pos.y - 30} textAnchor="middle" className="معلومات-تقييم-الشيف">
+                          التقييم {chef.rating.toFixed(1)} · {chef.area}
+                        </text>
+                      </g>
                     )}
                   </g>
                 );
@@ -172,26 +138,29 @@ const ChefsMapPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Chef list */}
         <div className="قائمة-الشيفات">
           <div className="بطاقة-زجاجية">
             <h2>الشيفات في {selectedArea === 'الكل' ? 'جميع المناطق' : selectedArea}</h2>
-            <div className="شيفات-قائمة">
-              {filteredChefs.map(chef => (
-                <div key={chef.id} className="شيف-بطاقة">
-                  <div className="شيف-معلومات">
-                    <h3 className="اسم-شيف">{chef.name}</h3>
-                    <div className="منطقة-شيف">{chef.area}</div>
-                    <div className="تقييم-شيف">⭐ {chef.rating}</div>
-                    <div className="طبق-مميز">طبق مميز: {chef.signatureDish}</div>
+            {filteredChefs.length > 0 ? (
+              <div className="شيفات-قائمة">
+                {filteredChefs.map((chef) => (
+                  <div key={chef.id} className="شيف-بطاقة">
+                    <div className="شيف-معلومات">
+                      <h3 className="اسم-شيف">{chef.name}</h3>
+                      <div className="منطقة-شيف">المنطقة: {chef.area}</div>
+                      <div className="تقييم-شيف">التقييم: {chef.rating.toFixed(1)}</div>
+                      <div className="طبق-مميز">طبق مميز: {chef.signatureDish}</div>
+                    </div>
+                    <div className="شيف-تفاصيل">
+                      <div className="سعر-بداية">من {chef.startingPrice} جنيه</div>
+                      <div className="وقت-توصيل">{chef.deliveryTime}</div>
+                    </div>
                   </div>
-                  <div className="شيف-تفاصيل">
-                    <div className="سعر-بداية">من {chef.startingPrice} جنيه</div>
-                    <div className="وقت-توصيل">{chef.deliveryTime}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            ) : (
+              <p>لا يوجد شيفات في هذه المنطقة حالياً.</p>
+            )}
           </div>
         </div>
       </section>

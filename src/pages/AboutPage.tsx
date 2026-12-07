@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import './AboutPage.css';
 
 type إحصائية = {
@@ -10,7 +10,7 @@ const AboutPage: React.FC = () => {
   const إحصائيات: إحصائية[] = [
     { العنوان: 'شيفات', القيمة: '8' },
     { العنوان: 'طبق', القيمة: '40' },
-    { العنوان: 'طلب', القيمة: '+1000' },
+    { العنوان: 'منطقة', القيمة: '8' },
     { العنوان: 'تقييم', القيمة: '4.8' },
   ];
 
@@ -27,15 +27,15 @@ const AboutPage: React.FC = () => {
         <h2>ازاي تطلب؟</h2>
         <div className="شبكة-أقسام">
           <div className="بطاقة-زجاجية">
-            <svg className="أيقونة-صغيرة" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff6b81"/></svg>
+            <svg className="أيقونة-صغيرة" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff5722"/></svg>
             <p>1) اختار شيف من منطقتك</p>
           </div>
           <div className="بطاقة-زجاجية">
-            <svg className="أيقونة-صغيرة" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="#ff6b81"/></svg>
+            <svg className="أيقونة-صغيرة" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" fill="#ff5722"/></svg>
             <p>2) اطلب من المنيو</p>
           </div>
           <div className="بطاقة-زجاجية">
-            <svg className="أيقونة-صغيرة" viewBox="0 0 24 24"><polygon points="12,2 22,22 2,22" fill="#ff6b81"/></svg>
+            <svg className="أيقونة-صغيرة" viewBox="0 0 24 24"><polygon points="12,2 22,22 2,22" fill="#ff5722"/></svg>
             <p>3) استلم طلبك سخن لحد باب البيت</p>
           </div>
         </div>

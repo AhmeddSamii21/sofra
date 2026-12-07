@@ -1,53 +1,40 @@
-/* Light mode styles */
 .صفحة-الخريطة {
   direction: rtl;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background-color: var(--bg-color, #f5f5f5);
-  color: var(--text-color, #333);
+  background-color: var(--bg-color);
+  color: var(--text-color);
   min-height: 100vh;
   padding: 20px;
 }
 
-/* Dark mode styles */
-[data-theme="dark"] .صفحة-الخريطة {
-  background-color: var(--bg-color, #1a1a1a);
-  color: var(--text-color, #f0f0f0);
-}
-
-.بطاقة-زجاجية {
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(10px);
+.صفحة-الخريطة .بطاقة-زجاجية {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   padding: 30px;
   margin-bottom: 30px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: var(--shadow);
 }
 
-[data-theme="dark"] .بطاقة-زجاجية {
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+.صفحة-الخريطة .بطاقة-زجاجية h1,
+.صفحة-الخريطة .بطاقة-زجاجية h2 {
+  text-align: center;
+  color: var(--primary-color);
 }
 
-.بطاقة-زجاجية h1 {
+.صفحة-الخريطة .بطاقة-زجاجية h1 {
   font-size: 2.5rem;
   margin-bottom: 10px;
-  color: #ff6b81;
-  text-align: center;
 }
 
-.بطاقة-زجاجية h2 {
+.صفحة-الخريطة .بطاقة-زجاجية h2 {
   font-size: 1.8rem;
   margin-bottom: 20px;
-  color: #ff6b81;
-  text-align: center;
 }
 
-.بطاقة-زجاجية p {
+.صفحة-الخريطة .بطاقة-زجاجية p {
   font-size: 1.2rem;
   text-align: center;
-  opacity: 0.8;
+  color: var(--text-light);
 }
 
 .شبكة-أقسام {
@@ -72,43 +59,50 @@
 
 .زر-منطقة {
   padding: 12px 24px;
-  border: none;
+  border: 1px solid var(--border-color);
   border-radius: 25px;
-  background-color: rgba(255, 107, 129, 0.2);
-  color: #333;
+  background-color: var(--bg-color);
+  color: var(--text-color);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-[data-theme="dark"] .زر-منطقة {
-  background-color: rgba(255, 107, 129, 0.3);
-  color: #f0f0f0;
+  transition: var(--transition);
 }
 
 .زر-منطقة:hover {
-  background-color: rgba(255, 107, 129, 0.4);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
   transform: translateY(-2px);
 }
 
 .زر-منطقة.محدد {
-  background-color: #ff6b81;
-  color: white;
-  box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255, 87, 34, 0.35);
 }
 
 .خريطة-الشيفات {
   position: relative;
   width: 100%;
-  height: 500px;
-  background-color: rgba(255, 255, 255, 0.1);
+  height: 560px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: 20px;
   overflow: hidden;
 }
 
-[data-theme="dark"] .خريطة-الشيفات {
-  background-color: rgba(255, 255, 255, 0.05);
+.خريطة-تنبيه {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  z-index: 2;
+  font-size: 0.85rem;
+  color: var(--text-light);
+  background-color: var(--bg-color);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
 }
 
 .خريطة-خلفية {
@@ -123,39 +117,38 @@
   width: 100%;
   height: 100%;
   max-width: 800px;
-  max-height: 500px;
+  max-height: 560px;
 }
 
 .خريطة-خلفية-رسمية {
-  fill: rgba(255, 255, 255, 0.1);
+  fill: var(--bg-color);
 }
 
-[data-theme="dark"] .خريطة-خلفية-رسمية {
-  fill: rgba(255, 255, 255, 0.05);
+.نهر-النيل {
+  fill: none;
+  stroke: #e64a19;
+  stroke-width: 16;
+  stroke-linecap: round;
+  opacity: 0.55;
 }
 
-.دائرة-منطقة {
-  fill: #ff6b81;
-  opacity: 0.7;
+[data-theme="dark"] .نهر-النيل {
+  stroke: #bf360c;
+  opacity: 0.45;
 }
 
-.نص-منطقة {
-  font-size: 14px;
-  font-weight: 600;
-  fill: #333;
+.حد-منطقة {
+  fill: rgba(255, 87, 34, 0.04);
+  stroke: var(--border-color);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
 }
 
-[data-theme="dark"] .نص-منطقة {
-  fill: #f0f0f0;
-}
-
-.نص-عدد-الشيفات {
-  font-size: 12px;
-  fill: #666;
-}
-
-[data-theme="dark"] .نص-عدد-الشيفات {
-  fill: #ccc;
+.نص-مدينة {
+  fill: var(--text-light);
+  font-size: 20px;
+  font-weight: 700;
+  opacity: 0.45;
 }
 
 .مجموعة-شيف {
@@ -163,40 +156,52 @@
 }
 
 .دائرة-شيف {
-  fill: #4a90e2;
-  stroke: white;
-  stroke-width: 0.5;
-  transition: all 0.3s ease;
+  fill: var(--primary-color);
+  stroke: #fff;
+  stroke-width: 3;
+  transition: var(--transition);
+}
+
+[data-theme="dark"] .دائرة-شيف {
+  stroke: #1a1a1a;
 }
 
 .دائرة-شيف.محددة {
-  fill: #ff6b81;
-  r: 3;
-  stroke-width: 1;
+  fill: var(--secondary-color);
+  stroke-width: 4;
 }
 
-.مطوية-معلومات-الشيف {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-radius: 8px;
-  padding: 5px 8px;
+.نقطة-شيف {
+  fill: #fff;
+  pointer-events: none;
+}
+
+.نص-شيف {
+  fill: var(--text-color);
+  font-size: 15px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--bg-color);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.خلفية-معلومات-الشيف {
+  fill: var(--bg-color);
+  stroke: var(--primary-color);
+  stroke-width: 2;
+}
+
+.معلومات-اسم-الشيف {
+  fill: var(--text-color);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.معلومات-تقييم-الشيف {
+  fill: var(--primary-color);
   font-size: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  text-align: center;
-  direction: rtl;
-}
-
-[data-theme="dark"] .مطوية-معلومات-الشيف {
-  background-color: rgba(0, 0, 0, 0.8);
-  color: white;
-}
-
-.اسم-الشيف {
   font-weight: 600;
-  margin-bottom: 2px;
-}
-
-.تقييم-الشيف {
-  color: #ff6b81;
 }
 
 .قائمة-الشيفات {
@@ -210,22 +215,20 @@
 }
 
 .شيف-بطاقة {
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
   border-radius: 15px;
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 15px;
-  transition: all 0.3s ease;
-}
-
-[data-theme="dark"] .شيف-بطاقة {
-  background-color: rgba(255, 255, 255, 0.1);
+  transition: var(--transition);
 }
 
 .شيف-بطاقة:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow);
 }
 
 .شيف-معلومات {
@@ -236,82 +239,58 @@
   font-size: 1.4rem;
   font-weight: 600;
   margin-bottom: 8px;
-  color: #ff6b81;
+  color: var(--primary-color);
 }
 
-.منطقة-شيف {
-  font-size: 1rem;
+.منطقة-شيف,
+.طبق-مميز,
+.وقت-توصيل {
+  font-size: 0.95rem;
+  color: var(--text-light);
   margin-bottom: 8px;
-  color: #666;
-}
-
-[data-theme="dark"] .منطقة-شيف {
-  color: #ccc;
 }
 
 .تقييم-شيف {
   font-size: 1rem;
   margin-bottom: 8px;
-  color: #ff6b81;
-}
-
-.طبق-مميز {
-  font-size: 0.9rem;
-  color: #666;
-  margin-bottom: 10px;
-}
-
-[data-theme="dark"] .طبق-مميز {
-  color: #ccc;
+  color: var(--primary-color);
 }
 
 .شيف-تفاصيل {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  gap: 1rem;
+  border-top: 1px solid var(--border-color);
   padding-top: 10px;
-}
-
-[data-theme="dark"] .شيف-تفاصيل {
-  border-top-color: rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
 }
 
 .سعر-بداية {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #4a90e2;
+  color: var(--primary-color);
 }
 
-.وقت-توصيل {
-  font-size: 0.9rem;
-  color: #666;
-}
-
-[data-theme="dark"] .وقت-توصيل {
-  color: #ccc;
-}
-
-/* Responsive design */
 @media (max-width: 768px) {
   .صفحة-الخريطة {
     padding: 15px;
   }
 
-  .بطاقة-زجاجية {
+  .صفحة-الخريطة .بطاقة-زجاجية {
     padding: 20px;
   }
 
-  .بطاقة-زجاجية h1 {
+  .صفحة-الخريطة .بطاقة-زجاجية h1 {
     font-size: 2rem;
   }
 
-  .بطاقة-زجاجية h2 {
+  .صفحة-الخريطة .بطاقة-زجاجية h2 {
     font-size: 1.5rem;
   }
 
   .خريطة-الشيفات {
-    height: 400px;
+    height: 430px;
   }
 
   .شيفات-قائمة {
@@ -333,20 +312,24 @@
     padding: 10px;
   }
 
-  .بطاقة-زجاجية {
+  .صفحة-الخريطة .بطاقة-زجاجية {
     padding: 15px;
   }
 
-  .بطاقة-زجاجية h1 {
+  .صفحة-الخريطة .بطاقة-زجاجية h1 {
     font-size: 1.8rem;
   }
 
-  .بطاقة-زجاجية h2 {
+  .صفحة-الخريطة .بطاقة-زجاجية h2 {
     font-size: 1.3rem;
   }
 
   .خريطة-الشيفات {
-    height: 300px;
+    height: 340px;
+  }
+
+  .خريطة-تنبيه {
+    font-size: 0.75rem;
   }
 
   .شيفات-قائمة {

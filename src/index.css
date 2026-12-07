@@ -29,6 +29,12 @@ body,
 body {
   direction: rtl;
   min-height: 100vh;
+  background-color: var(--bg-color, #fff);
+  color: var(--text-color, #333);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 img,

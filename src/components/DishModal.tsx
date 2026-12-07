@@ -42,6 +42,7 @@ const DishModal = ({
 
   const handleAddToCart = () => {
     onAddToCart(chef.id, dish.name, quantity)
+    onClose()
   }
 
   return (

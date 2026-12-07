@@ -2,14 +2,14 @@
 .صفحة-التواصل {
   direction: rtl;
   padding: 2rem;
-  background-color: var(--background-color, #f5f5f5);
+  background-color: var(--bg-color, #f5f5f5);
   color: var(--text-color, #333);
   font-family: 'Arial', sans-serif;
   min-height: 100vh;
 }
 
 [data-theme="dark"] .صفحة-التواصل {
-  background-color: var(--background-color, #1a1a1a);
+  background-color: var(--bg-color, #1a1a1a);
   color: var(--text-color, #f0f0f0);
 }
 
@@ -90,11 +90,11 @@
 .مدخل-نموذج:focus {
   outline: none;
   border-color: var(--primary-color);
-  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
+  box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.2);
 }
 
 .مدخل-نموذج.error {
-  border-color: #e74c3c;
+  border-color: #b34724;
 }
 
 /* Textarea */
@@ -105,7 +105,7 @@
 
 /* Buttons */
 .زر-إرسال {
-  background-color: var(--primary-color, #ff6b81);
+  background-color: var(--primary-color, #ff5722);
   color: white;
   padding: 0.8rem 2rem;
   border: none;
@@ -118,7 +118,7 @@
 }
 
 [data-theme="dark"] .زر-إرسال {
-  background-color: var(--primary-color, #ff6b81);
+  background-color: var(--primary-color, #ff5722);
 }
 
 .زر-إرسال:hover {
@@ -129,29 +129,29 @@
 
 /* Messages */
 .رسالة-خطأ {
-  color: #e74c3c;
+  color: #b34724;
   font-size: 0.9rem;
   text-align: center;
   padding: 0.5rem;
-  background-color: rgba(231, 76, 60, 0.1);
+  background-color: rgba(255, 87, 34, 0.1);
   border-radius: 6px;
 }
 
 [data-theme="dark"] .رسالة-خطأ {
-  background-color: rgba(231, 76, 60, 0.2);
+  background-color: rgba(255, 87, 34, 0.2);
 }
 
 .رسالة-نجاح {
-  color: #2ecc71;
+  color: #ff5722;
   font-size: 0.9rem;
   text-align: center;
   padding: 0.5rem;
-  background-color: rgba(46, 204, 113, 0.1);
+  background-color: rgba(255, 87, 34, 0.1);
   border-radius: 6px;
 }
 
 [data-theme="dark"] .رسالة-نجاح {
-  background-color: rgba(46, 204, 113, 0.2);
+  background-color: rgba(255, 87, 34, 0.2);
 }
 
 /* Info Section */
@@ -191,11 +191,11 @@
 .بطاقة-زجاجية h3 {
   font-size: 1.3rem;
   margin-bottom: 0.8rem;
-  color: var(--primary-color, #ff6b81);
+  color: var(--primary-color, #ff5722);
 }
 
 [data-theme="dark"] .بطاقة-زجاجية h3 {
-  color: var(--primary-color, #ff6b81);
+  color: var(--primary-color, #ff5722);
 }
 
 .بطاقة-زجاجية p {

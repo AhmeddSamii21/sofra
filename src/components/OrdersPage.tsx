@@ -3,13 +3,14 @@ import { DELIVERY_FEE } from '../utils/pricing'
 
 interface OrdersPageProps {
   orders: Order[]
+  onBrowse: () => void
 }
 
-const OrdersPage = ({ orders }: OrdersPageProps) => {
+const OrdersPage = ({ orders, onBrowse }: OrdersPageProps) => {
   const formatOrderDate = (createdAt: string) => {
     const date = new Date(createdAt)
     if (Number.isNaN(date.getTime())) return ''
-    return new Intl.DateTimeFormat('ar-EG', {
+    return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
@@ -26,7 +27,12 @@ const OrdersPage = ({ orders }: OrdersPageProps) => {
     <section className="orders-page">
       <h2 className="orders-title">طلباتي</h2>
       {orders.length === 0 ? (
-        <p className="orders-empty">لا توجد طلبات بعد</p>
+        <div className="empty-state-card">
+          <p>لا توجد طلبات بعد، اطلب أول طبق من سفرة.</p>
+          <button type="button" className="empty-cta" onClick={onBrowse}>
+            تصفح الأطباق
+          </button>
+        </div>
       ) : (
         <div className="orders-list">
           {orders.map((order) => (

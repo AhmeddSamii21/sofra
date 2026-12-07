@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { packagesData } from '../data/packages';
 import './packages-page.css';
-import './packages-page.css';
 
 const PackagesPage: React.FC = () => {
   const [selectedPackages, setSelectedPackages] = useState<Set<string>>(new Set());

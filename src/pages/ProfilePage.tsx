@@ -394,7 +394,7 @@ const ProfilePage = () => {
                     <span className="order-status">{order.status}</span>
                   </div>
                   <div className="order-details">
-                    <p className="order-date">{new Date(order.createdAt).toLocaleDateString('ar-EG')}</p>
+                    <p className="order-date">{new Date(order.createdAt).toLocaleDateString('ar-EG-u-nu-latn')}</p>
                     <p className="order-total">
                       {order.total ?? order.items.reduce((sum, item) => sum + (item.price * item.quantity), 0)} جنيه
                     </p>
@@ -424,9 +424,9 @@ const ProfilePage = () => {
                   </div>
                   <div className="subscription-details">
                     <p className="subscription-price">{subscription.price} جنيه/أسبوع</p>
-                    <p className="subscription-date">بداية الاشتراك: {new Date(subscription.startDate).toLocaleDateString('ar-EG')}</p>
+                    <p className="subscription-date">بداية الاشتراك: {new Date(subscription.startDate).toLocaleDateString('ar-EG-u-nu-latn')}</p>
                     {subscription.status === 'active' && (
-                      <p className="next-billing">التجديد التالي: {new Date(subscription.nextBillingDate).toLocaleDateString('ar-EG')}</p>
+                      <p className="next-billing">التجديد التالي: {new Date(subscription.nextBillingDate).toLocaleDateString('ar-EG-u-nu-latn')}</p>
                     )}
                   </div>
                 </div>

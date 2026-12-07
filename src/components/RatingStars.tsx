@@ -16,7 +16,7 @@ const RatingStars = ({ rating }: RatingStarsProps) => {
   return (
     <span
       style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
-      aria-label={`التقييم ${rating} من 5`}
+      aria-label={`التقييم ${rating.toFixed(1)} من 5`}
       role="img"
     >
       <span
@@ -38,7 +38,7 @@ const RatingStars = ({ rating }: RatingStarsProps) => {
           style={{
             display: 'flex',
             gap: STAR_GAP,
-            color: '#f59e0b',
+            color: '#ff5722',
             position: 'absolute',
             top: 0,
             left: 0,
@@ -53,7 +53,7 @@ const RatingStars = ({ rating }: RatingStarsProps) => {
           ))}
         </span>
       </span>
-      <span style={{ fontSize: '14px', fontWeight: 600, color: '#374151', lineHeight: 1 }}>
+      <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--text-color, #374151)', lineHeight: 1 }}>
         {rating.toFixed(1)}
       </span>
     </span>

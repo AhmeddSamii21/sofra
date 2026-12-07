@@ -33,14 +33,14 @@
 .بطاقة-زجاجية h1 {
   font-size: 2.5rem;
   margin-bottom: 10px;
-  color: #ff6b81;
+  color: #ff5722;
   text-align: center;
 }
 
 .بطاقة-زجاجية h2 {
   font-size: 1.8rem;
   margin: 30px 0 15px;
-  color: #ff6b81;
+  color: #ff5722;
 }
 
 .بطاقة-زجاجية p {
@@ -65,16 +65,16 @@
 .تواصل-للدعم {
   margin-top: 40px;
   padding: 20px;
-  background-color: rgba(255, 107, 129, 0.1);
+  background-color: rgba(255, 87, 34, 0.1);
   border-radius: 15px;
-  border-left: 4px solid #ff6b81;
+  border-left: 4px solid #ff5722;
 }
 
 [data-theme="dark"] .تواصل-للدعم {
-  background-color: rgba(255, 107, 129, 0.2);
+  background-color: rgba(255, 87, 34, 0.18);
 }
 
-.تواصل-للد_SUPPORT p {
+.تواصل-للدعم p {
   font-size: 1.1rem;
   margin-bottom: 15px;
   font-weight: 600;
@@ -94,7 +94,7 @@
 
 .تواصل-للدعم li:before {
   content: "•";
-  color: #ff6b81;
+  color: #ff5722;
   font-size: 1.5rem;
   position: absolute;
   left: 5px;
@@ -157,7 +157,7 @@
     padding: 12px;
   }
 
-  .تواصل-للد_SUPPORT p {
+  .تواصل-للدعم p {
     font-size: 1rem;
   }
 

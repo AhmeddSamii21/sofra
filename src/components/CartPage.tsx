@@ -13,6 +13,7 @@ interface CartPageProps {
   promoCode: string | null
   onApplyPromo: (code: string) => string | null
   onClearPromo: () => void
+  onBrowse: () => void
 }
 
 const CartPage = ({
@@ -23,6 +24,7 @@ const CartPage = ({
   promoCode,
   onApplyPromo,
   onClearPromo,
+  onBrowse,
 }: CartPageProps) => {
   const [promoInput, setPromoInput] = useState('')
   const [promoError, setPromoError] = useState('')
@@ -31,7 +33,12 @@ const CartPage = ({
     return (
       <section className="cart-page">
         <h2 className="cart-title">سلة التسوق</h2>
-        <div className="cart-empty">سلة التسوق فارغة</div>
+        <div className="empty-state-card">
+          <p>سلة التسوق فارغة، ابدأ باختيار أطباقك المفضلة.</p>
+          <button type="button" className="empty-cta" onClick={onBrowse}>
+            تصفح الأطباق
+          </button>
+        </div>
       </section>
     )
   }

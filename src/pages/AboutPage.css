@@ -1,28 +1,27 @@
 .صفحة-من-نحن {
   direction: rtl;
   padding: 2rem;
-  background-color: var(--background-color);
+  background-color: var(--bg-color);
   color: var(--text-color);
-  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
 }
 
-.بطاقة-زجاجية {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.صفحة-من-نحن .بطاقة-زجاجية {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: 1rem;
   padding: 1.5rem;
   margin-bottom: 1rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
 }
 
-.لون-أهلان-وردي {
-  color: #ff6b81;
+.صفحة-من-نحن .لون-أهلان-وردي {
+  color: var(--primary-color);
 }
 
-.زر-اطلب-دلوقتي {
-  background-color: #ff6b81;
-  color: white;
+.صفحة-من-نحن .زر-اطلب-دلوقتي {
+  background-color: var(--primary-color);
+  color: #fff;
   padding: 0.8rem 2rem;
   border: none;
   border-radius: 0.5rem;
@@ -30,15 +29,35 @@
   font-size: 1.2rem;
   display: block;
   margin: 2rem auto;
+  transition: var(--transition);
 }
 
-.شبكة-أقسام {
+.صفحة-من-نحن .زر-اطلب-دلوقتي:hover {
+  filter: brightness(0.92);
+}
+
+.صفحة-من-نحن .شبكة-أقسام {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 1rem;
 }
 
-.أيقونة-صغيرة {
+.صفحة-من-نحن .أيقونة-صغيرة {
   width: 40px;
   height: 40px;
+}
+
+.صفحة-من-نحن h2 {
+  color: var(--primary-color);
+  margin: 1.5rem 0 1rem;
+}
+
+.صفحة-من-نحن h3 {
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.صفحة-من-نحن p {
+  color: var(--text-color);
+  line-height: 1.7;
 }

@@ -36,6 +36,7 @@ const ChefPage = ({
 
   const reviews = getChefReviews(chef)
   const averageRating = getChefAverageRating(chef)
+  const femaleChef = [1, 3, 5, 7].includes(chef.id)
   const isFavoriteDish = (dishName: string) =>
     favorites.dishes.some((dish) => dish.chefId === chef.id && dish.dishName === dishName)
 
@@ -99,7 +100,7 @@ const ChefPage = ({
   const renderReviewDate = (createdAt: string) => {
     const date = new Date(createdAt)
     if (Number.isNaN(date.getTime())) return ''
-    return new Intl.DateTimeFormat('ar-EG', {
+    return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
@@ -122,9 +123,11 @@ const ChefPage = ({
             <span>{chef.area}</span>
             <span>التقييم {averageRating.toFixed(1)}</span>
             <span>{chef.deliveryTime}</span>
-            <span>ابتدأ من {chef.startingPrice} جنيه</span>
+            <span>ابتداءً من {chef.startingPrice} جنيه</span>
           </div>
-          <p className="chef-signature">أشهر أطباقه: {chef.signatureDish}</p>
+          <p className="chef-signature">
+            {femaleChef ? 'أشهر أطباقها' : 'أشهر أطباقه'}: {chef.signatureDish}
+          </p>
           <p className="chef-bio">{chef.bio}</p>
         </div>
       </div>

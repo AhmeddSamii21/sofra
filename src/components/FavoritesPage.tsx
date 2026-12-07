@@ -10,6 +10,7 @@ interface FavoritesPageProps {
   onRemoveChef: (chefId: number) => void
   onRemoveDish: (chefId: number, dishName: string) => void
   onChefClick?: (chefId: number) => void
+  onBrowse: () => void
 }
 
 const FavoritesPage = ({
@@ -17,6 +18,7 @@ const FavoritesPage = ({
   onRemoveChef,
   onRemoveDish,
   onChefClick,
+  onBrowse,
 }: FavoritesPageProps) => {
   const handleImageError = (e: SyntheticEvent<HTMLImageElement>) => {
     const img = e.currentTarget
@@ -44,7 +46,12 @@ const FavoritesPage = ({
       <h1 className="favorites-title">المفضلة</h1>
 
       {isEmpty ? (
-        <p className="favorites-empty">لم نجد شيئاً في المفضلة بعد</p>
+        <div className="empty-state-card">
+          <p>لم نجد شيئاً في المفضلة بعد، أضف الشيفات أو الأطباق التي تحبها.</p>
+          <button type="button" className="empty-cta" onClick={onBrowse}>
+            تصفح الأطباق
+          </button>
+        </div>
       ) : (
         <>
           {favoriteChefs.length > 0 && (

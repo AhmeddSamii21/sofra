@@ -4,58 +4,35 @@
   max-width: 1200px;
   margin: 0 auto;
   min-height: 100vh;
-  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-}
-
-[data-theme="dark"] .points-container {
-  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  background-color: var(--bg-color);
+  color: var(--text-color);
 }
 
 /* Balance Card */
-.balance-card {
-  background: white;
+.points-balance-card {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
   border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
   padding: 2rem;
   text-align: center;
   margin-bottom: 2rem;
-  border: 1px solid #e0e0e0;
-}
-
-[data-theme="dark"] .balance-card {
-  background: #34495e;
-  border-color: #4a5f7a;
 }
 
 .balance-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #2c3e50;
   margin-bottom: 1.5rem;
-  text-align: center;
 }
 
-[data-theme="dark"] .balance-title {
-  color: #ecf0f1;
-}
-
-/* Balance Amount */
 .balance-amount .points-number {
   font-size: 3rem;
   font-weight: 700;
-  color: #2c3e50;
-  margin-right: 1rem;
-}
-
-[data-theme="dark"] .points-number {
-  color: #ecf0f1;
+  margin-left: 0.75rem;
 }
 
 .balance-amount .points-label {
-  font-size: 0.9rem;
-  color: #6c757d;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  font-size: 1rem;
 }
 
 .balance-value {
@@ -65,52 +42,45 @@
 
 .balance-value .value-number {
   font-size: 2rem;
-  font-weight: 600;
-  color: #ff6b6b;
+  font-weight: 700;
 }
 
 .balance-value .value-label {
-  font-size: 0.9rem;
-  color: #6c757d;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  margin-left: 0.5rem;
+  font-size: 0.95rem;
+  margin-right: 0.5rem;
 }
 
-/* Balance Note */
 .balance-note {
   margin-top: 1rem;
   font-size: 0.9rem;
-  color: #6c757d;
+  opacity: 0.9;
 }
 
-[data-theme="dark"] .balance-note {
-  color: #bdc3c7;
+.points-section {
+  margin-bottom: 2.5rem;
 }
 
 /* Section Title */
 .section-title {
   font-size: 1.8rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-color);
   margin-bottom: 1.5rem;
   text-align: right;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid #eee;
-}
-
-[data-theme="dark"] .section-title {
-  color: #ecf0f1;
+  border-bottom: 2px solid var(--border-color);
+  position: relative;
 }
 
 .section-title::after {
   content: '';
   position: absolute;
-  bottom: 0;
+  bottom: -2px;
   right: 0;
-  width: 40px;
-  height: 2px;
-  background: #ff6b6b;
+  width: 46px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--primary-color);
 }
 
 /* Transactions List */
@@ -121,74 +91,58 @@
 }
 
 .transaction-item {
-  background: white;
+  background-color: var(--card-bg);
   border-radius: 12px;
   padding: 1rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border: 1px solid #e0e0e0;
-  transition: all 0.3s ease;
-}
-
-[data-theme="dark"] .transaction-item {
-  background: #34495e;
-  border-color: #4a5f7a;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
 }
 
 .transaction-item:hover {
   transform: translateX(5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow);
 }
 
-[data-theme="dark"] .transaction-item:hover {
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .order-number {
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-color);
   font-size: 0.95rem;
-}
-
-[data-theme="dark"] .order-number {
-  color: #ecf0f1;
 }
 
 .transaction-date {
   font-size: 0.85rem;
-  color: #6c757d;
-}
-
-[data-theme="dark"] .transaction-date {
-  color: #bdc3c7;
+  color: var(--text-light);
 }
 
 .transaction-points {
-  font-weight: 600;
+  font-weight: 700;
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
   font-size: 0.9rem;
+  white-space: nowrap;
 }
 
 .transaction-points.earned {
-  background: #d4edda;
-  color: #155724;
+  background-color: rgba(255, 87, 34, 0.14);
+  color: var(--primary-color);
 }
 
 .transaction-points.spent {
-  background: #f8d7da;
-  color: #721c24;
-}
-
-[data-theme="dark"] .transaction-points.earned {
-  background: #2d6a4f;
-  color: #a8e6cf;
+  background-color: rgba(231, 76, 60, 0.14);
+  color: #b34724;
 }
 
 [data-theme="dark"] .transaction-points.spent {
-  background: #5c3535;
-  color: #f8d7da;
+  color: #ff9b90;
 }
 
 /* Rewards Grid */
@@ -200,115 +154,86 @@
 }
 
 .reward-card {
-  background: white;
+  background-color: var(--card-bg);
   border-radius: 12px;
   padding: 1.5rem;
   text-align: center;
-  border: 1px solid #e0e0e0;
-  transition: all 0.3s ease;
+  border: 1px solid var(--border-color);
+  transition: var(--transition);
 }
 
 .reward-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}
-
-[data-theme="dark"] .reward-card {
-  background: #34495e;
-  border-color: #4a5f7a;
-}
-
-[data-theme="dark"] .reward-card:hover {
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow);
 }
 
 .reward-card.redeemed {
   opacity: 0.7;
-  pointer-events: none;
 }
 
 .reward-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
 .reward-name {
   font-size: 1.2rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-color);
 }
 
 .reward-card.redeemed .reward-name {
-  color: #6c757d;
+  color: var(--text-light);
   text-decoration: line-through;
 }
 
-[data-theme="dark"] .reward-name {
-  color: #ecf0f1;
-}
-
 .reward-points {
-  background: #ff6b6b;
-  color: white;
+  background-color: var(--primary-color);
+  color: #fff;
   padding: 0.3rem 0.8rem;
   border-radius: 20px;
   font-size: 0.85rem;
   font-weight: 600;
-}
-
-.reward-card.redeemed .reward-points {
-  background: #6c757d;
-  color: white;
+  white-space: nowrap;
 }
 
 .reward-description {
   font-size: 0.9rem;
-  color: #6c757d;
+  color: var(--text-light);
   margin-bottom: 1rem;
-}
-
-.reward-card.redeemed .reward-description {
-  color: #aaa;
 }
 
 .reward-button {
   width: 100%;
   padding: 0.8rem;
-  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
-  color: white;
+  background-color: var(--primary-color);
+  color: #fff;
   border: none;
   border-radius: 8px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: var(--transition);
   margin-top: 1rem;
 }
 
 .reward-button:hover:not(:disabled) {
-  background: linear-gradient(135deg, #ee5a24 0%, #ff6b6b 100%);
+  filter: brightness(0.92);
   transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(238, 90, 36, 0.3);
 }
 
 .reward-button:disabled {
-  background: #6c757d;
+  background-color: #9e9e9e;
   cursor: not-allowed;
   transform: none;
-  box-shadow: none;
 }
 
 .reward-button.redeemed {
-  background: #2ecc71;
+  background-color: var(--primary-color);
   cursor: default;
-}
-
-.reward-button.redeemed:hover {
-  background: #27ae60;
-  transform: none;
-  box-shadow: none;
 }
 
 /* Steps List */
@@ -327,8 +252,8 @@
 .step-number {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
-  color: white;
+  background-color: var(--primary-color);
+  color: #fff;
   border-radius: 50%;
   display: flex;
   justify-content: center;
@@ -344,123 +269,61 @@
 .step-title {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-color);
   margin-bottom: 0.3rem;
 }
 
 .step-description {
   font-size: 0.9rem;
-  color: #6c757d;
-  line-height: 1.4;
+  color: var(--text-light);
+  line-height: 1.6;
 }
 
 /* Example Section */
 .example-section {
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 2px solid #eee;
+  border-top: 2px solid var(--border-color);
 }
 
 .example-card {
-  background: white;
+  background-color: var(--card-bg);
   border-radius: 12px;
   padding: 1.5rem;
   text-align: center;
-  border: 1px solid #e0e0e0;
-}
-
-[data-theme="dark"] .example-card {
-  background: #34495e;
-  border-color: #4a5f7a;
+  border: 1px solid var(--border-color);
 }
 
 .example-title {
   font-size: 1.2rem;
   font-weight: 600;
-  color: #2c3e50;
+  color: var(--text-color);
   margin-bottom: 1rem;
-}
-
-[data-theme="dark"] .example-title {
-  color: #ecf0f1;
 }
 
 .example-text {
   font-size: 1rem;
-  color: #495057;
+  color: var(--text-light);
   margin: 0.5rem 0;
 }
 
 .example-amount {
-  color: #ff6b6b;
-  font-weight: 600;
+  color: var(--primary-color);
+  font-weight: 700;
 }
 
 .example-points {
-  color: #2ecc71;
-  font-weight: 600;
+  color: var(--primary-color);
+  font-weight: 700;
 }
 
-/* Dark Mode (prefers-color-scheme) */
-@media (prefers-color-scheme: dark) {
-  .points-container {
-    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
-  }
-  
-  [data-theme="dark"] .balance-card {
-    background: #34495e;
-    border-color: #4a5f7a;
-  }
-  
-  .section-title {
-    color: #ecf0f1;
-  }
-  
-  .order-number {
-    color: #ecf0f1;
-  }
-  
-  .transaction-date {
-    color: #bdc3c7;
-  }
-  
-  .reward-name {
-    color: #ecf0f1;
-  }
-  
-  .reward-description {
-    color: #bdc3c7;
-  }
-  
-  .step-title {
-    color: #ecf0f1;
-  }
-  
-  .step-description {
-    color: #bdc3c7;
-  }
-  
-  .example-title {
-    color: #ecf0f1;
-  }
-  
-  .example-text {
-    color: #a8c8ff;
-  }
-  
-  .success-message {
-    background: #27ae60;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  }
-}
-
-/* Success Message */
+/* Success / error message */
 .success-message {
   position: fixed;
   top: 20px;
   right: 20px;
-  background: #2ecc71;
-  color: white;
+  background-color: var(--primary-color);
+  color: #fff;
   padding: 1rem 1.5rem;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -469,9 +332,8 @@
   animation: slideIn 0.3s ease-out;
 }
 
-[data-theme="dark"] .success-message {
-  background: #27ae60;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+.success-message.error-mode {
+  background-color: #b34724;
 }
 
 @keyframes slideIn {
@@ -487,16 +349,15 @@
 
 /* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .package-card,
   .reward-card,
   .transaction-item {
     transition: none;
   }
-  
+
   .reward-button:hover {
     transform: none;
   }
-  
+
   .success-message {
     animation: none;
   }

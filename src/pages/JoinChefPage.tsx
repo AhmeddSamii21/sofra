@@ -49,7 +49,7 @@ export default function JoinChefPage() {
     }
 
     if (!formData.priceRange.trim()) {
-      newErrors.priceRange = 'الرجاء إدخال نط السعر'
+      newErrors.priceRange = 'الرجاء إدخال نطاق السعر'
     }
 
     if (!formData.bio.trim()) {

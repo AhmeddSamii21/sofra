@@ -208,14 +208,14 @@
   text-align: center;
 }
 .chef-dashboard .availability-btn.available{
-  background-color: #2e9e4f;
+  background-color: var(--primary-color);
   color: white;
-  border-color: #2e9e4f;
+  border-color: var(--primary-color);
 }
 .chef-dashboard .availability-btn.unavailable{
-  background-color: #e74c3c;
+  background-color: #b34724;
   color: white;
-  border-color: #e74c3c;
+  border-color: #b34724;
 }
 .chef-dashboard .availability-btn:hover{
   transform: translateY(-2px);
@@ -266,7 +266,7 @@
   transition: var(--transition);
 }
 .chef-dashboard .star.filled{
-  color: #ffc107;
+  color: #ff5722;
 }
 .chef-dashboard .reviews-count{
   font-size: 1.1rem;

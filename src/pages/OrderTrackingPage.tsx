@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { Order } from '../types';
+import { navigate } from '../router';
 import './OrderTracking.css';
 
 interface TimelineStep {
@@ -12,139 +13,109 @@ interface TimelineStep {
   time?: string;
 }
 
+const stepsConfig = [
+  { id: 'received', name: 'استلمنا الطلب', description: 'تم استلام طلبك بنجاح', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
+  { id: 'preparing', name: 'قيد التحضير', description: 'نحن نحضر طلبك بعناية', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
+  { id: 'ready', name: 'جاهز', description: 'طلبك جاهز للتسليم', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
+  { id: 'delivery', name: 'في الطريق', description: 'السائق في طريقه لك', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6' },
+  { id: 'delivered', name: 'اتسلم', description: 'تم التسليم بنجاح', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' }
+];
+
+const getStatusStep = (status: string): string => {
+  const statusMap: Record<string, string> = {
+    'استلمنا الطلب': 'received',
+    'قيد التحضير': 'preparing',
+    'جاهز': 'ready',
+    'في الطريق': 'delivery',
+    'اتسلم': 'delivered'
+  };
+  return statusMap[status] || 'preparing';
+};
+
+const formatDate = (dateString: string): string => {
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  }).format(date);
+};
+
+const formatTime = (dateString: string): string => {
+  const date = new Date(dateString);
+  if (Number.isNaN(date.getTime())) return '';
+  return new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true
+  }).format(date);
+};
+
+const getOrderTotal = (order: Order): number => {
+  if (typeof order.total === 'number' && order.total > 0) return order.total;
+  return order.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+};
+
 const OrderTrackingPage = () => {
   const [orders, setOrders] = useState<Order[]>([]);
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [timelineSteps, setTimelineSteps] = useState<TimelineStep[]>([]);
 
-  // Timeline steps configuration
-  const stepsConfig = [
-    { id: 'received', name: 'استلمنا الطلب', description: 'تم استلام طلبك بنجاح', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
-    { id: 'preparing', name: 'قيد التحضير', description: 'نحن نحضر طلبك بعناية', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
-    { id: 'ready', name: 'جاهز', description: 'طلبك جاهز للتسليم', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
-    { id: 'delivery', name: 'في الطريق', description: 'السائق في طريقه لك', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6' },
-    { id: 'delivered', name: 'اتسلم', description: 'تم التسليم بنجاح', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' }
-  ];
-
-  // Load orders from localStorage
   useEffect(() => {
-    const savedOrders = localStorage.getItem('طلباتي');
-    if (savedOrders) {
-      const parsedOrders = JSON.parse(savedOrders);
-      setOrders(parsedOrders);
-    } else {
-      // Show demo order if no saved orders
-      const demoOrder: Order = {
-        id: 'demo-order-1',
-        number: 'SF-1001',
-        items: [],
-        customerName: 'عميل تجريبي',
-        phone: '01123456789',
-        address: 'عنوان تجريبي',
-        area: 'المعادي',
-        deliverySlot: '12:00 - 1:00',
-        status: 'قيد التحضير',
-        createdAt: new Date().toISOString(),
-        total: 0
-      };
-      setOrders([demoOrder]);
+    try {
+      const savedOrders = localStorage.getItem('طلباتي');
+      const parsed: unknown = savedOrders ? JSON.parse(savedOrders) : [];
+      setOrders(Array.isArray(parsed) ? (parsed as Order[]) : []);
+    } catch {
+      setOrders([]);
     }
   }, []);
 
-  // Update timeline when selected order changes
   useEffect(() => {
-    if (selectedOrder) {
-      const steps = stepsConfig.map(step => {
-        const stepIndex = stepsConfig.findIndex(s => s.id === step.id);
-        const currentStepIndex = stepsConfig.findIndex(s => s.id === getStatusStep(selectedOrder.status));
-        
-        return {
-          ...step,
-          completed: stepIndex < currentStepIndex,
-          current: stepIndex === currentStepIndex,
-          time: stepIndex < currentStepIndex ? getDemoTime(step.id) : undefined
-        };
-      });
-      setTimelineSteps(steps);
+    if (!selectedOrder) {
+      setTimelineSteps([]);
+      return;
     }
+    const currentStepIndex = stepsConfig.findIndex(
+      (step) => step.id === getStatusStep(selectedOrder.status),
+    );
+    const steps = stepsConfig.map((step, stepIndex) => ({
+      ...step,
+      completed: stepIndex < currentStepIndex,
+      current: stepIndex === currentStepIndex,
+      time: stepIndex < currentStepIndex ? formatTime(selectedOrder.createdAt) : undefined,
+    }));
+    setTimelineSteps(steps);
   }, [selectedOrder]);
-
-  // Determine which step corresponds to the order status
-  const getStatusStep = (status: string): string => {
-    const statusMap: Record<string, string> = {
-      'استلمنا الطلب': 'received',
-      'قيد التحضير': 'preparing',
-      'جاهز': 'ready',
-      'في الطريق': 'delivery',
-      'اتسلم': 'delivered'
-    };
-    return statusMap[status] || 'preparing';
-  };
-
-  // Get demo time for completed steps
-  const getDemoTime = (stepId: string): string => {
-    const timeMap: Record<string, string> = {
-      'received': '10:30 ص',
-      'preparing': '11:00 ص',
-      'ready': '12:15 م',
-      'delivery': '12:45 م'
-    };
-    return timeMap[stepId] || '';
-  };
-
-  // Handle order selection
-  const handleOrderSelect = (order: Order) => {
-    setSelectedOrder(order);
-  };
-
-  // Handle back to orders list
-  const handleBackToOrders = () => {
-    setSelectedOrder(null);
-  };
-
-  // Format date
-  const formatDate = (dateString: string): string => {
-    return new Date(dateString).toLocaleDateString('ar-EG', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric'
-    });
-  };
-
-  // Calculate order total
-  const calculateOrderTotal = (order: Order): number => {
-    return order.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  };
 
   return (
     <div className="order-tracking-page">
       <div className="container">
         {!selectedOrder ? (
           <>
-            <h1>طلباتي</h1>
-            
+            <h1>تتبع الطلب</h1>
+
             {orders.length > 0 ? (
               <div className="orders-list">
                 {orders.map((order) => (
-                  <div key={order.id} className="order-card" onClick={() => handleOrderSelect(order)}>
+                  <div key={order.id} className="order-card" onClick={() => setSelectedOrder(order)}>
                     <div className="order-header">
-                      <span className="order-number">طلب #{order.number}</span>
+                      <span className="order-number">طلب {order.number}</span>
                       <span className={`order-status ${getStatusStep(order.status)}`}>{order.status}</span>
                     </div>
                     <div className="order-details">
                       <p className="order-date">{formatDate(order.createdAt)}</p>
-                      <p className="order-total">
-                        {calculateOrderTotal(order)} جنيه
-                      </p>
+                      <p className="order-total">{getOrderTotal(order)} جنيه</p>
                     </div>
                   </div>
                 ))}
               </div>
             ) : (
               <div className="empty-state">
-                <p>لم تقم بطلب أي شيء بعد</p>
-                <button onClick={() => window.location.hash = '#/'} className="home-button">
-                  العودة للرئيسية
+                <p>لا توجد طلبات لتتبعها بعد، اطلب أول طبق من سفرة.</p>
+                <button type="button" onClick={() => navigate('/dishes')} className="home-button">
+                  تصفح الأطباق
                 </button>
               </div>
             )}
@@ -152,12 +123,12 @@ const OrderTrackingPage = () => {
         ) : (
           <>
             <div className="order-header order-detail-header">
-              <button onClick={handleBackToOrders} className="back-button">
+              <button type="button" onClick={() => setSelectedOrder(null)} className="back-button">
                 ←
               </button>
-              <h1>تفاصيل الطلب #{selectedOrder.number}</h1>
+              <h1>تفاصيل الطلب {selectedOrder.number}</h1>
             </div>
-            
+
             <div className="order-info">
               <div className="info-row">
                 <span className="label">التاريخ:</span>
@@ -171,10 +142,10 @@ const OrderTrackingPage = () => {
               </div>
               <div className="info-row">
                 <span className="label">المبلغ الإجمالي:</span>
-                <span className="value">{calculateOrderTotal(selectedOrder)} جنيه</span>
+                <span className="value">{getOrderTotal(selectedOrder)} جنيه</span>
               </div>
             </div>
-            
+
             <div className="timeline">
               <div className="timeline-steps">
                 {timelineSteps.map((step) => (
@@ -187,9 +158,7 @@ const OrderTrackingPage = () => {
                     <div className="step-content">
                       <div className="step-name">{step.name}</div>
                       <div className="step-description">{step.description}</div>
-                      {step.time && (
-                        <div className="step-time">{step.time}</div>
-                      )}
+                      {step.time && <div className="step-time">{step.time}</div>}
                     </div>
                   </div>
                 ))}

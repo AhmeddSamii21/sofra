@@ -51,24 +51,24 @@
   font-weight: 500;
 }
 .order-tracking-page .order-status.preparing{
-  background-color: rgba(255, 193, 7, 0.1);
-  color: #ffc107;
-  border: 1px solid #ffc107;
+  background-color: rgba(255, 87, 34, 0.1);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
 }
 .order-tracking-page .order-status.ready{
-  background-color: rgba(13, 202, 240, 0.1);
-  color: #0dcaf0;
-  border: 1px solid #0dcaf0;
+  background-color: rgba(255, 87, 34, 0.1);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
 }
 .order-tracking-page .order-status.delivery{
-  background-color: rgba(13, 110, 253, 0.1);
-  color: #0d6efd;
-  border: 1px solid #0d6efd;
+  background-color: rgba(255, 87, 34, 0.12);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
 }
 .order-tracking-page .order-status.delivered{
-  background-color: rgba(25, 135, 84, 0.1);
-  color: #198754;
-  border: 1px solid #198754;
+  background-color: rgba(255, 87, 34, 0.12);
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
 }
 .order-tracking-page .order-details{
   display: flex;
@@ -152,16 +152,16 @@
   font-weight: 500;
 }
 .order-tracking-page .info-row .value.preparing{
-  color: #ffc107;
+  color: var(--primary-color);
 }
 .order-tracking-page .info-row .value.ready{
-  color: #0dcaf0;
+  color: var(--primary-color);
 }
 .order-tracking-page .info-row .value.delivery{
-  color: #0d6efd;
+  color: var(--primary-color);
 }
 .order-tracking-page .info-row .value.delivered{
-  color: #198754;
+  color: var(--primary-color);
 }
 .order-tracking-page .timeline{
   margin-top: 2rem;
@@ -201,8 +201,8 @@
   z-index: 1;
 }
 .order-tracking-page .timeline-step.completed .step-icon{
-  background-color: #198754;
-  border-color: #198754;
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
   color: white;
 }
 .order-tracking-page .timeline-step.current .step-icon{
@@ -213,13 +213,13 @@
 }
 @keyframes pulse{
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.4);
+    box-shadow: 0 0 0 0 rgba(255, 87, 34, 0.4);
   }
   70% {
-    box-shadow: 0 0 0 10px rgba(255, 107, 53, 0);
+    box-shadow: 0 0 0 10px rgba(255, 87, 34, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(255, 107, 53, 0);
+    box-shadow: 0 0 0 0 rgba(255, 87, 34, 0);
   }
 }
 .order-tracking-page .step-icon svg{
@@ -234,12 +234,12 @@
   transition: var(--transition);
 }
 .order-tracking-page .timeline-step.completed .step-content{
-  border-color: #198754;
-  background-color: rgba(25, 135, 84, 0.05);
+  border-color: var(--secondary-color);
+  background-color: rgba(255, 112, 67, 0.06);
 }
 .order-tracking-page .timeline-step.current .step-content{
   border-color: var(--primary-color);
-  background-color: rgba(255, 107, 53, 0.05);
+  background-color: rgba(255, 87, 34, 0.05);
 }
 .order-tracking-page .step-name{
   font-weight: bold;

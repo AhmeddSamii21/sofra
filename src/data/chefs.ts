@@ -99,7 +99,7 @@ export const chefs: Chef[] = [
         price: 250,
         description: "مشويات متنوعة من اللحوم الطازجة مع توابل خاصة",
         ingredients: ["لحم غنم", "دجاج", "بصل", "بهارات"],
-        photo: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80"
+        photo: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80"
       },
       {
         name: "كبدة مشوية",
@@ -414,7 +414,7 @@ export const chefs: Chef[] = [
         price: 350,
         description: "مشوار كامل للعائلة من 4 أشخاص",
         ingredients: ["لحم", "دجاج", "أرز", "مخمرات"],
-        photo: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&h=400&q=80"
+        photo: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&h=400&q=80"
       },
       {
         name: "كشك عائلي",

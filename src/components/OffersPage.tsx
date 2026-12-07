@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 interface OffersPageProps {
   onApplyPromo: (code: string) => string | null
 }
@@ -35,25 +37,40 @@ const offers: Offer[] = [
 ]
 
 const OffersPage = ({ onApplyPromo }: OffersPageProps) => {
+  const [appliedCode, setAppliedCode] = useState<string | null>(null)
+  const [message, setMessage] = useState('')
+
   const handleApply = (code: string) => {
-    onApplyPromo(code)
+    const error = onApplyPromo(code)
+    if (error) {
+      setAppliedCode(null)
+      setMessage(error)
+      return
+    }
+    setAppliedCode(code)
+    setMessage(`تم تطبيق الكود ${code} بنجاح، وسيظهر الخصم في صفحة السلة.`)
   }
 
   return (
     <section className="offers-page">
       <h1 className="offers-title">العروض</h1>
       <p className="offers-subtitle">عروض حصرية على منصتنا لتجربة طعام أصيلة</p>
+      {message && (
+        <p className={`offer-feedback ${appliedCode ? 'success' : 'error'}`} role="status">
+          {message}
+        </p>
+      )}
       <div className="offers-grid">
         {offers.map((offer) => (
-          <div key={offer.id} className="offer-card">
+          <div key={offer.id} className={`offer-card ${appliedCode === offer.code ? 'is-applied' : ''}`}>
             <h2 className="offer-title">{offer.title}</h2>
             <p className="offer-description">{offer.description}</p>
             <div className="offer-footer">
               {offer.code ? (
                 <>
                   <span className="offer-code">{offer.code}</span>
-                  <button type="button" className="offer-cta" onClick={() => offer.code && handleApply(offer.code)}>
-                    {offer.cta}
+                  <button type="button" className="offer-cta" onClick={() => handleApply(offer.code!)}>
+                    {appliedCode === offer.code ? 'تم التطبيق' : offer.cta}
                   </button>
                 </>
               ) : (

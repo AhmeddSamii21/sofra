@@ -13,7 +13,10 @@ export interface PricingResult {
 export const calculatePricing = (subtotal: number, promoCode: string | null): PricingResult => {
   const discount = promoCode === 'SOFRA10' ? Math.round(subtotal * 0.1 * 100) / 100 : 0
   const discountedSubtotal = Math.round((subtotal - discount) * 100) / 100
-  const deliveryFee = promoCode === 'FREEDEL' || discountedSubtotal >= FREE_DELIVERY_THRESHOLD ? 0 : DELIVERY_FEE
+  const deliveryFee =
+    subtotal <= 0 || promoCode === 'FREEDEL' || discountedSubtotal >= FREE_DELIVERY_THRESHOLD
+      ? 0
+      : DELIVERY_FEE
   const total = Math.round((discountedSubtotal + deliveryFee) * 100) / 100
   return { subtotal, discount, discountedSubtotal, deliveryFee, total }
 }

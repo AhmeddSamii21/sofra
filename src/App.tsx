@@ -32,7 +32,10 @@ import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
 import ChefsMapPage from './pages/ChefsMapPage'
 import TermsPage from './pages/TermsPage'
+import ChefsPage from './pages/ChefsPage'
+import DishesPage from './pages/DishesPage'
 import { applyPromoCode } from './utils/pricing'
+import { demoTransactions, pointsRules, type PointsTransaction } from './data/points'
 
 import { navigate, useHashRoute } from './router'
 import './App.css'
@@ -128,7 +131,14 @@ function App() {
     }
   })
   const [reviewsVersion, setReviewsVersion] = useState(0)
+  const [toast, setToast] = useState('')
   const route = useHashRoute()
+
+  useEffect(() => {
+    if (!toast) return
+    const timeout = window.setTimeout(() => setToast(''), 2800)
+    return () => window.clearTimeout(timeout)
+  }, [toast])
 
   useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(cart))
@@ -164,6 +174,7 @@ function App() {
       }
       return [...current, { chefId, dishName, quantity }]
     })
+    setToast(`تمت إضافة ${dishName} إلى السلة`)
   }
 
   const updateQuantity = (chefId: number, dishName: string, quantity: number) => {
@@ -184,6 +195,25 @@ function App() {
     setOrders((current) => [...current, order])
     setCart([])
     setPromoCode(null)
+
+    const earnedPoints = Math.floor((order.total ?? 0) / pointsRules.conversionRate)
+    if (earnedPoints > 0) {
+      try {
+        const saved = localStorage.getItem('معاملات_النقاط')
+        const parsed: unknown = saved ? JSON.parse(saved) : null
+        const existing: PointsTransaction[] = Array.isArray(parsed) ? (parsed as PointsTransaction[]) : demoTransactions
+        const transaction: PointsTransaction = {
+          id: `order-${order.id}`,
+          orderNumber: order.number,
+          date: order.createdAt,
+          points: earnedPoints,
+          type: 'earned',
+        }
+        localStorage.setItem('معاملات_النقاط', JSON.stringify([transaction, ...existing]))
+      } catch {
+        // ignore points storage failures
+      }
+    }
   }
 
   const addUserReview = (chefId: number, author: string, rating: number, comment: string) => {
@@ -285,6 +315,7 @@ function App() {
           onRemoveChef={toggleFavoriteChef}
           onRemoveDish={toggleFavoriteDish}
           onChefClick={(id) => navigate(`/chef/${id}`)}
+          onBrowse={() => navigate('/dishes')}
         />
       )
     }
@@ -303,15 +334,30 @@ function App() {
           promoCode={promoCode}
           onApplyPromo={handleApplyPromo}
           onClearPromo={() => setPromoCode(null)}
+          onBrowse={() => navigate('/dishes')}
         />
       )
     }
 
-    if (route === '/orders') {
-      return <OrdersPage orders={orders} />
+    if (route === '/chefs') {
+      return (
+        <ChefsPage
+          favorites={favorites}
+          onChefClick={(id) => navigate(`/chef/${id}`)}
+          onToggleFavoriteChef={toggleFavoriteChef}
+        />
+      )
     }
 
-    if (route === '/tracking') {
+    if (route === '/dishes') {
+      return <DishesPage onChefClick={(id) => navigate(`/chef/${id}`)} />
+    }
+
+    if (route === '/orders') {
+      return <OrdersPage orders={orders} onBrowse={() => navigate('/dishes')} />
+    }
+
+    if (route === '/track' || route === '/tracking') {
       return <OrderTrackingPage />
     }
 
@@ -348,7 +394,7 @@ function App() {
     }
 
     if (route === '/dish-of-the-day') {
-      return <DishOfTheDayPage />
+      return <DishOfTheDayPage onAddToCart={addToCart} />
     }
 
     if (route === '/about') {
@@ -374,6 +420,7 @@ function App() {
           nextOrderNumber={nextOrderNumber}
           onPlaceOrder={placeOrder}
           onBack={() => navigate('/cart')}
+          onBrowse={() => navigate('/dishes')}
           promoCode={promoCode}
         />
       )
@@ -451,6 +498,11 @@ function App() {
       <Header cartCount={cartCount} favoritesCount={favoritesCount} />
       <main>{renderPage()}</main>
       <Footer />
+      {toast && (
+        <div className="toast" role="status" aria-live="polite">
+          {toast}
+        </div>
+      )}
     </div>
   )
 }

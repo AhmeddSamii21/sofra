@@ -28,36 +28,36 @@ export const pointsRules = {
 export const demoTransactions: PointsTransaction[] = [
   {
     id: '1',
-    orderNumber: '#ORD-2024-001',
-    date: '2024-12-01',
+    orderNumber: 'SF-1001',
+    date: '2026-12-01',
     points: 24,
     type: 'earned'
   },
   {
     id: '2',
-    orderNumber: '#ORD-2024-002',
-    date: '2024-12-03',
+    orderNumber: 'SF-1002',
+    date: '2026-12-03',
     points: 15,
     type: 'earned'
   },
   {
     id: '3',
-    orderNumber: '#ORD-2024-003',
-    date: '2024-12-05',
+    orderNumber: 'SF-1003',
+    date: '2026-12-05',
     points: 8,
     type: 'earned'
   },
   {
     id: '4',
-    orderNumber: '#ORD-2024-004',
-    date: '2024-12-08',
+    orderNumber: 'استبدال - خصم 10 جنيه',
+    date: '2026-12-06',
     points: -50,
     type: 'spent'
   },
   {
     id: '5',
-    orderNumber: '#ORD-2024-005',
-    date: '2024-12-10',
+    orderNumber: 'SF-1004',
+    date: '2026-12-07',
     points: 30,
     type: 'earned'
   }
@@ -67,7 +67,7 @@ export const rewards: Reward[] = [
   {
     id: 'reward-1',
     name: 'خصم 10 جنيه',
-    pointsRequired: 50,
+    pointsRequired: 25,
     description: 'خصم 10 جنيه من قيمة طلبك القادم'
   },
   {

@@ -48,13 +48,13 @@ const NotificationsPage = () => {
   const getNotificationIcon = (type: 'orders' | 'offers' | 'chefs') => {
     switch (type) {
       case 'orders':
-        return <OrderIcon className="w-5 h-5" style={{ color: '#ff6b35' }} />;
+        return <OrderIcon className="w-5 h-5" style={{ color: '#ff5722' }} />;
       case 'offers':
-        return <OfferIcon className="w-5 h-5" style={{ color: '#f7931e' }} />;
+        return <OfferIcon className="w-5 h-5" style={{ color: '#ff7043' }} />;
       case 'chefs':
-        return <ChefIcon className="w-5 h-5" style={{ color: '#4caf50' }} />;
+        return <ChefIcon className="w-5 h-5" style={{ color: '#ff8a65' }} />;
       default:
-        return <OrderIcon className="w-5 h-5" style={{ color: '#ff6b35' }} />;
+        return <OrderIcon className="w-5 h-5" style={{ color: '#ff5722' }} />;
     }
   };
 
