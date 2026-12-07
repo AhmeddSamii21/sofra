@@ -82,13 +82,18 @@ interface DishOfTheDayPageProps {
 }
 
 export default function DishOfTheDayPage({ onAddToCart }: DishOfTheDayPageProps) {
-  const [todayIndex, setTodayIndex] = useState(() => new Date().getDay());
+  const [todayIndex, setTodayIndex] = useState(() => {
+  const day = new Date().getDay();
+  console.log('Initial todayIndex:', day);
+  return day;
+});
   const [timeLeft, setTimeLeft] = useState('جاري حساب الوقت...');
   const [added, setAdded] = useState(false);
 
   const todayDish = weeklyDishes[todayIndex];
 
   useEffect(() => {
+    console.log('useEffect running, setting todayIndex to:', new Date().getDay());
     const updateTimer = () => {
       const now = new Date();
       const endOfDay = new Date();
@@ -177,14 +182,20 @@ export default function DishOfTheDayPage({ onAddToCart }: DishOfTheDayPageProps)
 
       <h2 className="section-title">قائمة الأسبوع</h2>
       <div className="week-grid">
-        {weeklyDishes.map((dish, index) => (
-          <div key={dish.id} className={`dish-card ${index === todayIndex ? 'today' : ''}`}>
-            <h3>{daysOfWeek[index]}</h3>
-            <p>{dish.name}</p>
-            <p className="card-chef">الشيف: {dish.chef}</p>
-            <p className="card-price">{dish.discountedPrice} جنيه</p>
-          </div>
-        ))}
+        {weeklyDishes.map((dish, index) => {
+          console.log(`Dish at index ${index}:`, dish);
+          if (index === 1) { // Monday
+            console.log('Monday dish being rendered:', dish);
+          }
+          return (
+            <div key={dish.id} className={`dish-card ${index === todayIndex ? 'today' : ''}`}>
+              <h3>{daysOfWeek[index]}</h3>
+              <p>{dish.name || 'طبق غير معروف'}</p>
+              <p className="card-chef">الشيف: {dish.chef}</p>
+              <p className="card-price">{dish.discountedPrice} جنيه</p>
+            </div>
+          );
+        })}
       </div>
     </div>
   );
