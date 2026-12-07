@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طبق اليوم - معاينة</title>
+  <style>
+    /* CSS Variables for theme support */
+    :root {
+      /* Light mode colors */
+      --bg-color: #ffffff;
+      --text-color: #2c3e50;
+      --title-color: #2c3e50;
+      --date-color: #7f8c8d;
+      --card-bg: #ffffff;
+      --card-border: #e0e0e0;
+      --chef-color: #7f8c8d;
+      --old-price-color: #95a5a6;
+      --new-price-color: #27ae60;
+      --button-bg: #3498db;
+      --button-text: #ffffff;
+      --button-hover: #2980b9;
+      --dish-card-bg: #f8f9fa;
+      --dish-card-border: transparent;
+      --today-dish-bg: #fff5f5;
+      --card-price-color: #2c3e50;
+      --timer-color: #e74c3c;
+    }
+
+    [data-theme="dark"] {
+      /* Dark mode colors with better contrast */
+      --bg-color: #1a1a1a;
+      --text-color: #f0f0f0;
+      --title-color: #ffffff;
+      --date-color: #b0b0b0;
+      --card-bg: #2d2d2d;
+      --card-border: #404040;
+      --chef-color: #b0b0b0;
+      --old-price-color: #888888;
+      --new-price-color: #4ade80;
+      --button-bg: #3b82f6;
+      --button-text: #ffffff;
+      --button-hover: #2563eb;
+      --dish-card-bg: #3d3d3d;
+      --dish-card-border: transparent;
+      --today-dish-bg: #4a0404;
+      --card-price-color: #ffffff;
+      --timer-color: #ff6b6b;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+    }
+
+    .dish-page-container {
+      padding: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .main-title {
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--title-color);
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .today-date {
+      text-align: center;
+      color: var(--date-color);
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    .today-dish-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      position: relative;
+      margin-bottom: 3rem;
+      border: 1px solid var(--card-border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .badge {
+      background: #ff6b6b;
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .chef-name {
+      color: var(--chef-color);
+      margin: 0.5rem 0;
+      font-size: 1rem;
+    }
+
+    .description {
+      color: var(--text-color);
+      margin: 1rem 0;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .price-container {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: var(--old-price-color);
+      font-size: 1rem;
+    }
+
+    .new-price {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--new-price-color);
+    }
+
+    .order-button {
+      background: var(--button-bg);
+      color: var(--button-text);
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-top: 1rem;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .order-button:hover {
+      background: var(--button-hover);
+      transform: translateY(-2px);
+    }
+
+    .order-button:active {
+      transform: translateY(0);
+    }
+
+    .order-button.disabled {
+      background: var(--old-price-color);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .order-button.disabled:hover {
+      background: var(--old-price-color);
+      transform: none;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+    }
+
+    .dish-card {
+      background: var(--dish-card-bg);
+      padding: 1.2rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 2px solid var(--dish-card-border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dish-card.today {
+      border-color: #ff6b6b;
+      background: var(--today-dish-bg);
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+      position: relative;
+      overflow: hidden;
+      padding-top: 2.2rem;
+    }
+
+    .dish-card.today::before {
+      content: 'اليوم';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: #ff6b6b;
+      color: white;
+      text-align: center;
+      padding: 0.2rem;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .dish-card h3 {
+      color: var(--title-color);
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .dish-card p {
+      color: var(--text-color);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .card-price {
+      font-weight: bold;
+      color: var(--card-price-color);
+      font-size: 1rem;
+      margin-top: auto;
+    }
+
+    /* Timer styling */
+    .timer {
+      color: var(--timer-color);
+      font-weight: bold;
+      margin: 1.5rem 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .timer svg {
+      flex-shrink: 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .dish-page-container {
+        padding: 1rem;
+      }
+      
+      .today-dish-card {
+        padding: 1.5rem;
+      }
+      
+      .main-title {
+        font-size: 2rem;
+      }
+      
+      .week-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 0.8rem;
+      }
+    }
+
+    /* High contrast mode support */
+    @media (prefers-contrast: high) {
+      .dish-page-container {
+        border: 2px solid var(--text-color);
+      }
+      
+      .today-dish-card {
+        border-width: 2px;
+      }
+      
+      .dish-card {
+        border-width: 2px;
+      }
+      
+      .order-button {
+        border: 2px solid var(--button-text);
+      }
+    }
+
+    /* Theme switcher */
+    .theme-switcher {
+      position: fixed;
+      top: 1rem;
+      left: 1rem;
+      z-index: 1000;
+    }
+
+    .theme-switcher button {
+      background: var(--button-bg);
+      color: var(--button-text);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .theme-switcher button:hover {
+      background: var(--button-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="theme-switcher">
+    <button onclick="toggleTheme()">تبديل الوضع</button>
+  </div>
+
+  <div class="dish-page-container">
+    <h1 class="main-title">طبق اليوم</h1>
+    <p class="today-date">الاثنين 7 ديسمبر 2026</p>
+    
+    <div class="today-dish-card">
+      <div class="badge">خصم 20%</div>
+      <h2>كشري مصري أصيل</h2>
+      <p class="chef-name">الشيف: محمد</p>
+      <p class="description">كشري مصري بجميع إضافاته والدقة والشطة.</p>
+      <div class="price-container">
+        <span class="old-price">80 جنيه</span>
+        <span class="new-price">64 جنيه</span>
+      </div>
+      <p class="timer">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: middle; margin-right: 0.5rem;">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        الوقت المتبقي: <span id="timer">23:59:59</span>
+      </p>
+      <button class="order-button" id="orderButton" onclick="handleOrder()">اطلب طبق اليوم</button>
+    </div>
+
+    <h2 class="section-title">قائمة الأسبوع</h2>
+    <div class="week-grid">
+      <div class="dish-card today">
+        <h3>الاثنين</h3>
+        <p>كشري مصري أصيل</p>
+        <p class="card-price">64 جنيه</p>
+      </div>
+      <div class="dish-card">
+        <h3>الثلاثاء</h3>
+        <p>محشي مشكل فاخر</p>
+        <p class="card-price">120 جنيه</p>
+      </div>
+      <div class="dish-card">
+        <h3>الأربعاء</h3>
+        <p>مشويات كاملة</p>
+        <p class="card-price">200 جنيه</p>
+      </div>
+      <div class="dish-card">
+        <h3>الخميس</h3>
+        <p>فتة موزة ضاني</p>
+        <p class="card-price">240 جنيه</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Theme toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const currentTheme = html.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+
+    // Countdown timer
+    function updateTimer() {
+      const now = new Date();
+      const endOfDay = new Date();
+      endOfDay.setHours(23, 59, 59, 999);
+      const diff = endOfDay.getTime() - now.getTime();
+      
+      const timerElement = document.getElementById('timer');
+      const orderButton = document.getElementById('orderButton');
+      
+      if (diff <= 0) {
+        timerElement.textContent = 'انتهى العرض';
+        orderButton.textContent = 'انتهى العرض';
+        orderButton.classList.add('disabled');
+        orderButton.disabled = true;
+        return;
+      }
+      
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      
+      // Format with leading zeros for better display
+      const formattedHours = hours.toString().padStart(2, '0');
+      const formattedMinutes = minutes.toString().padStart(2, '0');
+      const formattedSeconds = seconds.toString().padStart(2, '0');
+      
+      timerElement.textContent = `${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
+    }
+
+    // Handle order
+    function handleOrder() {
+      const orderButton = document.getElementById('orderButton');
+      if (orderButton.disabled) return;
+      
+      localStorage.setItem('طبق_اليوم', 'كشري مصري أصيل');
+      orderButton.textContent = 'تم اختيار طبق اليوم';
+    }
+
+    // Initial call and update every second
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>

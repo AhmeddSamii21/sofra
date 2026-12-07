@@ -10,24 +10,64 @@ const PointsPage: React.FC = () => {
   const [successMessage, setSuccessMessage] = useState<string>('');
 
   useEffect(() => {
-    // Load balance from localStorage or set to 94 for demo purposes
+    // Calculate points from saved orders with enhanced validation
+    const savedOrders = localStorage.getItem('طلباتي');
+    let calculatedPoints = 0;
+    
+    if (savedOrders) {
+      try {
+        const orders = JSON.parse(savedOrders);
+        if (Array.isArray(orders) && orders.length > 0) {
+          const totalSpent = orders.reduce((sum: number, order: any) => {
+            const orderTotal = typeof order.total === 'number' ? order.total : 0;
+            return sum + (orderTotal >= 0 ? orderTotal : 0);
+          }, 0);
+          calculatedPoints = Math.floor(totalSpent / pointsRules.conversionRate);
+        }
+      } catch (error) {
+        console.error('Error parsing saved orders:', error);
+        calculatedPoints = 120;
+      }
+    }
+    
+    // Ensure points is always a valid number and not negative
+    calculatedPoints = Math.max(0, isNaN(calculatedPoints) ? 120 : calculatedPoints);
+    
+    // Check if there's a saved balance in localStorage
     const savedBalance = localStorage.getItem('رصيد_النقاط');
     if (savedBalance) {
       try {
         const balance = parseInt(savedBalance, 10);
-        if (!isNaN(balance)) {
+        if (!isNaN(balance) && balance >= 0) {
           setTotalPoints(balance);
-        } else {
-          setTotalPoints(94);
+          return; // Use saved balance if it exists
         }
       } catch (error) {
         console.error('Error parsing saved balance:', error);
-        setTotalPoints(94);
       }
-    } else {
-      setTotalPoints(94);
     }
     
+    // Also calculate from transactions if they exist
+    const savedTransactions = localStorage.getItem('معاملات_النقاط');
+    if (savedTransactions) {
+      try {
+        const loadedTransactions = JSON.parse(savedTransactions);
+        if (Array.isArray(loadedTransactions)) {
+          const earnedPoints = loadedTransactions
+            .filter(t => t.type === 'earned')
+            .reduce((sum, t) => sum + t.points, 0);
+          const spentPoints = Math.abs(loadedTransactions
+            .filter(t => t.type === 'spent')
+            .reduce((sum, t) => sum + t.points, 0));
+          calculatedPoints = Math.max(0, earnedPoints - spentPoints);
+        }
+      } catch (error) {
+        console.error('Error calculating points from transactions:', error);
+      }
+    }
+    
+    setTotalPoints(calculatedPoints);
+
     // Load redeemed rewards from localStorage with enhanced validation
     const savedRedeemed = localStorage.getItem('نقاطي');
     if (savedRedeemed) {
@@ -134,7 +174,8 @@ const PointsPage: React.FC = () => {
           <span className="value-label">جنيه خصم</span>
         </div>
         <div className="balance-note">
-          رصيد تجريبي
+          {localStorage.getItem('رصيد_النقاط') ? 'رصيدك الفعلي' : 
+           localStorage.getItem('طلباتي') ? 'بناءً على طلباتك السابقة' : 'رصيد تجريبي'}
         </div>
       </div>
 
