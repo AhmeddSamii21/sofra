@@ -17,13 +17,13 @@ const ContactPage: React.FC = () => {
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
-    // Check for dark mode preference
+    // التحقق من تفضيل الوضع المظلم
     const savedTheme = localStorage.getItem('theme');
     if (savedTheme === 'dark') {
       setIsDarkMode(true);
     }
     
-    // Listen for theme changes
+    // الاستماع لتغييرات الموضوع
     const handleThemeChange = () => {
       setIsDarkMode(document.documentElement.getAttribute('data-theme') === 'dark');
     };

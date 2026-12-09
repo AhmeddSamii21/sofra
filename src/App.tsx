@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react' // Logo update deployment trigger
+import { useEffect, useState } from 'react' // تحديث شعار النشر
 import {
   chefs,
   getChefAverageRating,
@@ -196,8 +196,8 @@ function App() {
     setCart([])
     setPromoCode(null)
 
-    const earnedPoints = Math.floor((order.total ?? 0) / pointsRules.conversionRate)
-    if (earnedPoints > 0) {
+    const نقاط_المكافأة = Math.floor((order.total ?? 0) / pointsRules.conversionRate)
+    if (نقاط_المكافأة > 0) {
       try {
         const saved = localStorage.getItem('معاملات_النقاط')
         const parsed: unknown = saved ? JSON.parse(saved) : null
@@ -206,7 +206,7 @@ function App() {
           id: `order-${order.id}`,
           orderNumber: order.number,
           date: order.createdAt,
-          points: earnedPoints,
+          points: نقاط_المكافأة,
           type: 'اكسبت',
         }
         localStorage.setItem('معاملات_النقاط', JSON.stringify([transaction, ...existing]))

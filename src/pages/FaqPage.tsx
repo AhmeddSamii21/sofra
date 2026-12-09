@@ -77,7 +77,7 @@ const FaqPage = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('الكل');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  // Categories for filtering
+  // الفئات للتصفية
   const categories = [
     { id: 'الكل', name: 'الكل' },
     { id: 'طلب_وتوصيل', name: 'الطلب والتوصيل' },
@@ -86,11 +86,11 @@ const FaqPage = () => {
     { id: 'شيفات', name: 'الشيفات' }
   ];
 
-  // Filter FAQs based on search term and category
+  // تصفية الأسئلة بناءً على مصطلح البحث والفئة
   useEffect(() => {
     let result = faqs;
 
-    // Filter by search term
+    // التصفية حسب مصطلح البحث
     if (searchTerm) {
       result = result.filter(faq => 
         faq.question.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -98,7 +98,7 @@ const FaqPage = () => {
       );
     }
 
-    // Filter by category
+    // التصفية حسب الفئة
     if (selectedCategory !== 'الكل') {
       result = result.filter(faq => faq.category === selectedCategory);
     }

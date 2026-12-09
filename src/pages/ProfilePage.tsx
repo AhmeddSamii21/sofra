@@ -61,31 +61,31 @@ const ProfilePage = () => {
 
   // تحميل البيانات من التخزين المحلي عند تحميل المكون
   useEffect(() => {
-    // Load user profile
+    // تحميل الملف الشخصي
     const savedProfile = localStorage.getItem('الملف_الشخصي');
     if (savedProfile) {
       setUserProfile(JSON.parse(savedProfile));
     }
 
-    // Load addresses
+    // تحميل العناوين
     const savedAddresses = localStorage.getItem('عناويني');
     if (savedAddresses) {
       setAddresses(JSON.parse(savedAddresses));
     }
 
-    // Load orders
+    // تحميل الطلبات
     const savedOrders = localStorage.getItem('طلباتي');
     if (savedOrders) {
       setOrders(JSON.parse(savedOrders));
     }
 
-    // Load subscriptions
+    // تحميل الاشتراكات
     const savedSubscriptions = localStorage.getItem('اشتراكاتي');
     if (savedSubscriptions) {
       setSubscriptions(JSON.parse(savedSubscriptions));
     }
 
-    // Load favorites
+    // تحميل المفضلة
     const savedFavorites = localStorage.getItem('favorites') ?? localStorage.getItem('المفضلة');
     if (savedFavorites) {
       try {
@@ -146,7 +146,7 @@ const ProfilePage = () => {
 
     const updatedAddresses = [...addresses, address];
     
-    // If this is set as default, remove default from other addresses
+    // إذا تم تعيين هذا كافتراضي، قم بإزالة الإعدادية الافتراضية من العناوين الأخرى
     if (newAddress.isDefault) {
       updatedAddresses.forEach(addr => {
         addr.isDefault = addr.id === address.id;
@@ -168,7 +168,7 @@ const ProfilePage = () => {
   const deleteAddress = (id: string) => {
     const updatedAddresses = addresses.filter(addr => addr.id !== id);
     
-    // If we're deleting the default address, make the first one default
+    // إذا كنا نحذف العنوان الافتراضي، اجعل الأول افتراضيًا
     if (addresses.find(addr => addr.id === id)?.isDefault && updatedAddresses.length > 0) {
       updatedAddresses[0].isDefault = true;
     }

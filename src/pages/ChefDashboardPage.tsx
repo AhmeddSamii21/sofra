@@ -116,7 +116,7 @@ const ChefDashboardPage = () => {
         if (mapped.length > 0) setOrders(mapped);
       }
     } catch {
-      // keep demo orders if storage is corrupted
+      // الحفاظ على الطلبات التجريبية إذا كان التخزين تالفًا
     }
 
     const savedDishes = localStorage.getItem('أطباق_الشيف');
@@ -127,7 +127,7 @@ const ChefDashboardPage = () => {
           setDishes(parsed as Dish[]);
         }
       } catch {
-        // keep chef dishes if storage is corrupted
+        // الحفاظ على أطباق الشيف إذا كان التخزين تالفًا
       }
     }
   }, []);

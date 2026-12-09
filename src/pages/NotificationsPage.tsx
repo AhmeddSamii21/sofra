@@ -22,7 +22,7 @@ const NotificationsPage = () => {
     filter === 'all' || notification.type === filter
   );
 
-  // Sort by unread first, then by time
+  // الترتيب حسب غير المقروء أولاً، ثم حسب الوقت
   const sortedNotifications = [...filteredNotifications].sort((a, b) => {
     if (a.read !== b.read) {
       return a.read ? 1 : -1;
