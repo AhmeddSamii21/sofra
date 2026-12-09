@@ -162,7 +162,7 @@ export const chefs: Chef[] = [
         price: 160,
         description: "دجاج محشو بالأرز والبقدونس والبصل",
         ingredients: ["دجاج", "أرز", "بقدونس", "بصل"],
-        photo: "https://images.unsplash.com/photo-1592470499219-c55c47f57a7c?auto=format&fit=crop&w=600&h=400&q=80"
+        photo: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=600&h=400&q=80"
       },
       {
         name: "كشك محشي",

@@ -126,14 +126,14 @@
 
 .نهر-النيل {
   fill: none;
-  stroke: #e64a19;
+  stroke: #c9ced6;
   stroke-width: 16;
   stroke-linecap: round;
   opacity: 0.55;
 }
 
 [data-theme="dark"] .نهر-النيل {
-  stroke: #bf360c;
+  stroke: #4a4f57;
   opacity: 0.45;
 }
 

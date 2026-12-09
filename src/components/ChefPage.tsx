@@ -134,7 +134,7 @@ const ChefPage = ({
 
       <div className="chef-dishes">
         <h2>الأطباق</h2>
-        {chef.dishes.map((dish) => {
+                {chef.dishes.map((dish) => {
           const favorite = isFavoriteDish(dish.name)
           return (
             <div key={dish.name} className="chef-dish-card" onClick={() => handleDishClick(dish)}>
@@ -142,7 +142,7 @@ const ChefPage = ({
                 type="button"
                 className={`favorite-heart small dish-favorite-heart ${favorite ? 'active' : ''}`}
                 onClick={(event) => handleDishFavoriteClick(event, dish.name)}
-                aria-label={favorite ? 'إزالة الطبق من المفضلة' : 'إضافة الطبق للمفضلة'}
+                aria-label={favorite ? 'إزالة الطبق من المفضلة' : 'إضافة الطبق إلى المفضلة'}
               >
                 <HeartIcon filled={favorite} />
               </button>
@@ -151,11 +151,20 @@ const ChefPage = ({
                 <h3 className="dish-name">{dish.name}</h3>
                 <p className="dish-price">{dish.price} جنيه</p>
                 <p className="dish-desc">{dish.description}</p>
+                <button
+                  type="button"
+                  className="dish-actions dish-card-add"
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    onAddToCart(chef.id, dish.name, 1)
+                  }}
+                >
+                  أضف إلى السلة
+                </button>
               </div>
             </div>
           )
-        })}
-      </div>
+        })}      </div>
 
       <section className="reviews-section">
         <h2>التعليقات</h2>

@@ -34,10 +34,18 @@ import ChefsMapPage from './pages/ChefsMapPage'
 import TermsPage from './pages/TermsPage'
 import ChefsPage from './pages/ChefsPage'
 import DishesPage from './pages/DishesPage'
+import PrivacyPage from './pages/PrivacyPage'
 import { applyPromoCode } from './utils/pricing'
 import { demoTransactions, pointsRules, type PointsTransaction } from './data/points'
 
 import { navigate, useHashRoute } from './router'
+
+const RedirectTo = ({ to }: { to: string }) => {
+  useEffect(() => {
+    navigate(to)
+  }, [to])
+  return null
+}
 import './App.css'
 
 const normalizeArabic = (value: string): string => {
@@ -270,7 +278,14 @@ function App() {
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
   const favoritesCount = favorites.chefIds.length + favorites.dishes.length
-  const nextOrderNumber = 1000 + orders.length + 1
+  const nextOrderNumber = (() => {
+    const maxFromOrders = orders.reduce((max, order) => {
+      const match = /SF-(\d+)/.exec(order.number)
+      const value = match ? Number(match[1]) : 0
+      return Math.max(max, value)
+    }, 1000)
+    return maxFromOrders + 1
+  })()
 
   const normalizedQuery = normalizeArabic(searchQuery)
 
@@ -377,8 +392,16 @@ function App() {
       return <NotificationsPage />
     }
 
+    if (route === '/dashboard') {
+      return <RedirectTo to="/chef-dashboard" />
+    }
+
     if (route === '/chef-dashboard') {
       return <ChefDashboardPage />
+    }
+
+    if (route === '/privacy') {
+      return <PrivacyPage />
     }
 
     if (route === '/faq') {

@@ -849,6 +849,16 @@ svg {
   background-color: var(--secondary-color);
 }
 
+.dish-card-add {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Keep every SVG inside the dish modal small so the layout never stretches */
 .dish-modal svg {
   max-width: 24px;
@@ -1984,7 +1994,7 @@ svg {
   left: 0;
   width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  background: var(--primary-color);
   transform: scaleX(0);
   transition: transform 0.3s ease;
 }
@@ -2368,9 +2378,14 @@ svg {
   border-color: rgba(255, 87, 34, 0.25);
 }
 
+[data-theme="dark"] .notification-card {
+  background-color: #2a2a2a;
+  border-color: #3a3a3a;
+}
+
 [data-theme="dark"] .notification-card.unread {
-  background-color: rgba(255, 112, 67, 0.12);
-  border-color: rgba(255, 112, 67, 0.4);
+  background-color: #2f2f2f;
+  border-color: #4a4a4a;
 }
 
 .notification-icon {
