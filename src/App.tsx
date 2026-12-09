@@ -443,39 +443,43 @@ function App() {
     return (
       <>
         <Hero searchValue={searchQuery} onSearch={setSearchQuery} />
-        <Categories selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
-        <div className="home-filters">
-          <label className="filter-field">
-            <span className="filter-label">المنطقة</span>
-            <select
-              className="filter-select"
-              value={areaFilter}
-              onChange={(event) => setAreaFilter(event.target.value)}
-              aria-label="المنطقة"
-            >
-              <option value="الكل">كل المناطق</option>
-              {areas.map((area) => (
-                <option key={area} value={area}>
-                  {area}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="filter-field">
-            <span className="filter-label">الترتيب</span>
-            <select
-              className="filter-select"
-              value={sortBy}
-              onChange={(event) => setSortBy(event.target.value)}
-              aria-label="ترتيب النتائج"
-            >
-              <option value="none">الترتيب الافتراضي</option>
-              <option value="rating">الأعلى تقييماً</option>
-              <option value="price">الأقل سعراً</option>
-              <option value="delivery">الأسرع توصيلاً</option>
-            </select>
-          </label>
-        </div>
+        <section className="browse-section">
+          <div className="browse-card">
+            <Categories selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
+            <div className="home-filters">
+              <label className="filter-field">
+                <span className="filter-label">المنطقة</span>
+                <select
+                  className="filter-select"
+                  value={areaFilter}
+                  onChange={(event) => setAreaFilter(event.target.value)}
+                  aria-label="المنطقة"
+                >
+                  <option value="الكل">كل المناطق</option>
+                  {areas.map((area) => (
+                    <option key={area} value={area}>
+                      {area}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="filter-field">
+                <span className="filter-label">الترتيب</span>
+                <select
+                  className="filter-select"
+                  value={sortBy}
+                  onChange={(event) => setSortBy(event.target.value)}
+                  aria-label="ترتيب النتائج"
+                >
+                  <option value="none">الترتيب الافتراضي</option>
+                  <option value="rating">الأعلى تقييماً</option>
+                  <option value="price">الأقل سعراً</option>
+                  <option value="delivery">الأسرع توصيلاً</option>
+                </select>
+              </label>
+            </div>
+          </div>
+        </section>
         {filteredChefs.length > 0 ? (
           <FeaturedChefs
             chefs={filteredChefs}
