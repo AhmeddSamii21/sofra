@@ -38,13 +38,13 @@ const FeaturedChefs = ({
       <div className="featured-container">
         <h2>أشهر الشيفات</h2>
         <div className="chefs-grid">
-          {chefList.map((chef) => {
+          {chefList.map((chef, index) => {
             const isFavorite = isFavoriteChef(chef.id)
             return (
               <div
                 key={chef.id}
                 className="chef-card"
-                style={{ cursor: 'pointer' }}
+                style={{ cursor: 'pointer', animationDelay: `${index * 0.06}s` }}
                 onClick={() => onChefClick?.(chef.id)}
               >
                 <button
@@ -55,31 +55,36 @@ const FeaturedChefs = ({
                 >
                   <HeartIcon filled={isFavorite} />
                 </button>
-                <img
-                  className="chef-image"
-                  src={chefImages[chef.id] ?? chefImageFallback}
-                  alt={chef.name}
-                  loading="lazy"
-                  onError={handleImageError}
-                />
+                <div className="chef-image">
+                  {chefImages[chef.id] ? (
+                    <img
+                      src={chefImages[chef.id]}
+                      alt={chef.name}
+                      loading="lazy"
+                      onError={handleImageError}
+                    />
+                  ) : (
+                    <div className="chef-image-fallback">{chef.name.charAt(0)}</div>
+                  )}
+                </div>
                 <div className="chef-info">
                   <h3 className="chef-name">{chef.name}</h3>
-                  <p className="chef-area" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <p className="chef-area">
                     <PinIcon style={{ width: 16, height: 16, flexShrink: 0 }} />
                     <span>{chef.area}</span>
                   </p>
-                  <div className="chef-rating" style={{ margin: '8px 0' }}>
+                  <div className="chef-rating">
                     <RatingStars rating={getChefAverageRating(chef)} />
                   </div>
-                  <p className="chef-delivery" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <p className="chef-delivery">
                     <ClockIcon style={{ width: 16, height: 16, flexShrink: 0 }} />
                     <span>{chef.deliveryTime}</span>
                   </p>
                   <p className="chef-price">
                     من {chef.startingPrice} جنيه
                   </p>
-                  <p className="chef-signature" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <StarIcon filled={true} style={{ width: 16, height: 16, flexShrink: 0, color: '#ff5722' }} />
+                  <p className="chef-signature">
+                    <StarIcon filled={true} style={{ width: 16, height: 16, flexShrink: 0, color: 'var(--brand)' }} />
                     <span>طبق مميز: {chef.signatureDish}</span>
                   </p>
                 </div>
