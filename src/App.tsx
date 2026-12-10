@@ -153,6 +153,15 @@ function App() {
   }, [toast])
 
   useEffect(() => {
+    if (toast) {
+      const toastElement = document.querySelector('.toast')
+      if (toastElement) {
+        toastElement.classList.add('show')
+      }
+    }
+  }, [toast])
+
+  useEffect(() => {
     localStorage.setItem('cart', JSON.stringify(cart))
   }, [cart])
 
@@ -526,11 +535,20 @@ function App() {
 
   return (
     <div className="app">
+      <div className="bubbles">
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+        <div className="bubble"></div>
+      </div>
       <Header cartCount={cartCount} favoritesCount={favoritesCount} />
       <main>{renderPage()}</main>
       <Footer />
       {toast && (
-        <div className="toast" role="status" aria-live="polite">
+        <div className="toast show" role="status" aria-live="polite">
           {toast}
         </div>
       )}
