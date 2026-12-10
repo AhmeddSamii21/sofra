@@ -56,7 +56,11 @@ export default function SubscriptionsPage() {
       const selectedPlanData = subscriptionPlans.find(plan => plan.id === formData.plan)
       const subscription = {
         id: Date.now(),
-        ...formData,
+        customerName: formData.name,
+        phone: formData.phone,
+        area: formData.area,
+        planId: formData.plan,
+        startDay: formData.startDay,
         name: selectedPlanData?.name ?? 'خطة اشتراك',
         price: selectedPlanData?.price ?? 0,
         status: 'active',

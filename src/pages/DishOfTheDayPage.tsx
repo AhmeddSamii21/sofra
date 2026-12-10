@@ -14,15 +14,6 @@ interface DishOfTheDay {
 const weeklyDishes: DishOfTheDay[] = [
   {
     id: 0,
-    chefId: 2,
-    name: 'محشي دجاج',
-    chef: 'أحمد الطباخ',
-    price: 160,
-    discountedPrice: 128,
-    description: 'دجاج محشو بالأرز والبقدونس والبصل بخلطة بيتي.',
-  },
-  {
-    id: 1,
     chefId: 1,
     name: 'مشويات كاملة',
     chef: 'أمينة المشويات',
@@ -31,13 +22,22 @@ const weeklyDishes: DishOfTheDay[] = [
     description: 'مشويات متنوعة من اللحوم الطازجة مع توابل خاصة.',
   },
   {
+    id: 1,
+    chefId: 2,
+    name: 'محشي دجاج',
+    chef: 'أحمد الطباخ',
+    price: 160,
+    discountedPrice: 128,
+    description: 'دجاج محشو بالأرز والبقدونس والبصل بخلطة بيتي.',
+  },
+  {
     id: 2,
     chefId: 4,
     name: 'كشري',
     chef: 'محمد الشيف',
     price: 60,
     discountedPrice: 48,
-    description: 'كشري مصري أصيل بالبطاطا والبهارات والدجاج.',
+    description: 'كشري مصري أصيل بالأرز والعدس والمكرونة والصلصة.',
   },
   {
     id: 3,
@@ -64,7 +64,7 @@ const weeklyDishes: DishOfTheDay[] = [
     chef: 'أمينة المشويات',
     price: 180,
     discountedPrice: 144,
-    description: 'كبدة مشوية بطريقة تقليدية مع صلصة فواكه.',
+    description: 'كبدة مشوية على الفحم بطريقة تقليدية مع البصل والفلفل.',
   },
   {
     id: 6,

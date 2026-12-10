@@ -17,12 +17,13 @@ export interface Reward {
   id: string;
   name: string;
   pointsRequired: number;
+  discountValue: number;
   description: string;
 }
 
 export const pointsRules = {
-  conversionRate: 10, // 10 جنيه = 1 نقطة
-  pointsToValue: 10 // 10 نقاط = 10 جنيه خصم
+  conversionRate: 10, // كل 10 جنيه إنفاق = 1 نقطة
+  pointsToValue: 25 // 25 نقطة تكفي لأصغر جائزة (خصم 10 جنيه)
 };
 
 export const demoTransactions: PointsTransaction[] = [
@@ -68,18 +69,31 @@ export const rewards: Reward[] = [
     id: 'reward-1',
     name: 'خصم 10 جنيه',
     pointsRequired: 25,
-    description: 'خصم 10 جنيه من قيمة طلبك القادم'
+    discountValue: 10,
+    description: 'خصم 10 جنيه من قيمة طلبك القادم مقابل 25 نقطة'
   },
   {
     id: 'reward-2',
     name: 'خصم 20 جنيه',
     pointsRequired: 100,
-    description: 'خصم 20 جنيه من قيمة طلبك القادم'
+    discountValue: 20,
+    description: 'خصم 20 جنيه من قيمة طلبك القادم مقابل 100 نقطة'
   },
   {
     id: 'reward-3',
     name: 'خصم 30 جنيه',
     pointsRequired: 150,
-    description: 'خصم 30 جنيه من قيمة طلبك القادم'
+    discountValue: 30,
+    description: 'خصم 30 جنيه من قيمة طلبك القادم مقابل 150 نقطة'
   }
 ];
+
+// أكبر خصم فعلي يمكن شراؤه بالرصيد الحالي، اعتماداً على الجوائز المتاحة.
+// مثال: 27 نقطة تكفي لجائزة الـ 25 نقطة (خصم 10 جنيه) وليس 20 جنيه.
+export const getRedeemableDiscount = (points: number): number => {
+  const validPoints = Math.max(0, Math.floor(Number.isFinite(points) ? points : 0))
+  const affordable = rewards
+    .filter((reward) => reward.pointsRequired <= validPoints)
+    .sort((a, b) => b.discountValue - a.discountValue)[0]
+  return affordable ? affordable.discountValue : 0
+}

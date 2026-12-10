@@ -3204,7 +3204,7 @@ svg {
 /* Global toast */
 .toast {
   position: fixed;
-  bottom: 1.5rem;
+  bottom: 5.5rem;
   left: 50%;
   transform: translateX(-50%);
   background-color: var(--primary-color);
@@ -3215,6 +3215,12 @@ svg {
   z-index: 2000;
   font-weight: 600;
   animation: toast-in 0.25s ease-out;
+}
+
+@media (min-width: 769px) {
+  .toast {
+    bottom: 1.5rem;
+  }
 }
 
 @keyframes toast-in {

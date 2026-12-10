@@ -18,11 +18,11 @@ export const packagesData: Package[] = [
   },
   {
     id: 'family-gathering',
-    name: 'عزومة عيلة',
+    name: 'عزومة عائلية',
     people: 10,
     price: 1400,
     dishes: ['6 أطباق رئيسية', 'أرز', 'محاشي', 'سلطة', 'حلويات'],
-    chef: 'عمر الشيف'
+    chef: 'أحمد الطباخ'
   },
   {
     id: 'ramadan-gathering',
@@ -38,6 +38,6 @@ export const packagesData: Package[] = [
     people: 20,
     price: 3000,
     dishes: ['بوفيه مفتوح: 8 أطباق', 'أرز', 'سلطات', 'حلويات'],
-    chef: 'عمر الشيف'
+    chef: 'أحمد الطباخ'
   }
 ];

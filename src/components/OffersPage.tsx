@@ -32,7 +32,7 @@ const offers: Offer[] = [
     title: 'عرض العزومات',
     description: 'عرض خاص على العزومات العائلية الكبيرة لعشاء العائلات',
     code: null,
-    cta: 'اكتشف العرض',
+    cta: 'شاهد العزومات',
   },
 ]
 
@@ -74,7 +74,12 @@ const OffersPage = ({ onApplyPromo }: OffersPageProps) => {
                   </button>
                 </>
               ) : (
-                <span className="offer-code">عرض خاص</span>
+                <>
+                  <span className="offer-code">عرض خاص</span>
+                  <button type="button" className="offer-cta" onClick={() => { window.location.hash = '#/packages' }}>
+                    {offer.cta}
+                  </button>
+                </>
               )}
             </div>
           </div>

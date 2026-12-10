@@ -1,25 +1,68 @@
-import { useState, useEffect } from 'react';
-import type { Notification } from '../types';
-import { 
-  getNotifications, 
-  markNotificationAsRead, 
-  markAllNotificationsAsRead, 
-  deleteNotification 
+﻿import { useState, useEffect } from 'react';
+import type { Notification, Order } from '../types';
+import {
+  getNotifications,
+  markNotificationAsRead,
+  markAllNotificationsAsRead,
+  deleteNotification,
 } from '../data/notifications';
 import OrderIcon from '../components/icons/OrderIcon';
 import OfferIcon from '../components/icons/OfferIcon';
 import ChefIcon from '../components/icons/ChefIcon';
+
+const loadRealOrders = (): Order[] => {
+  try {
+    const saved = localStorage.getItem('طلباتي');
+    const parsed: unknown = saved ? JSON.parse(saved) : [];
+    return Array.isArray(parsed) ? (parsed as Order[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+const getStatusMessage = (status: string): string => {
+  if (status === 'في الطريق') return 'طلبك في الطريق إليك الآن';
+  if (status === 'جاهز') return 'طلبك جاهز للاستلام';
+  if (status === 'تم الاستلام' || status === 'اتسلم') return 'تم استلام طلبك بنجاح';
+  return 'تم استلام طلبك وهو قيد التحضير';
+};
 
 const NotificationsPage = () => {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [filter, setFilter] = useState<'all' | 'طلبات' | 'عروض' | 'شيفات'>('all');
 
   useEffect(() => {
-    setNotifications(getNotifications());
+    const realOrders = loadRealOrders();
+    const source = getNotifications().filter((notification) => {
+      if (notification.type !== 'طلبات') return true;
+      return realOrders.some(
+        (order) =>
+          notification.message.includes(order.number) || notification.title.includes(order.number),
+      );
+    });
+
+    const orderNotifications: Notification[] = realOrders.map((order) => ({
+      id: `order-${order.id}`,
+      title: `طلبك ${order.number}`,
+      message: getStatusMessage(order.status),
+      type: 'طلبات',
+      time: new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(new Date(order.createdAt)),
+      read: order.status === 'تم الاستلام' || order.status === 'اتسلم',
+      createdAt: order.createdAt,
+    }));
+
+    const merged = [...orderNotifications, ...source].filter(
+      (notification, index, list) => list.findIndex((item) => item.id === notification.id) === index,
+    );
+    setNotifications(merged);
   }, []);
 
-  const filteredNotifications = notifications.filter(notification => 
-    filter === 'all' || notification.type === filter
+  const filteredNotifications = notifications.filter(
+    (notification) => filter === 'all' || notification.type === filter,
   );
 
   // الترتيب حسب غير المقروء أولاً، ثم حسب الوقت
@@ -32,17 +75,21 @@ const NotificationsPage = () => {
 
   const handleMarkAsRead = (id: string) => {
     markNotificationAsRead(id);
-    setNotifications(getNotifications());
+    setNotifications((current) =>
+      current.map((notification) =>
+        notification.id === id ? { ...notification, read: true } : notification,
+      ),
+    );
   };
 
   const handleMarkAllAsRead = () => {
     markAllNotificationsAsRead();
-    setNotifications(getNotifications());
+    setNotifications((current) => current.map((notification) => ({ ...notification, read: true })));
   };
 
   const handleDeleteNotification = (id: string) => {
     deleteNotification(id);
-    setNotifications(getNotifications());
+    setNotifications((current) => current.filter((notification) => notification.id !== id));
   };
 
   const getNotificationIcon = (type: 'طلبات' | 'عروض' | 'شيفات') => {
@@ -71,71 +118,49 @@ const NotificationsPage = () => {
     }
   };
 
-  const unreadCount = notifications.filter(n => !n.read).length;
+  const unreadCount = notifications.filter((n) => !n.read).length;
 
   return (
     <div className="notifications-page">
       <div className="notifications-container">
-        {/* Header */}
         <div className="notifications-header">
           <h1>الإشعارات</h1>
           {unreadCount > 0 && (
-            <button 
-              onClick={handleMarkAllAsRead}
-              className="mark-all-read-btn"
-            >
+            <button onClick={handleMarkAllAsRead} className="mark-all-read-btn">
               تحديد الكل كمقروء
             </button>
           )}
         </div>
 
-        {/* Filter Tabs */}
         <div className="notifications-filters">
-          <button
-            onClick={() => setFilter('all')}
-            className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
-          >
+          <button onClick={() => setFilter('all')} className={`filter-btn ${filter === 'all' ? 'active' : ''}`}>
             الكل
           </button>
-          <button
-            onClick={() => setFilter('طلبات')}
-            className={`filter-btn ${filter === 'طلبات' ? 'active' : ''}`}
-          >
+          <button onClick={() => setFilter('طلبات')} className={`filter-btn ${filter === 'طلبات' ? 'active' : ''}`}>
             طلبات
           </button>
-          <button
-            onClick={() => setFilter('عروض')}
-            className={`filter-btn ${filter === 'عروض' ? 'active' : ''}`}
-          >
+          <button onClick={() => setFilter('عروض')} className={`filter-btn ${filter === 'عروض' ? 'active' : ''}`}>
             عروض
           </button>
-          <button
-            onClick={() => setFilter('شيفات')}
-            className={`filter-btn ${filter === 'شيفات' ? 'active' : ''}`}
-          >
+          <button onClick={() => setFilter('شيفات')} className={`filter-btn ${filter === 'شيفات' ? 'active' : ''}`}>
             شيفات
           </button>
         </div>
 
-        {/* Notifications List */}
         <div className="notifications-list">
           {sortedNotifications.length > 0 ? (
             sortedNotifications.map((notification) => (
-              <div 
-                key={notification.id} 
+              <div
+                key={notification.id}
                 className={`notification-card ${notification.read ? 'read' : 'unread'}`}
                 onClick={() => handleMarkAsRead(notification.id)}
               >
-                <div className="notification-icon">
-                  {getNotificationIcon(notification.type)}
-                </div>
-                
+                <div className="notification-icon">{getNotificationIcon(notification.type)}</div>
+
                 <div className="notification-content">
                   <div className="notification-header">
                     <h3 className="notification-title">{notification.title}</h3>
-                    {!notification.read && (
-                      <span className="unread-dot"></span>
-                    )}
+                    {!notification.read && <span className="unread-dot"></span>}
                   </div>
                   <p className="notification-message">{notification.message}</p>
                   <div className="notification-meta">
@@ -144,7 +169,7 @@ const NotificationsPage = () => {
                   </div>
                 </div>
 
-                <button 
+                <button
                   onClick={(e) => {
                     e.stopPropagation();
                     handleDeleteNotification(notification.id);

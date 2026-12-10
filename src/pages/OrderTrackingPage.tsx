@@ -18,7 +18,7 @@ const stepsConfig = [
   { id: 'preparing', name: 'قيد التحضير', description: 'نحن نحضر طلبك بعناية', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
   { id: 'ready', name: 'جاهز', description: 'طلبك جاهز للتسليم', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
   { id: 'delivery', name: 'في الطريق', description: 'السائق في طريقه لك', icon: 'M13 7h8m0 0v8m0-8l-8 8-4-4-6 6' },
-  { id: 'delivered', name: 'اتسلم', description: 'تم التسليم بنجاح', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' }
+  { id: 'delivered', name: 'تم الاستلام', description: 'تم التسليم بنجاح', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' }
 ];
 
 const getStatusStep = (status: string): string => {
@@ -27,7 +27,8 @@ const getStatusStep = (status: string): string => {
     'قيد التحضير': 'preparing',
     'جاهز': 'ready',
     'في الطريق': 'delivery',
-    'اتسلم': 'delivered'
+    'اتسلم': 'delivered',
+    'تم الاستلام': 'delivered'
   };
   return statusMap[status] || 'preparing';
 };
@@ -137,7 +138,7 @@ const OrderTrackingPage = () => {
               <div className="info-row">
                 <span className="label">الحالة:</span>
                 <span className={`value ${getStatusStep(selectedOrder.status)}`}>
-                  {selectedOrder.status}
+                  {selectedOrder.status === 'اتسلم' ? 'تم الاستلام' : selectedOrder.status}
                 </span>
               </div>
               <div className="info-row">

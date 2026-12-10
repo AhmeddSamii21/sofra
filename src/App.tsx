@@ -143,6 +143,10 @@ function App() {
   const route = useHashRoute()
 
   useEffect(() => {
+    if (route !== '/') setSearchQuery('')
+  }, [route])
+
+  useEffect(() => {
     if (!toast) return
     const timeout = window.setTimeout(() => setToast(''), 2800)
     return () => window.clearTimeout(timeout)

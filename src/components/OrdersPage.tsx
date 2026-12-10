@@ -39,7 +39,7 @@ const OrdersPage = ({ orders, onBrowse }: OrdersPageProps) => {
             <div key={order.id} className="order-card">
               <div className="order-card-header">
                 <span className="order-number">{order.number}</span>
-                <span className="order-status">{order.status}</span>
+                <span className="order-status">{order.status === 'اتسلم' ? 'تم الاستلام' : order.status}</span>
               </div>
               <ul className="order-items">
                 {order.items.map((item) => (

@@ -1,73 +1,39 @@
 import type { Notification } from '../types'
 
+// لا نضيف إشعارات طلبات وهمية: إشعارات الطلبات تُبنى من الطلبات الحقيقية
+// الموجودة في التخزين المحلي. هذه البذور إشعارات عامة فقط (عروض وشيفات).
 export const seedNotifications: Notification[] = [
   {
     id: '1',
-    title: 'طلبك قيد التحضير',
-    message: 'الشيف يجهز طلبك الآن، وسيصلك خلال 25 دقيقة',
-    type: 'طلبات',
-    time: 'منذ 10 دقائق',
-    read: false,
-    createdAt: new Date(Date.now() - 10 * 60 * 1000).toISOString()
-  },
-  {
-    id: '2',
-    title: 'تم توصيل طلبك',
-    message: 'آمل أن تستمتع بالوجبة! يمكنك تقييمها الآن',
-    type: 'طلبات',
-    time: 'منذ ساعة',
-    read: false,
-    createdAt: new Date(Date.now() - 60 * 60 * 1000).toISOString()
-  },
-  {
-    id: '3',
     title: 'خصم 10% على أول طلب',
-    message: 'استخدم الكود SOFRA10 عند الدفع لتوفير 10%',
+    message: 'استخدم الكود SOFRA10 عند الدفع لتوفير 10% من قيمة طلبك',
     type: 'عروض',
     time: 'منذ ساعتين',
     read: false,
     createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
   },
   {
-    id: '4',
+    id: '2',
     title: 'شيف جديد بالقرب منك',
-    message: 'أمينة تقدم أفضل أطباق المشويات في القاهرة',
+    message: 'أمينة المشويات تقدم أفضل أطباق المشويات في القاهرة',
     type: 'شيفات',
     time: 'منذ 3 ساعات',
     read: false,
     createdAt: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString()
   },
   {
-    id: '5',
-    title: 'تذكير بالاشتراك',
-    message: 'اشتراكك الأسبوعي سينتهي بعد 5 أيام',
+    id: '3',
+    title: 'اجمع نقاطك واستبدلها',
+    message: 'اكسب نقطة واحدة لكل 10 جنيه واستبدلها بخصومات على طلباتك القادمة',
     type: 'عروض',
     time: 'أمس',
     read: true,
     createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
   },
   {
-    id: '6',
-    title: 'تحديث حالة طلبك',
-    message: 'تم تأكيد طلبك وسيبدأ الشيف في تحضيره قريباً',
-    type: 'طلبات',
-    time: 'منذ يومين',
-    read: true,
-    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
-  },
-  {
-    id: '7',
-    title: 'طلب مراجعة',
-    message: 'كيف كانت تجربتك مع الشيف أحمد؟',
-    type: 'طلبات',
-    time: 'منذ 3 أيام',
-    read: true,
-    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
-  },
-  {
-    id: '8',
+    id: '4',
     title: 'شيف مميز بالقرب منك',
-    message: 'محمد يقدم أفضل الأطباق المصرية التقليدية',
+    message: 'محمد الشيف يقدم أفضل الأطباق المصرية التقليدية',
     type: 'شيفات',
     time: 'منذ أسبوع',
     read: true,

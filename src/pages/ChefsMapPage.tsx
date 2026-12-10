@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import './ChefsMapPage.css';
-import { chefs } from '../data/chefs';
+import { chefs, getChefAverageRating } from '../data/chefs';
 
 interface AreaPosition {
   x: number;
@@ -12,12 +12,12 @@ interface AreaPosition {
 
 const areaPositions: Record<string, AreaPosition> = {
   'شبرا': { x: 300, y: 128, labelX: 300, labelY: 96, anchor: 'middle' },
-  'القاهرة': { x: 400, y: 198, labelX: 400, labelY: 236, anchor: 'middle' },
+  'القاهرة': { x: 400, y: 198, labelX: 452, labelY: 198, anchor: 'start' },
   'مدينة نصر': { x: 540, y: 208, labelX: 540, labelY: 176, anchor: 'middle' },
-  'التجمع': { x: 662, y: 262, labelX: 662, labelY: 230, anchor: 'middle' },
-  'المعادي': { x: 430, y: 368, labelX: 430, labelY: 406, anchor: 'middle' },
+  'التجمع': { x: 662, y: 262, labelX: 662, labelY: 296, anchor: 'middle' },
+  'المعادي': { x: 430, y: 368, labelX: 480, labelY: 372, anchor: 'start' },
   'حلوان': { x: 388, y: 474, labelX: 388, labelY: 512, anchor: 'middle' },
-  'الجيزة': { x: 252, y: 300, labelX: 214, labelY: 300, anchor: 'end' },
+  'الجيزة': { x: 252, y: 300, labelX: 214, labelY: 304, anchor: 'end' },
   'أكتوبر': { x: 112, y: 252, labelX: 112, labelY: 220, anchor: 'middle' },
 };
 
@@ -34,7 +34,7 @@ const ChefsMapPage: React.FC = () => {
     <div className="صفحة-الخريطة">
       <section className="بطاقة-زجاجية">
         <h1>خريطة الشيفات</h1>
-        <p>استكشف شيفاتك المفضلين في القاهرة والجيزة وأكتوبر والمناطق المحيطة.</p>
+        <p>استكشف شيفات سفرة في القاهرة والجيزة وأكتوبر والمناطق المحيطة.</p>
       </section>
 
       <section className="شبكة-أقسام">
@@ -82,7 +82,7 @@ const ChefsMapPage: React.FC = () => {
               <path d="M300 380 L 520 360 L 560 520 L 300 540 L 260 460 Z" className="حد-منطقة" />
 
               {/* أسماء المدن الكبرى */}
-              <text x="400" y="150" textAnchor="middle" className="نص-مدينة">القاهرة</text>
+              <text x="360" y="148" textAnchor="middle" className="نص-مدينة">القاهرة</text>
               <text x="168" y="256" textAnchor="middle" className="نص-مدينة">الجيزة</text>
               <text x="112" y="352" textAnchor="middle" className="نص-مدينة">أكتوبر</text>
 
@@ -127,7 +127,7 @@ const ChefsMapPage: React.FC = () => {
                           {chef.name}
                         </text>
                         <text x={pos.x} y={pos.y - 30} textAnchor="middle" className="معلومات-تقييم-الشيف">
-                          التقييم {chef.rating.toFixed(1)} · {chef.area}
+                          التقييم {getChefAverageRating(chef).toFixed(1)} · {chef.area}
                         </text>
                       </g>
                     )}
@@ -148,7 +148,7 @@ const ChefsMapPage: React.FC = () => {
                     <div className="شيف-معلومات">
                       <h3 className="اسم-شيف">{chef.name}</h3>
                       <div className="منطقة-شيف">المنطقة: {chef.area}</div>
-                      <div className="تقييم-شيف">التقييم: {chef.rating.toFixed(1)}</div>
+                      <div className="تقييم-شيف">التقييم: {getChefAverageRating(chef).toFixed(1)}</div>
                       <div className="طبق-مميز">طبق مميز: {chef.signatureDish}</div>
                     </div>
                     <div className="شيف-تفاصيل">

@@ -384,14 +384,14 @@ const ProfilePage = () => {
 
         {/* Orders Summary Section */}
         <section className="profile-section">
-          <h2>طلباتي</h2>
+          <h2>طلباتي ({orders.length})</h2>
           {orders.length > 0 ? (
             <div className="orders-summary">
               {orders.slice(-3).map((order) => (
                 <div key={order.id} className="order-summary-card">
                   <div className="order-header">
                     <span className="order-number">طلب #{order.number}</span>
-                    <span className="order-status">{order.status}</span>
+                    <span className="order-status">{order.status === 'اتسلم' ? 'تم الاستلام' : order.status}</span>
                   </div>
                   <div className="order-details">
                     <p className="order-date">{new Date(order.createdAt).toLocaleDateString('ar-EG-u-nu-latn')}</p>
@@ -441,11 +441,11 @@ const ProfilePage = () => {
 
         {/* Favorites Summary Section */}
         <section className="profile-section">
-          <h2>مفضلاتي</h2>
+          <h2>مفضلاتي ({favorites.chefIds.length + favorites.dishes.length})</h2>
           {favorites.dishes.length > 0 ? (
             <div className="favorites-summary">
               <p className="favorites-count">
-                لديك {favorites.dishes.length} طبق مفضل
+                لديك {favorites.dishes.length} طبق مفضل و {favorites.chefIds.length} شيف مفضل
               </p>
               <div className="favorites-list">
                 {favorites.dishes.slice(0, 5).map((dish, index) => (

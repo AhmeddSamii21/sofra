@@ -2,13 +2,19 @@ import { useState, useEffect } from 'react';
 import { chefs, getChefAverageRating } from '../data/chefs';
 import './ChefDashboard.css';
 
+interface DashboardOrderItem {
+  name: string;
+  price: number;
+  quantity: number;
+}
+
 interface DashboardOrder {
   id: string;
   number: string;
   customerName: string;
-  dishes: string[];
+  items: DashboardOrderItem[];
   total: number;
-  status: 'قيد التحضير' | 'جاهز' | 'اتسلم';
+  status: 'قيد التحضير' | 'جاهز' | 'تم الاستلام';
 }
 
 interface Dish {
@@ -33,7 +39,10 @@ const demoOrders: DashboardOrder[] = [
     id: '1',
     number: 'SF-1001',
     customerName: 'أحمد محمد',
-    dishes: ['مشويات كاملة', 'مشويات بالأرز'],
+    items: [
+      { name: 'مشويات كاملة', price: 250, quantity: 1 },
+      { name: 'مشويات بالأرز', price: 150, quantity: 1 },
+    ],
     total: 400,
     status: 'قيد التحضير',
   },
@@ -41,7 +50,7 @@ const demoOrders: DashboardOrder[] = [
     id: '2',
     number: 'SF-1002',
     customerName: 'فاطمة علي',
-    dishes: ['كبدة مشوية'],
+    items: [{ name: 'كبدة مشوية', price: 180, quantity: 1 }],
     total: 180,
     status: 'جاهز',
   },
@@ -49,7 +58,10 @@ const demoOrders: DashboardOrder[] = [
     id: '3',
     number: 'SF-1003',
     customerName: 'محمد سعيد',
-    dishes: ['لحمة مشوية', 'طائر مشوي'],
+    items: [
+      { name: 'لحمة مشوية', price: 240, quantity: 1 },
+      { name: 'طائر مشوي', price: 210, quantity: 1 },
+    ],
     total: 450,
     status: 'قيد التحضير',
   },
@@ -57,15 +69,19 @@ const demoOrders: DashboardOrder[] = [
     id: '4',
     number: 'SF-1004',
     customerName: 'سارة أحمد',
-    dishes: ['مشويات كاملة', 'كبدة مشوية', 'مشويات بالأرز'],
+    items: [
+      { name: 'مشويات كاملة', price: 250, quantity: 1 },
+      { name: 'كبدة مشوية', price: 180, quantity: 1 },
+      { name: 'مشويات بالأرز', price: 150, quantity: 1 },
+    ],
     total: 580,
-    status: 'اتسلم',
+    status: 'تم الاستلام',
   },
 ];
 
 const statusFromOrder = (status: string): DashboardOrder['status'] => {
   if (status === 'جاهز') return 'جاهز';
-  if (status === 'اتسلم' || status === 'تم التوصيل') return 'اتسلم';
+  if (status === 'اتسلم' || status === 'تم التوصيل' || status === 'تم الاستلام') return 'تم الاستلام';
   return 'قيد التحضير';
 };
 
@@ -101,18 +117,26 @@ const ChefDashboardPage = () => {
       const parsed: unknown = savedOrders ? JSON.parse(savedOrders) : null;
       if (Array.isArray(parsed) && parsed.length > 0) {
         const mapped: DashboardOrder[] = parsed
-          .filter((order) => Array.isArray(order?.items))
-          .map((order) => ({
-            id: String(order.id),
-            number: String(order.number),
-            customerName: String(order.customerName ?? 'عميل سفرة'),
-            dishes: order.items
-              .filter((item: { chefId?: number }) => item?.chefId === CHEF_ID)
-              .map((item: { dishName: string }) => item.dishName),
-            total: (order.total as number | undefined) ?? 0,
-            status: statusFromOrder(String(order.status)),
-          }))
-          .filter((order) => order.dishes.length > 0);
+          .filter((order) => Array.isArray((order as any)?.items))
+          .map((order: any) => {
+            const items = (order.items as any[])
+              .filter((item) => item?.chefId === CHEF_ID)
+              .map((item) => ({
+                name: String(item.dishName),
+                price: Number(item.price) || 0,
+                quantity: Number(item.quantity) || 1,
+              }));
+            const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            return {
+              id: String(order.id),
+              number: String(order.number),
+              customerName: String(order.customerName ?? 'عميل سفرة'),
+              items,
+              total,
+              status: statusFromOrder(String(order.status)),
+            };
+          })
+          .filter((order) => order.items.length > 0);
         if (mapped.length > 0) setOrders(mapped);
       }
     } catch {
@@ -191,52 +215,55 @@ const ChefDashboardPage = () => {
         <section className="orders-section">
           <h2>الطلبات</h2>
           <div className="orders-list">
-            {orders.map((order) => (
-              <div key={order.id} className="order-card">
-                <div className="order-header">
-                  <div className="order-info">
-                    <span className="order-number">طلب {order.number}</span>
-                    <span className="order-customer">{order.customerName}</span>
+            {orders.map((order) => {
+              const lineTotal = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+              return (
+                <div key={order.id} className="order-card">
+                  <div className="order-header">
+                    <div className="order-info">
+                      <span className="order-number">طلب {order.number}</span>
+                      <span className="order-customer">{order.customerName}</span>
+                    </div>
+                    <div className="order-dishes">
+                      {order.items.map((item, index) => (
+                        <span key={index} className="dish-name">
+                          {item.name} × {item.quantity} — {item.price * item.quantity} جنيه
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                  <div className="order-dishes">
-                    {order.dishes.map((dish, index) => (
-                      <span key={index} className="dish-name">
-                        {dish}
-                      </span>
-                    ))}
+                  <div className="order-footer">
+                    <div className="order-total">
+                      <span className="total-label">المجموع:</span>
+                      <span className="total-value">{lineTotal} جنيه</span>
+                    </div>
+                    <div className="order-actions">
+                      <button
+                        type="button"
+                        onClick={() => updateOrderStatus(order.id, 'قيد التحضير')}
+                        className={`status-btn ${order.status === 'قيد التحضير' ? 'active' : ''}`}
+                      >
+                        قيد التحضير
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateOrderStatus(order.id, 'جاهز')}
+                        className={`status-btn ${order.status === 'جاهز' ? 'active' : ''}`}
+                      >
+                        جاهز
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateOrderStatus(order.id, 'تم الاستلام')}
+                        className={`status-btn ${order.status === 'تم الاستلام' ? 'active' : ''}`}
+                      >
+                        تم الاستلام
+                      </button>
+                    </div>
                   </div>
                 </div>
-                <div className="order-footer">
-                  <div className="order-total">
-                    <span className="total-label">المجموع:</span>
-                    <span className="total-value">{order.total} جنيه</span>
-                  </div>
-                  <div className="order-actions">
-                    <button
-                      type="button"
-                      onClick={() => updateOrderStatus(order.id, 'قيد التحضير')}
-                      className={`status-btn ${order.status === 'قيد التحضير' ? 'active' : ''}`}
-                    >
-                      قيد التحضير
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => updateOrderStatus(order.id, 'جاهز')}
-                      className={`status-btn ${order.status === 'جاهز' ? 'active' : ''}`}
-                    >
-                      جاهز
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => updateOrderStatus(order.id, 'اتسلم')}
-                      className={`status-btn ${order.status === 'اتسلم' ? 'active' : ''}`}
-                    >
-                      اتسلم
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { demoTransactions, rewards, pointsRules, type PointsTransaction } from '../data/points';
+import { demoTransactions, rewards, pointsRules, type PointsTransaction, getRedeemableDiscount } from '../data/points';
 import './PointsPage.css';
 
 const TRANSACTIONS_KEY = 'معاملات_النقاط';
@@ -108,10 +108,7 @@ const PointsPage: React.FC = () => {
     setMessage(`تم استبدال ${reward.name} بنجاح.`);
   };
 
-  const calculatePointsValue = (points: number) => {
-    const validPoints = Math.max(0, Number.isNaN(points) ? 0 : points);
-    return Math.floor(validPoints / pointsRules.pointsToValue) * pointsRules.pointsToValue;
-  };
+  const redeemableDiscount = getRedeemableDiscount(totalPoints);
 
   return (
     <div className="points-container">
@@ -128,10 +125,10 @@ const PointsPage: React.FC = () => {
           <span className="points-label">نقطة</span>
         </div>
         <div className="balance-value">
-          <span className="value-number">{calculatePointsValue(totalPoints)}</span>
-          <span className="value-label">جنيه خصم</span>
+          <span className="value-number">{redeemableDiscount}</span>
+          <span className="value-label">جنيه خصم متاح</span>
         </div>
-        <div className="balance-note">مجموع النقاط المكتسبة والمستبدلة في سجلك</div>
+        <div className="balance-note">الخصم المعروض هو ما يمكن شراؤه فعلياً برصيدك الحالي (مثال: 27 نقطة = خصم 10 جنيه)</div>
       </div>
 
       <div className="points-section">
@@ -192,15 +189,15 @@ const PointsPage: React.FC = () => {
           <div className="step-item">
             <div className="step-number">2</div>
             <div className="step-content">
-              <h4 className="step-title">يكسب نقطة لكل 10 جنيه</h4>
-              <p className="step-description">لكل 10 جنيه تنفقها تكسب نقطة واحدة</p>
+              <h4 className="step-title">اكسب نقطة لكل {pointsRules.conversionRate} جنيه</h4>
+              <p className="step-description">لكل {pointsRules.conversionRate} جنيه تنفقها تكسب نقطة واحدة</p>
             </div>
           </div>
           <div className="step-item">
             <div className="step-number">3</div>
             <div className="step-content">
               <h4 className="step-title">استبدلها بخصم</h4>
-              <p className="step-description">استبدل نقاطك بخصومات مجانية على طلباتك القادمة</p>
+              <p className="step-description">استبدل نقاطك بخصومات حقيقية على طلباتك القادمة</p>
             </div>
           </div>
         </div>
