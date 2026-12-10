@@ -216,7 +216,6 @@ const ProfilePage = () => {
                 value={userProfile.phone}
                 onChange={(e) => handleProfileChange('phone', e.target.value)}
                 className="form-input"
-                placeholder="01123456789"
               />
               {userProfile.phone && !validatePhone(userProfile.phone) && (
                 <p className="form-error">يجب أن يكون الرقم مكوناً من 11 رقمًا ويبدأ بـ 01</p>
@@ -282,7 +281,6 @@ const ProfilePage = () => {
                     value={newAddress.phone}
                     onChange={(e) => handleAddressChange('phone', e.target.value)}
                     className="form-input"
-                    placeholder="01123456789"
                   />
                 </div>
               </div>

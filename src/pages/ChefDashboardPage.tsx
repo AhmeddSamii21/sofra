@@ -34,6 +34,41 @@ interface Review {
 
 const CHEF_ID = 1;
 
+const DISH_AVAILABILITY_KEY = 'أطباق_الشيف_التوفر_v2';
+
+const buildDishes = (source: { name: string; price: number }[]): Dish[] =>
+  source.map((dish, index) => ({
+    id: String(index + 1),
+    name: dish.name,
+    price: dish.price,
+    available: index !== 2,
+  }));
+
+const readSavedAvailability = (): Record<string, boolean> => {
+  try {
+    const raw = localStorage.getItem(DISH_AVAILABILITY_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+      return parsed as Record<string, boolean>;
+    }
+  } catch {
+    // تجاهل حالة التوفر التالفة والحفاظ على الحالة الافتراضية
+  }
+  return {};
+};
+
+const persistAvailability = (dishes: Dish[]) => {
+  const availability: Record<string, boolean> = {};
+  dishes.forEach((dish) => {
+    availability[dish.name] = dish.available;
+  });
+  try {
+    localStorage.setItem(DISH_AVAILABILITY_KEY, JSON.stringify(availability));
+  } catch {
+    // تجاهل فشل التخزين
+  }
+};
+
 const demoOrders: DashboardOrder[] = [
   {
     id: '1',
@@ -89,12 +124,7 @@ const ChefDashboardPage = () => {
   const chef = chefs.find((item) => item.id === CHEF_ID) ?? chefs[0];
   const chefName = chef.name;
 
-  const chefDishes: Dish[] = chef.dishes.map((dish, index) => ({
-    id: String(index + 1),
-    name: dish.name,
-    price: dish.price,
-    available: index !== 2,
-  }));
+  const chefDishes: Dish[] = buildDishes(chef.dishes);
 
   const chefReviews: Review[] = chef.reviews.map((review) => ({
     id: review.id,
@@ -109,7 +139,14 @@ const ChefDashboardPage = () => {
   }));
 
   const [orders, setOrders] = useState<DashboardOrder[]>(demoOrders);
-  const [dishes, setDishes] = useState<Dish[]>(chefDishes);
+  const [dishes, setDishes] = useState<Dish[]>(() => {
+    const savedAvailability = readSavedAvailability();
+    return chefDishes.map((dish) =>
+      typeof savedAvailability[dish.name] === 'boolean'
+        ? { ...dish, available: savedAvailability[dish.name] }
+        : dish,
+    );
+  });
 
   useEffect(() => {
     try {
@@ -142,18 +179,6 @@ const ChefDashboardPage = () => {
     } catch {
       // الحفاظ على الطلبات التجريبية إذا كان التخزين تالفًا
     }
-
-    const savedDishes = localStorage.getItem('أطباق_الشيف');
-    if (savedDishes) {
-      try {
-        const parsed: unknown = JSON.parse(savedDishes);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          setDishes(parsed as Dish[]);
-        }
-      } catch {
-        // الحفاظ على أطباق الشيف إذا كان التخزين تالفًا
-      }
-    }
   }, []);
 
   const saveOrders = (updatedOrders: DashboardOrder[]) => {
@@ -163,7 +188,7 @@ const ChefDashboardPage = () => {
 
   const saveDishes = (updatedDishes: Dish[]) => {
     setDishes(updatedDishes);
-    localStorage.setItem('أطباق_الشيف', JSON.stringify(updatedDishes));
+    persistAvailability(updatedDishes);
   };
 
   const updateOrderStatus = (orderId: string, newStatus: DashboardOrder['status']) => {
@@ -268,7 +293,7 @@ const ChefDashboardPage = () => {
         </section>
 
         <section className="dishes-section">
-          <h2>الأطباق</h2>
+          <h2>أطباق الشيف</h2>
           <div className="dishes-list">
             {dishes.map((dish) => (
               <div key={dish.id} className="dish-card">

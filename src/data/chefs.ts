@@ -225,14 +225,14 @@ export const chefs: Chef[] = [
         price: 80,
         description: "بقلاوة سورية تقليدية محشوة بالفستق",
         ingredients: ["عجين رقيق", "فستق", "سكر", "زبدة"],
-        photo: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=600&h=400&q=80"
+        photo: "https://images.unsplash.com/photo-1598110750624-207050c4f28c?auto=format&fit=crop&w=600&h=400&q=80"
       },
       {
         name: "كنافة نابلسية",
         price: 70,
         description: "كنافة نابلسية طرية مع جبن ناعم",
         ingredients: ["كنافة", "جبن ناعم", "قطر", "ماء زهر"],
-        photo: "https://images.unsplash.com/photo-1579888944880-d98341245702?auto=format&fit=crop&w=600&h=400&q=80"
+        photo: `${import.meta.env.BASE_URL}dishes/kunafa-nabulsiyya.jpg`
       },
       {
         name: "حلاوة طحينية",
@@ -484,7 +484,7 @@ export const chefs: Chef[] = [
         price: 65,
         description: "كنافة بالقشطة والجبن والسكر",
         ingredients: ["كنافة", "قشطة", "جبن", "سكر"],
-        photo: "https://images.unsplash.com/photo-1598110750624-207050c4f28c?auto=format&fit=crop&w=600&h=400&q=80"
+        photo: `${import.meta.env.BASE_URL}dishes/kunafa-qashta.jpg`
       },
       {
         name: "بمبة بالحليب",

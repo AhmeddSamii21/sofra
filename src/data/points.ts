@@ -89,7 +89,7 @@ export const rewards: Reward[] = [
 ];
 
 // أكبر خصم فعلي يمكن شراؤه بالرصيد الحالي، اعتماداً على الجوائز المتاحة.
-// مثال: 27 نقطة تكفي لجائزة الـ 25 نقطة (خصم 10 جنيه) وليس 20 جنيه.
+// مثال: 25 نقطة تكفي لجائزة الـ 25 نقطة (خصم 10 جنيه) وليس 20 جنيه.
 export const getRedeemableDiscount = (points: number): number => {
   const validPoints = Math.max(0, Math.floor(Number.isFinite(points) ? points : 0))
   const affordable = rewards

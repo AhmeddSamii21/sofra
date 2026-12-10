@@ -1,7 +1,11 @@
 import type { Notification } from '../types'
+import { chefs } from './chefs'
 
 // لا نضيف إشعارات طلبات وهمية: إشعارات الطلبات تُبنى من الطلبات الحقيقية
 // الموجودة في التخزين المحلي. هذه البذور إشعارات عامة فقط (عروض وشيفات).
+// أسماء الشيفات تُقرأ من بيانات الشيفات الحقيقية حتى لا تختلف أبداً.
+export const STORAGE_KEY = 'إشعاراتي_v2'
+
 export const seedNotifications: Notification[] = [
   {
     id: '1',
@@ -15,7 +19,7 @@ export const seedNotifications: Notification[] = [
   {
     id: '2',
     title: 'شيف جديد بالقرب منك',
-    message: 'أمينة المشويات تقدم أفضل أطباق المشويات في القاهرة',
+    message: `${chefs[0].name} تقدم أفضل أطباق المشويات في ${chefs[0].area}`,
     type: 'شيفات',
     time: 'منذ 3 ساعات',
     read: false,
@@ -33,7 +37,7 @@ export const seedNotifications: Notification[] = [
   {
     id: '4',
     title: 'شيف مميز بالقرب منك',
-    message: 'محمد الشيف يقدم أفضل الأطباق المصرية التقليدية',
+    message: `${chefs[3].name} يقدم أفضل الأطباق المصرية التقليدية في ${chefs[3].area}`,
     type: 'شيفات',
     time: 'منذ أسبوع',
     read: true,
@@ -41,23 +45,31 @@ export const seedNotifications: Notification[] = [
   }
 ]
 
+// إزالة أي إشعار طلبات محفوظ قديم وإزالة التكرار بالمعرّف
+const sanitize = (notifications: Notification[]): Notification[] =>
+  notifications.filter(
+    (notification, index, list) =>
+      notification.type !== 'طلبات' &&
+      list.findIndex((item) => item.id === notification.id) === index
+  )
+
 export const getNotifications = (): Notification[] => {
   try {
-    const saved = localStorage.getItem('إشعاراتي')
+    const saved = localStorage.getItem(STORAGE_KEY)
     if (saved) {
       const parsed: unknown = JSON.parse(saved)
       if (Array.isArray(parsed)) {
-        return parsed as Notification[]
+        return sanitize(parsed as Notification[])
       }
     }
   } catch {
     // تجاهل التخزين التالف
   }
-  return seedNotifications
+  return sanitize(seedNotifications)
 }
 
 export const saveNotifications = (notifications: Notification[]): void => {
-  localStorage.setItem('إشعاراتي', JSON.stringify(notifications))
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(sanitize(notifications)))
 }
 
 export const markNotificationAsRead = (id: string): void => {

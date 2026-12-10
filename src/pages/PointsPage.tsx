@@ -128,7 +128,7 @@ const PointsPage: React.FC = () => {
           <span className="value-number">{redeemableDiscount}</span>
           <span className="value-label">جنيه خصم متاح</span>
         </div>
-        <div className="balance-note">الخصم المعروض هو ما يمكن شراؤه فعلياً برصيدك الحالي (مثال: 27 نقطة = خصم 10 جنيه)</div>
+        <div className="balance-note">الخصم المعروض هو ما يمكن شراؤه فعلياً برصيدك الحالي (مثال: 25 نقطة = خصم 10 جنيه)</div>
       </div>
 
       <div className="points-section">

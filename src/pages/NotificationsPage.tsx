@@ -9,6 +9,7 @@ import {
 import OrderIcon from '../components/icons/OrderIcon';
 import OfferIcon from '../components/icons/OfferIcon';
 import ChefIcon from '../components/icons/ChefIcon';
+import { chefs } from '../data/chefs';
 
 const loadRealOrders = (): Order[] => {
   try {
@@ -20,11 +21,38 @@ const loadRealOrders = (): Order[] => {
   }
 };
 
+// كل طلب يظهر مرة واحدة فقط: نستبعد التكرار بالمعرّف وبالرقم معاً (نحتفظ بالأول)
+const uniqueOrders = (orders: Order[]): Order[] => {
+  const seenIds = new Set<string>();
+  const seenNumbers = new Set<string>();
+  return orders.filter((order) => {
+    if (!order) return false;
+    if (order.id && seenIds.has(order.id)) return false;
+    if (order.number && seenNumbers.has(order.number)) return false;
+    if (order.id) seenIds.add(order.id);
+    if (order.number) seenNumbers.add(order.number);
+    return true;
+  });
+};
+
 const getStatusMessage = (status: string): string => {
   if (status === 'في الطريق') return 'طلبك في الطريق إليك الآن';
   if (status === 'جاهز') return 'طلبك جاهز للاستلام';
   if (status === 'تم الاستلام' || status === 'اتسلم') return 'تم استلام طلبك بنجاح';
-  return 'تم استلام طلبك وهو قيد التحضير';
+  return 'طلبك قيد التحضير';
+};
+
+// أسماء الشيفات الحقيقية من بيانات الشيفات المشتركة حسب معرّف الشيف في الطلب
+const getOrderChefNames = (order: Order): string => {
+  const items = Array.isArray(order.items) ? order.items : [];
+  const names: string[] = [];
+  items.forEach((item) => {
+    const chef = chefs.find((entry) => entry.id === item?.chefId);
+    if (chef && !names.includes(chef.name)) {
+      names.push(chef.name);
+    }
+  });
+  return names.join(' و ');
 };
 
 const NotificationsPage = () => {
@@ -32,28 +60,27 @@ const NotificationsPage = () => {
   const [filter, setFilter] = useState<'all' | 'طلبات' | 'عروض' | 'شيفات'>('all');
 
   useEffect(() => {
-    const realOrders = loadRealOrders();
-    const source = getNotifications().filter((notification) => {
-      if (notification.type !== 'طلبات') return true;
-      return realOrders.some(
-        (order) =>
-          notification.message.includes(order.number) || notification.title.includes(order.number),
-      );
-    });
+    // إشعارات الطلبات تُبنى حصرياً من الطلبات الحقيقية، لا تُدمج مع المحفوظ
+    const realOrders = uniqueOrders(loadRealOrders());
+    const source = getNotifications().filter((notification) => notification.type !== 'طلبات');
 
-    const orderNotifications: Notification[] = realOrders.map((order) => ({
-      id: `order-${order.id}`,
-      title: `طلبك ${order.number}`,
-      message: getStatusMessage(order.status),
-      type: 'طلبات',
-      time: new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric',
-      }).format(new Date(order.createdAt)),
-      read: order.status === 'تم الاستلام' || order.status === 'اتسلم',
-      createdAt: order.createdAt,
-    }));
+    const orderNotifications: Notification[] = realOrders.map((order) => {
+      const chefNames = getOrderChefNames(order);
+      const fromPart = chefNames ? ` من ${chefNames}` : '';
+      return {
+        id: `order-${order.id}`,
+        title: `طلبك ${order.number}`,
+        message: `${fromPart ? `${fromPart.trim()} — ` : ''}${getStatusMessage(order.status)}`,
+        type: 'طلبات',
+        time: new Intl.DateTimeFormat('ar-EG-u-nu-latn', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+        }).format(new Date(order.createdAt)),
+        read: order.status === 'تم الاستلام' || order.status === 'اتسلم',
+        createdAt: order.createdAt,
+      };
+    });
 
     const merged = [...orderNotifications, ...source].filter(
       (notification, index, list) => list.findIndex((item) => item.id === notification.id) === index,

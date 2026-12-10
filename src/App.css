@@ -3309,3 +3309,31 @@ svg {
 }
 
 
+
+/* Header single-line layout on desktop and tablet widths */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .header-content {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+  }
+
+  .logo-text {
+    font-size: 1.3rem;
+  }
+
+  .nav {
+    flex-wrap: nowrap;
+    gap: 0.35rem;
+  }
+
+  .nav a {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.92rem;
+  }
+
+  .nav-more summary {
+    padding: 0.45rem 0.5rem;
+    font-size: 0.92rem;
+  }
+}
