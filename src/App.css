@@ -62,7 +62,7 @@
   --field: #211d1b;
   --focus: rgba(255,87,34,.28);
   
-  --hero: linear-gradient(135deg,#ff7043,#ff5722 48%,#e64a19);
+  --hero: var(--bg);
   --hero-soft: linear-gradient(135deg,rgba(255,112,67,.16),rgba(255,87,34,.10) 55%,rgba(230,74,25,.14));
   --brand-grad: linear-gradient(135deg,#ff7043,#ff5722 55%,#e64a19);
   --bar: linear-gradient(90deg,#ff7043,#ff5722,#e64a19);
