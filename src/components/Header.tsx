@@ -52,7 +52,7 @@ const Header = ({ cartCount, favoritesCount }: { cartCount?: number; favoritesCo
       </div>
 
       <nav aria-label="التنقل الرئيسي">
-        <ul className="nav">
+        <ul className="nav-links">
           <li>
             <a href="#/" className={activeClass('/')} aria-current={activeAria('/')}>
               الرئيسية

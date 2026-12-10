@@ -16,10 +16,9 @@ const Hero = ({ searchValue, onSearch }: HeroProps) => {
       <h1>وجبات منزلية طازجة</h1>
       <p>أكل بيتي من شيفات في منطقتك، يوصلك سخن لحد البيت</p>
       
-      <form onSubmit={handleSearch} className="search-box">
+      <form onSubmit={handleSearch} className="search">
         <input
           type="text"
-          className="search-input"
           placeholder="ابحث عن طبق أو شيف..."
           value={searchValue}
           onChange={(e) => {
@@ -27,7 +26,7 @@ const Hero = ({ searchValue, onSearch }: HeroProps) => {
           }}
           aria-label="ابحث عن شيف أو طبق"
         />
-        <button type="submit" className="search-button">بحث</button>
+        <button type="submit">بحث</button>
       </form>
     </section>
   )

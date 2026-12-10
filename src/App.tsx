@@ -535,15 +535,6 @@ function App() {
 
   return (
     <div className="app">
-      <div className="bubbles">
-        <div className="bubble"></div>
-        <div className="bubble"></div>
-        <div className="bubble"></div>
-        <div className="bubble"></div>
-        <div className="bubble"></div>
-        <div className="bubble"></div>
-        <div className="bubble"></div>
-      </div>
       <Header cartCount={cartCount} favoritesCount={favoritesCount} />
       <main>{renderPage()}</main>
       <Footer />
