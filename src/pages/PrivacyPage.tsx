@@ -3,7 +3,7 @@
 export default function PrivacyPage() {
   return (
     <div className="privacy-page" dir="rtl">
-      <div className="privacy-container">
+      <div className="privacy-container sf-stagger">
         <header className="privacy-hero">
           <p className="privacy-eyebrow">خصوصيتك تهمنا</p>
           <h1>سياسة الخصوصية</h1>

@@ -66,7 +66,7 @@ const DishesPage = ({ onChefClick }: DishesPageProps) => {
       </header>
 
       {filteredDishes.length > 0 ? (
-        <div className="dishes-catalog">
+        <div className="dishes-catalog sf-stagger">
           {filteredDishes.map((dish) => (
             <button
               key={`${dish.chefId}-${dish.name}`}
@@ -76,11 +76,11 @@ const DishesPage = ({ onChefClick }: DishesPageProps) => {
             >
               <img src={dish.photo} alt={dish.name} loading="lazy" />
               <span className="dish-catalog-info">
-                <span className="dish-catalog-name">{dish.name}</span>
+                <span className="dish-catalog-name">{dish.name}</span>{' '}
                 <span className="dish-catalog-chef">
                   {dish.chefName} · {dish.area}
-                </span>
-                <span className="dish-catalog-price">{dish.price} جنيه</span>
+                </span>{' '}
+                <span className="dish-catalog-price"><bdi dir="ltr">{dish.price}</bdi> جنيه</span>
               </span>
             </button>
           ))}

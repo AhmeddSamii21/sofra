@@ -1,0 +1,6213 @@
+/* Sofra page styles restored from src/App.css @ 8974485^ (pre-restyle), selector allowlist only. */
+/* No variable definitions here on purpose; tokens are unified separately. */
+
+.chef-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.chef-hero {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.chef-avatar {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.chef-page .chef-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.chef-page .chef-name {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.chef-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.chef-bio {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-top: 0.75rem;
+}
+
+.chef-dishes {
+  margin-top: 2.5rem;
+}
+
+.chef-dishes h2 {
+  font-size: 1.6rem;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.chef-dish-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.chef-dish-card:hover {
+  transform: translateY(-3px);
+}
+
+.dish-photo {
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.dish-desc {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.dish-modal-content .dish-photo {
+  width: 180px;
+  height: 130px;
+}
+
+.dish-actions {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.85rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dish-actions:hover {
+  background-color: var(--secondary-color);
+}
+
+.dish-card-add {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cart-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.cart-title {
+  text-align: center;
+  color: var(--text-color);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.cart-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.cart-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cart-item-name {
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.cart-item-chef {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+
+.cart-item-price {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.cart-item-line {
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.cart-item-qty {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.qty-btn:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+}
+
+.qty-value {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.cart-item-remove {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.25rem 0;
+  transition: var(--transition);
+}
+
+.cart-item-remove:hover {
+  color: #b34724;
+}
+
+.cart-summary {
+  margin-top: 2rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.cart-subtotal,
+.cart-fee {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-light);
+  margin-bottom: 0.75rem;
+}
+
+.cart-total {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 1.25rem;
+}
+
+.cart-actions {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.9rem 1.25rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cart-actions:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-light);
+  font-size: 1.2rem;
+  background-color: var(--card-bg);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+}
+
+.checkout-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.checkout-title {
+  text-align: center;
+  color: var(--text-color);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.checkout-form {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.checkout-back {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.2);
+}
+
+.form-error {
+  color: #b34724;
+  font-size: 0.85rem;
+}
+
+.order-confirm {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.order-confirm h2 {
+  color: var(--text-color);
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.order-confirm p {
+  color: var(--text-light);
+}
+
+.favorite-item-rating {
+  margin-top: 0.15rem;
+}
+
+.chef-dish-card {
+  position: relative;
+}
+
+.dish-favorite-heart {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-end: 0.75rem;
+}
+
+.cart-item-photo {
+  width: 90px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.promo-box {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.promo-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+}
+
+.promo-btn {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.promo-error {
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  color: #b34724;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.promo-applied {
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+  color: var(--text-color);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.promo-clear {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.cart-discount {
+  display: flex;
+  justify-content: space-between;
+  color: var(--primary-color);
+  margin-bottom: 0.75rem;
+}
+
+.checkout-summary {
+  margin-bottom: 2rem;
+}
+
+.checkout-summary-title {
+  color: var(--text-color);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.checkout-summary-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.checkout-summary-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.checkout-summary-name {
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.checkout-summary-price {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.favorites-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.favorites-title {
+  text-align: center;
+  color: var(--text-color);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.favorites-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-light);
+  font-size: 1.2rem;
+  background-color: var(--card-bg);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+}
+
+.favorites-section {
+  margin-bottom: 2.5rem;
+}
+
+.favorites-section-title {
+  text-align: center;
+  color: var(--text-color);
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.favorite-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.favorite-item-photo {
+  width: 80px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.favorite-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.favorite-item-name {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-bottom: 0.25rem;
+}
+
+.favorite-item-meta {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+.favorite-item-dish {
+  color: var(--text-color);
+  font-size: 0.9rem;
+}
+
+.offers-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.offers-title {
+  text-align: center;
+  color: var(--ink);
+  font-size: 2rem;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.offers-subtitle {
+  text-align: center;
+  color: var(--mute);
+  margin: 0 0 2.5rem;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.offer-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  padding: 1.75rem;
+  box-shadow: var(--sf-shadow-card);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+}
+
+.offer-title {
+  font-size: 1.35rem;
+  color: var(--text-color);
+  margin-bottom: 0.75rem;
+}
+
+.offer-description {
+  color: var(--text-light);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.offer-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.offer-code {
+  font-weight: bold;
+  color: var(--primary-color);
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--sf-r-chip);
+}
+
+.offer-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 0;
+  border-radius: var(--sf-r-btn);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+/* تجربة الأساس المشترك على العروض: نفس رفع وظل كارت الشيفات،
+   ونفس حركة الدخول المتدرجة على أولاد الشبكة، وفوكس واضح للكيبورد. */
+@media (hover: hover) {
+  .offers-page .offer-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sf-shadow-hover);
+  }
+}
+
+.offers-page .offer-cta:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .offers-page .offers-grid > .offer-card {
+    animation: sf-stagger-in var(--sf-dur) var(--sf-ease) backwards;
+  }
+
+  .offers-page .offers-grid > .offer-card:nth-child(1) { animation-delay: 0ms; }
+  .offers-page .offers-grid > .offer-card:nth-child(2) { animation-delay: 50ms; }
+  .offers-page .offers-grid > .offer-card:nth-child(3) { animation-delay: 100ms; }
+  .offers-page .offers-grid > .offer-card:nth-child(4) { animation-delay: 150ms; }
+  .offers-page .offers-grid > .offer-card:nth-child(5) { animation-delay: 200ms; }
+  .offers-page .offers-grid > .offer-card:nth-child(6) { animation-delay: 250ms; }
+  .offers-page .offers-grid > .offer-card:nth-child(7) { animation-delay: 300ms; }
+  .offers-page .offers-grid > .offer-card:nth-child(8) { animation-delay: 350ms; }
+
+  .offers-page .offer-cta:active {
+    transform: scale(0.95);
+  }
+}
+
+.review-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.review-author {
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+.review-comment {
+  color: var(--text-color);
+  margin: 0.75rem 0;
+  line-height: 1.7;
+}
+
+.review-date {
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+.review-form {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.75rem;
+}
+
+.review-form h3 {
+  color: var(--text-color);
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+  text-align: right;
+}
+
+.star-input {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.star-input-btn {
+  background: none;
+  border: none;
+  padding: 0.15rem;
+  cursor: pointer;
+  color: #d1d5db;
+  display: flex;
+  align-items: center;
+}
+
+.star-input-btn.active {
+  color: #ff5722;
+}
+
+.star-input-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+@media (max-width: 768px) {
+  .chef-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .chef-avatar {
+    margin: 0 auto;
+  }
+
+  .chef-dish-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dish-modal-content .dish-photo {
+    width: 100%;
+    height: 180px;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .offers-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 390px) {
+  .favorites-list {
+    gap: 0.75rem;
+  }
+
+  .favorite-item {
+    flex-wrap: wrap;
+  }
+
+  .review-form {
+    padding: 1.25rem;
+  }
+
+  .promo-box {
+    flex-direction: column;
+  }
+
+  .promo-btn {
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .chef-hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.25rem;
+    padding: 1.5rem;
+  }
+
+  .chef-avatar {
+    margin: 0 auto;
+  }
+
+  .chef-dish-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dish-modal-content .dish-photo {
+    width: 100%;
+    height: 180px;
+  }
+
+  .cart-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
+
+.subscriptions-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  color: var(--text-color);
+  margin-bottom: 0.75rem;
+}
+
+.page-header p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+.plan-card {
+  background-color: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.75rem;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.plan-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-color);
+}
+
+.plan-card.selected {
+  border-color: var(--primary-color);
+  background-color: rgba(255, 107, 53, 0.05);
+}
+
+.plan-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--primary-color);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.plan-card.selected::before {
+  transform: scaleX(1);
+}
+
+.plan-header {
+  margin-bottom: 1.25rem;
+}
+
+.plan-header h3 {
+  font-size: 1.5rem;
+  color: var(--text-color);
+  margin-bottom: 0.5rem;
+}
+
+.plan-description {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.plan-features li {
+  padding: 0.5rem 0;
+  color: var(--text-color);
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.plan-features li::before {
+  content: 'Γ£ô';
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.subscription-form {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.subscription-form h2 {
+  text-align: center;
+  color: var(--text-color);
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.2);
+}
+
+.form-input.error,
+.form-textarea.error {
+  border-color: #b34724;
+}
+
+.error-message {
+  color: #b34724;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}
+
+.submit-button {
+  width: 100%;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.submit-button:hover {
+  background-color: var(--secondary-color);
+  transform: translateY(-2px);
+}
+
+.join-chef-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.chef-application-form {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+}
+
+.chef-application-form h2 {
+  text-align: center;
+  color: var(--text-color);
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+}
+
+.chef-application-form .form-row {
+  margin-bottom: 1.25rem;
+}
+
+.chef-application-form .form-group {
+  margin-bottom: 1.25rem;
+}
+
+.chef-application-form .form-textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.join-chef-page .form-group input,
+.join-chef-page .form-group select,
+.join-chef-page .form-group textarea,
+.subscription-form .form-group input,
+.subscription-form .form-group select,
+.subscription-form .form-group textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.join-chef-page .form-group input::placeholder,
+.join-chef-page .form-group textarea::placeholder,
+.subscription-form .form-group input::placeholder {
+  color: var(--text-light);
+  opacity: 0.8;
+}
+
+.join-chef-page .form-group input:focus,
+.join-chef-page .form-group select:focus,
+.join-chef-page .form-group textarea:focus,
+.subscription-form .form-group input:focus,
+.subscription-form .form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.2);
+}
+
+.join-chef-page .form-group input.error,
+.join-chef-page .form-group textarea.error,
+.subscription-form .form-group input.error,
+.subscription-form .form-group select.error {
+  border-color: #b34724;
+}
+
+.join-chef-page .form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.confirmation-message {
+  text-align: center;
+  padding: 3rem 2rem;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.confirmation-message h1 {
+  color: var(--text-color);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.confirmation-message p {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.notifications-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.notifications-container {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.notifications-header h1 {
+  color: var(--text-color);
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.notifications-filters {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.notifications-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.notification-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.notification-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow);
+}
+
+.notification-card.unread {
+  background-color: rgba(255, 87, 34, 0.06);
+  border-color: rgba(255, 87, 34, 0.25);
+}
+
+[data-theme="dark"] .notification-card {
+  background-color: #2a2a2a;
+  border-color: #3a3a3a;
+}
+
+[data-theme="dark"] .notification-card.unread {
+  background-color: #2f2f2f;
+  border-color: #4a4a4a;
+}
+
+.notification-icon {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.notification-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.notification-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.notification-title {
+  color: var(--text-color);
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.4;
+  flex: 1;
+}
+
+.notification-message {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.notification-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.notification-type {
+  color: var(--primary-color);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.notification-time {
+  color: var(--text-light);
+  font-size: 0.8rem;
+}
+
+.empty-notifications {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .notifications-page {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .notifications-container {
+    padding: 1rem;
+  }
+
+  .notifications-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .notifications-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .notifications-filters {
+    justify-content: center;
+  }
+
+  .notification-card {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .notification-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  .notification-meta {
+    justify-content: flex-start;
+  }
+
+}
+
+@media (max-width: 390px) {
+  .notifications-filters {
+    gap: 0.35rem;
+  }
+
+  .filter-btn {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  .notification-title {
+    font-size: 0.95rem;
+  }
+
+  .notification-message {
+    font-size: 0.85rem;
+  }
+
+  .notification-type,
+  .notification-time {
+    font-size: 0.75rem;
+  }
+
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .subscription-form,
+  .chef-application-form {
+    padding: 1.5rem;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+
+}
+
+.profile-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.profile-section {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow);
+}
+
+.profile-section h2 {
+  font-size: 1.8rem;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+.form-checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.5rem;
+}
+
+.address-form {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.address-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.address-form .form-row {
+  margin-bottom: 1rem;
+}
+
+.address-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.address-card {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+  position: relative;
+}
+
+.address-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.address-header h3 {
+  font-size: 1.2rem;
+  color: var(--text-color);
+}
+
+.address-details {
+  margin-bottom: 1rem;
+}
+
+.address-phone,
+.address-area,
+.address-text {
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.address-phone {
+  font-weight: 500;
+}
+
+.address-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.orders-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.subscriptions-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.subscription-card {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.subscription-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.subscription-header h3 {
+  font-size: 1.2rem;
+  color: var(--text-color);
+}
+
+.subscription-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.subscription-price,
+.subscription-date {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.subscription-price {
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.favorites-summary {
+  text-align: center;
+}
+
+.favorites-count {
+  font-size: 1.1rem;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+
+.favorites-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.favorite-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-color);
+}
+
+.favorite-item svg {
+  color: var(--primary-color);
+}
+
+@media (max-width: 768px) {
+  .profile-page {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .profile-section {
+    padding: 1.5rem;
+  }
+
+  .profile-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .address-actions {
+    flex-direction: column;
+  }
+
+  .subscription-details {
+    gap: 0.75rem;
+  }
+
+}
+
+@media (max-width: 390px) {
+  .profile-section {
+    padding: 1rem 0.75rem;
+  }
+
+  .section-header {
+    gap: 0.5rem;
+  }
+
+  .address-form {
+    padding: 1rem;
+  }
+
+  .address-card {
+    padding: 1rem;
+  }
+
+  .subscription-card {
+    padding: 1rem;
+  }
+
+}
+
+.list-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 4rem;
+}
+
+.list-hero {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.list-hero h1 {
+  font-size: 2.4rem;
+  color: var(--text-color);
+  margin-bottom: 0.75rem;
+}
+
+.list-hero p {
+  color: var(--text-light);
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.dishes-search {
+  max-width: 520px;
+  margin: 1.5rem auto 0;
+}
+
+.dishes-search input {
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  border-radius: 50px;
+  border: 1px solid var(--border-color);
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.dishes-search input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255, 87, 34, 0.15);
+}
+
+.dishes-catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.dish-catalog-card {
+  text-align: right;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  color: var(--text-color);
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  font: inherit;
+}
+
+.dish-catalog-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary-color);
+}
+
+.dish-catalog-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.dish-catalog-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem;
+}
+
+.dish-catalog-name {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.dish-catalog-chef {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.dish-catalog-price {
+  color: var(--primary-color);
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.empty-state-card {
+  max-width: 520px;
+  margin: 2.5rem auto;
+  text-align: center;
+  background-color: var(--card-bg);
+  border: 1px dashed var(--border-color);
+  border-radius: 16px;
+  padding: 2.5rem 1.5rem;
+  color: var(--text-light);
+}
+
+.empty-state-card p {
+  margin-bottom: 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.empty-cta {
+  background-color: var(--primary-color);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 0.8rem 1.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.empty-cta:hover {
+  filter: brightness(0.92);
+}
+
+.offer-feedback {
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  text-align: center;
+  padding: 0.9rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.offer-feedback.success {
+  background-color: rgba(255, 87, 34, 0.12);
+  color: #ff5722;
+  border: 1px solid rgba(255, 87, 34, 0.35);
+}
+
+.offer-feedback.error {
+  background-color: rgba(255, 87, 34, 0.12);
+  color: #b34724;
+  border: 1px solid rgba(255, 87, 34, 0.35);
+}
+
+[data-theme="dark"] .offer-feedback.success {
+  color: #ff8a65;
+}
+
+[data-theme="dark"] .offer-feedback.error {
+  color: #ff7043;
+}
+
+.offer-card.is-applied {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(255, 87, 34, 0.15);
+}
+
+.order-confirm-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.order-track-link {
+  display: inline-block;
+  background-color: var(--primary-color);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 50px;
+  padding: 0.8rem 1.6rem;
+  font-weight: 700;
+}
+
+.order-confirm-total {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.checkout-back {
+  background: none;
+  border: none;
+  color: var(--primary-color);
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  text-decoration: underline;
+}
+
+/* Missing styles restored from src/App.css @ 8974485^ */
+/* Added to complement the initial restoration */
+
+/* Chef Page - Missing dish info and reviews */
+.dish-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.dish-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.dish-price {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.reviews-section {
+  margin-top: 3rem;
+}
+
+.reviews-section h2 {
+  text-align: center;
+  color: var(--text-color);
+  margin-bottom: 1.5rem;
+}
+
+.reviews-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.reviews-average {
+  font-size: 3rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.reviews-count {
+  color: var(--text-light);
+  font-size: 0.95rem;
+}
+
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Profile Page - Missing status and order elements */
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.status-badge.inactive {
+  background-color: #b34724;
+  color: white;
+}
+
+.order-summary-card {
+  background-color: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.order-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.order-date,
+.order-address {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.order-total {
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+.add-address-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.add-address-btn:hover {
+  background-color: var(--secondary-color);
+}
+
+.default-badge {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.set-default-btn,
+.delete-address-btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.set-default-btn {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.set-default-btn:hover {
+  background-color: var(--secondary-color);
+}
+
+.delete-address-btn {
+  background-color: transparent;
+  color: #b34724;
+  border: 1px solid #b34724;
+}
+
+.delete-address-btn:hover {
+  background-color: #b34724;
+  color: white;
+}
+
+.next-billing {
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+.more-favorites {
+  color: var(--text-light);
+  font-style: italic;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.empty-state p {
+  margin-bottom: 1rem;
+  color: var(--text-light);
+}
+
+/* Notifications Page - Missing notification buttons */
+.mark-all-read-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.mark-all-read-btn:hover {
+  background-color: var(--secondary-color);
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary-color);
+  border-radius: 50%;
+}
+
+.delete-notification-btn {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 0.5rem;
+  transition: var(--transition);
+}
+
+.delete-notification-btn:hover {
+  color: #b34724;
+}
+
+/* Subscriptions Page - Missing plan elements */
+.plans-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.price {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+
+.selected-plan-summary {
+  background-color: rgba(255, 87, 34, 0.1);
+  border: 1px solid var(--primary-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.selected-plan-summary h3 {
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+}
+
+.back-button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.back-button:hover {
+  background-color: var(--secondary-color);
+}
+
+/* Favorites Page - Missing remove button */
+.favorite-remove {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.favorite-remove:hover {
+  color: #b34724;
+  border-color: #b34724;
+}
+
+/* Orders Page - Missing order elements */
+.orders-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.order-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.order-items {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.order-items li {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Dish Modal - Missing modal elements */
+.dish-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.dish-modal {
+  position: relative;
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  max-width: 600px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.dish-modal-content {
+  display: flex;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+.dish-modal-content .dish-photo {
+  width: 180px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.dish-modal-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.dish-qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+}
+
+.dish-qty-btn {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.dish-qty-btn:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+
+.dish-qty-value {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.dish-modal svg {
+  max-width: 24px;
+  max-height: 24px;
+}
+
+.dish-favorite-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dish-favorite-btn.active {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.dish-favorite-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Addresses List - Add alongside existing address-list */
+.addresses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Responsive styles for new elements */
+@media (max-width: 768px) {
+  .plans-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .order-details {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .order-summary-card,
+  .subscription-card {
+    padding: 1rem;
+  }
+  
+  .set-default-btn,
+  .delete-address-btn {
+    width: 100%;
+  }
+  
+  .add-address-btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+  }
+  
+  .mark-all-read-btn {
+    width: 100%;
+  }
+  
+  .delete-notification-btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .favorite-remove {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .dish-modal-content {
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+  
+  .dish-modal-content .dish-photo {
+    width: 100%;
+    height: 180px;
+  }
+}
+
+@media (max-width: 390px) {
+  .reviews-summary {
+    flex-direction: column;
+  }
+  
+  .set-default-btn,
+  .delete-address-btn {
+    width: 100%;
+  }
+  
+  .dish-modal-content {
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+  
+  .dish-modal-content .dish-photo {
+    width: 100%;
+    height: 180px;
+  }
+}
+
+/* Dark mode variants for new elements */
+[data-theme="dark"] {
+  .status-badge.inactive {
+    background-color: #b34724;
+    color: white;
+  }
+  
+  .delete-address-btn {
+    background-color: transparent;
+    color: #b34724;
+    border: 1px solid #b34724;
+  }
+  
+  .delete-address-btn:hover {
+    background-color: #b34724;
+    color: white;
+  }
+  
+  .dish-qty-btn:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+  }
+  
+  .dish-favorite-btn.active {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+  }
+}
+
+/* ==========================================================================
+   Remaining non-home gaps
+   RESTORED = copied from git show 8974485~1:src/App.css
+   NEW      = no rule existed anywhere
+   ========================================================================== */
+
+/* Icon sizing utilities used by the icon components and NotificationsPage.
+   NEW: the project has no Tailwind, and these classes had no rule. */
+.h-5 {
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.w-5 {
+  width: 1.25rem;
+  flex-shrink: 0;
+}
+
+/* OrdersPage: RESTORED old top-level rules, scoped to its real wrapper. */
+.orders-page .orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.orders-page .order-status {
+  border: 1px solid var(--brand);
+  color: var(--brand);
+  border-radius: 50px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* ProfilePage: RESTORED old filled-badge variant, scoped to .profile-page. */
+.profile-page .order-status {
+  background-color: var(--brand);
+  color: var(--on-brand);
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+}
+
+/* ChefPage: RESTORED old .favorite-heart.small rule. */
+.favorite-heart.small {
+  width: 32px;
+  height: 32px;
+  top: 0.5rem;
+  inset-inline-end: 0.5rem;
+}
+
+/* DishModal: RESTORED old .dish-ingredients rules. */
+.dish-ingredients {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+
+.dish-ingredients li {
+  background-color: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 50px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+}
+
+/* DishModal: RESTORED old .dish-total rule. */
+.dish-total {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--brand);
+  margin: 1rem 0;
+}
+
+/* OrdersPage: RESTORED old .orders-title rule. */
+.orders-title {
+  text-align: center;
+  color: var(--ink);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+/* JoinChef / Subscriptions success icon: renamed from the old Arabic-named
+   rule to the shared English name, same styles. */
+.sf-success-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1.5rem;
+  color: var(--brand);
+}
+
+/* Notifications card: keep the row layout at every width.
+   Overrides the old max-width:768px stacking rules above (higher specificity). */
+.notifications-page .notification-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.notifications-page .notification-icon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: 0.25rem;
+}
+
+.notifications-page .notification-icon svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.notifications-page .notification-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.notifications-page .notification-header {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.notifications-page .notification-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.notifications-page .unread-dot {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.45rem;
+  background-color: var(--primary-color);
+}
+
+.notifications-page .notification-meta,
+.notifications-page .notification-type,
+.notifications-page .notification-time {
+  color: var(--text-light);
+}
+
+.notifications-page .delete-notification-btn {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  width: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-light);
+}
+
+.notifications-page .delete-notification-btn:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+/* الأساس المشترك على السلة والدفع: نفس كروت وزرار وإنبوتات العروض المعتمدة،
+   بقيم من ‎sofra-tokens.css‎ و ‎sofra-ui.css‎، وبمحددات محصورة في الصفحتين
+   بس عشان الكلاسات المشتركة زي ‎.form-input‎ و ‎.empty-cta‎ ما تتأثرش بره.
+   كروت الصفحتين مش قابلة للضغط، فمفيش رفع هوفر عليها. */
+.cart-page .cart-title,
+.checkout-page .checkout-title {
+  text-align: center;
+  color: var(--ink);
+  font-size: 2rem;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.cart-page .cart-item,
+.cart-page .cart-summary,
+.cart-page .promo-box,
+.checkout-page .cart-summary,
+.checkout-page .checkout-form,
+.checkout-page .order-confirm {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+}
+
+.cart-page .promo-box {
+  margin-top: 1.5rem;
+}
+
+.cart-page .empty-state-card,
+.checkout-page .empty-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 44px 20px;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.cart-page .empty-state-card p,
+.checkout-page .empty-state-card p {
+  color: var(--mute);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.cart-page .cart-actions,
+.checkout-page .cart-actions,
+.cart-page .promo-btn,
+.cart-page .empty-cta,
+.checkout-page .empty-cta,
+.checkout-page .order-track-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.cart-page .cart-actions,
+.checkout-page .cart-actions {
+  width: 100%;
+}
+
+.cart-page .cart-actions:focus-visible,
+.checkout-page .cart-actions:focus-visible,
+.cart-page .promo-btn:focus-visible,
+.cart-page .empty-cta:focus-visible,
+.checkout-page .empty-cta:focus-visible,
+.checkout-page .order-track-link:focus-visible,
+.checkout-page .checkout-back:focus-visible,
+.cart-page .qty-btn:focus-visible,
+.cart-page .cart-item-remove:focus-visible,
+.cart-page .promo-clear:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.checkout-page .checkout-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.25s;
+}
+
+@media (hover: hover) {
+  .cart-page .cart-actions:hover,
+  .checkout-page .cart-actions:hover,
+  .cart-page .empty-cta:hover,
+  .checkout-page .empty-cta:hover {
+    filter: none;
+    transform: none;
+  }
+
+  .checkout-page .checkout-back:hover {
+    background: var(--soft);
+  }
+
+  .cart-page .qty-btn:hover {
+    background: var(--brand);
+    color: var(--on-brand);
+    border-color: var(--brand);
+  }
+
+  .cart-page .cart-item-remove:hover {
+    color: var(--danger);
+  }
+
+  .cart-page .promo-clear:hover {
+    color: var(--brand-ink);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cart-page .cart-actions:active,
+  .checkout-page .cart-actions:active,
+  .cart-page .promo-btn:active,
+  .cart-page .empty-cta:active,
+  .checkout-page .empty-cta:active,
+  .checkout-page .order-track-link:active,
+  .checkout-page .checkout-back:active {
+    transform: scale(0.95);
+  }
+}
+
+.cart-page .promo-input,
+.checkout-page .form-input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: var(--sf-r-input);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.cart-page .promo-input:focus,
+.checkout-page .form-input:focus,
+.cart-page .promo-input:focus-visible,
+.checkout-page .form-input:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.cart-page .promo-input::placeholder,
+.checkout-page .form-input::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+.cart-page .cart-item-photo {
+  border-radius: calc(var(--sf-r-card) / 2);
+}
+
+.cart-page .cart-item-name,
+.cart-page .cart-item-price,
+.cart-page .qty-value,
+.checkout-page .checkout-summary-name,
+.checkout-page .form-label,
+.checkout-page .checkout-summary-title,
+.checkout-page .order-confirm h2 {
+  color: var(--ink);
+}
+
+.cart-page .cart-item-chef,
+.cart-page .cart-subtotal,
+.cart-page .cart-fee,
+.checkout-page .order-confirm p {
+  color: var(--mute);
+}
+
+.cart-page .cart-item-line,
+.cart-page .cart-total,
+.cart-page .cart-discount,
+.checkout-page .checkout-summary-price,
+.checkout-page .order-confirm-total {
+  color: var(--brand);
+}
+
+.cart-page .qty-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform 0.15s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.cart-page .cart-item-remove {
+  color: var(--mute);
+  border-radius: var(--sf-r-chip);
+}
+
+.cart-page .promo-applied {
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: var(--sf-r-chip);
+  padding: 0.6rem 1rem;
+}
+
+.cart-page .promo-clear {
+  color: var(--brand);
+  border-radius: var(--sf-r-chip);
+}
+
+.cart-page .promo-error,
+.checkout-page .form-error {
+  color: var(--danger);
+}
+
+/* الأساس المشترك على الأطباق والشيف والمودال: نفس نهج السلة والدفع،
+   محددات محصورة في كل صفحة بقيم من التوكنز المشتركة ومن غير ألوان ثابتة.
+   قواعد المودال في الآخر لأن المودال مرسوم جوه صفحة الشيف نفسها.
+   كروت الأطباق وكروت أطباق الشيف بس هي القابلة للضغط، فهي بس اللي ليها رفع هوفر. */
+.dishes-list-page .list-hero h1 {
+  color: var(--ink);
+  font-size: 2.4rem;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.dishes-list-page .list-hero p {
+  color: var(--mute);
+}
+
+.dishes-list-page .dishes-search input {
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: var(--sf-r-input);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.dishes-list-page .dishes-search input:focus,
+.dishes-list-page .dishes-search input:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.dishes-list-page .dishes-search input::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+.dishes-list-page .dish-catalog-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+}
+
+.dishes-list-page .dish-catalog-card:focus-visible,
+.dishes-list-page .empty-cta:focus-visible,
+.chef-page .dish-actions:focus-visible,
+.chef-page .dish-favorite-heart:focus-visible,
+.chef-page .star-input-btn:focus-visible,
+.dish-modal .dish-modal-close:focus-visible,
+.dish-modal .dish-qty-btn:focus-visible,
+.dish-modal .dish-favorite-btn:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.dishes-list-page .dish-catalog-name,
+.dishes-list-page .empty-state p {
+  color: var(--ink);
+}
+
+.dishes-list-page .dish-catalog-chef {
+  color: var(--mute);
+}
+
+.dishes-list-page .dish-catalog-price {
+  color: var(--brand);
+}
+
+.dishes-list-page .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 44px 20px;
+  border: 0;
+  border-radius: var(--sf-r-card);
+  background: var(--surface);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.dishes-list-page .empty-state p {
+  color: var(--mute);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.dishes-list-page .empty-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.chef-page .chef-hero {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+/* غلاف رسمة الطبق في هيرو الشيف: نفس فكرة غلاف كارت الشيف في الرئيسية،
+   لون ملون من التوكنز ‎--c0..--c5‎ وحرف الشيف شارة صغيرة فوق الرسمة. */
+.chef-page .chef-cover {
+  position: relative;
+  flex: 0 0 220px;
+  min-height: 160px;
+  border-radius: calc(var(--sf-r-card) / 2);
+  background: var(--cv, var(--soft));
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.chef-page .chef-cover svg {
+  width: 82%;
+  max-width: 230px;
+  overflow: visible;
+}
+
+.chef-page .chef-cover-badge {
+  position: absolute;
+  bottom: 10px;
+  inset-inline-end: 10px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  font: 700 20px 'Readex Pro', sans-serif;
+  box-shadow: var(--sf-shadow-card);
+}
+
+.chef-page .chef-name {
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.chef-page .chef-meta,
+.chef-page .chef-bio,
+.chef-page .dish-desc,
+.chef-page .review-date,
+.chef-page .reviews-count {
+  color: var(--mute);
+}
+
+.chef-page .chef-signature {
+  display: inline-block;
+  margin: 0.5rem 0 0;
+  padding: 4px 12px;
+  border-radius: var(--sf-r-chip);
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.chef-page .chef-dishes h2,
+.chef-page .reviews-section h2 {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.chef-page .chef-dish-card,
+.chef-page .review-card,
+.chef-page .review-form {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+}
+
+.chef-page .dish-photo {
+  border-radius: calc(var(--sf-r-card) / 2);
+}
+
+.chef-page .dish-name,
+.chef-page .review-author,
+.chef-page .review-comment,
+.chef-page .review-form h3 {
+  color: var(--ink);
+}
+
+.chef-page .dish-price,
+.chef-page .reviews-average {
+  color: var(--brand);
+}
+
+.chef-page .dish-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.chef-page .dish-card-add {
+  width: auto;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.chef-page .dish-favorite-heart {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.chef-page .dish-favorite-heart.active {
+  color: var(--danger);
+}
+
+.chef-page .star-input-btn {
+  color: var(--ink-3);
+  border-radius: var(--sf-r-chip);
+}
+
+.chef-page .star-input-btn.active {
+  color: var(--brand);
+}
+
+.chef-page .form-label {
+  color: var(--ink);
+}
+
+.chef-page .form-input {
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: var(--sf-r-input);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.chef-page textarea.form-input {
+  padding: 16px 18px;
+}
+
+.chef-page .form-input:focus,
+.chef-page .form-input:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.chef-page .form-input::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+.chef-page .form-error {
+  color: var(--danger);
+}
+
+.dish-modal-overlay {
+  background: var(--scrim);
+}
+
+.dish-modal {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.dish-modal .dish-photo {
+  border-radius: calc(var(--sf-r-card) / 2);
+}
+
+.dish-modal .dish-modal-close {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--mute);
+  box-shadow: var(--sf-shadow-card);
+  transition: transform 0.15s, background 0.25s, color 0.25s;
+}
+
+.dish-modal .dish-name {
+  color: var(--ink);
+}
+
+.dish-modal .dish-price,
+.dish-modal .dish-total {
+  color: var(--brand);
+}
+
+.dish-modal .dish-desc {
+  color: var(--mute);
+}
+
+.dish-modal .dish-ingredients li {
+  background: var(--soft);
+  border: 0;
+  border-radius: var(--sf-r-chip);
+  color: var(--ink);
+}
+
+.dish-modal .dish-qty {
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-chip);
+  background: var(--surface);
+}
+
+.dish-modal .dish-qty-btn {
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform 0.15s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.dish-modal .dish-qty-value {
+  color: var(--ink);
+}
+
+/* زرار المفضلة في المودال: نفس مقاس أزرار المفضلة الموحد 40px في ‎sofra-ui.css‎ */
+.dish-modal .dish-favorite-btn {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: var(--sf-r-btn);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  transition: transform 0.15s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.dish-modal .dish-favorite-btn.active {
+  background: var(--soft);
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.dish-modal .dish-actions {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+@media (hover: hover) {
+  .dishes-list-page .dish-catalog-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sf-shadow-hover);
+    border: 0;
+  }
+
+  .dishes-list-page .empty-cta:hover {
+    filter: none;
+    transform: none;
+  }
+
+  .chef-page .chef-dish-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sf-shadow-hover);
+  }
+
+  .chef-page .dish-actions:hover,
+  .dish-modal .dish-actions:hover {
+    filter: none;
+    transform: none;
+    background: var(--brand);
+  }
+
+  .dish-modal .dish-modal-close:hover {
+    background: var(--soft);
+    color: var(--brand);
+  }
+
+  .dish-modal .dish-qty-btn:hover {
+    background: var(--brand);
+    color: var(--on-brand);
+    border-color: var(--brand);
+  }
+
+  .dish-modal .dish-favorite-btn:hover {
+    background: var(--soft);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sf-modal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes sf-modal-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .dish-modal-overlay {
+    animation: sf-modal-fade var(--sf-dur-page) var(--sf-ease) both;
+  }
+
+  .dish-modal {
+    animation: sf-modal-in var(--sf-dur-page) var(--sf-ease) both;
+  }
+
+  .dishes-list-page .empty-cta:active,
+  .chef-page .dish-actions:active,
+  .dish-modal .dish-actions:active,
+  .dish-modal .dish-modal-close:active {
+    transform: scale(0.95);
+  }
+
+  .dishes-list-page .dish-catalog-card:active,
+  .chef-page .chef-dish-card:active {
+    transform: scale(0.985);
+  }
+}
+
+@media (max-width: 768px) {
+  .chef-page .chef-cover {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* الأساس المشترك على المفضلة والإشعارات والطلبات: نفس نهج المجموعات اللي قبلها،
+   محددات محصورة بكل صفحة وقيم من التوكنز المشتركة ومن غير ألوان ثابتة.
+   في الإشعارات: تنسيق الصف المستعاد (أيقونة 20px ونص وزرار حذف صغير) زي ما هو،
+   ومقاس زرار إزالة المفضلة 40px الموحد في ‎sofra-ui.css‎ زي ما هو برضه. */
+.favorites-page .favorites-title,
+.orders-page .orders-title {
+  text-align: center;
+  color: var(--ink);
+  font-size: 2rem;
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.favorites-page .favorites-section {
+  margin-top: 1.5rem;
+}
+
+.favorites-page .favorites-section-title {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.favorites-page .favorite-item,
+.orders-page .order-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+}
+
+.favorites-page .favorite-item-photo {
+  border-radius: calc(var(--sf-r-card) / 2);
+}
+
+.favorites-page .favorite-item-name {
+  color: var(--ink);
+}
+
+.favorites-page .favorite-item-meta {
+  color: var(--mute);
+}
+
+.favorites-page .favorite-item-dish {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.favorites-page .favorite-item svg {
+  color: var(--brand);
+}
+
+.favorites-page .favorite-remove {
+  height: 40px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 14px;
+  border-radius: var(--sf-r-chip);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--mute);
+  font-weight: 600;
+  transition: transform 0.15s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.favorites-page .empty-state-card,
+.orders-page .empty-state-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 44px 20px;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.favorites-page .empty-state-card p,
+.orders-page .empty-state-card p {
+  color: var(--mute);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.favorites-page .empty-cta,
+.orders-page .empty-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.favorites-page .favorite-remove:focus-visible,
+.favorites-page .empty-cta:focus-visible,
+.orders-page .empty-cta:focus-visible,
+.notifications-page .mark-all-read-btn:focus-visible,
+.notifications-page .filter-btn:focus-visible,
+.notifications-page .delete-notification-btn:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.notifications-page .notifications-container {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.notifications-page .notifications-header h1 {
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.notifications-page .mark-all-read-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.notifications-page .filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--sf-r-chip);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.notifications-page .filter-btn.active {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: var(--brand);
+}
+
+.notifications-page .notification-card {
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+}
+
+.notifications-page .notification-card.unread {
+  background: var(--soft);
+}
+
+.notifications-page .notification-title {
+  color: var(--ink);
+}
+
+.notifications-page .notification-card.unread .notification-title {
+  font-weight: 700;
+}
+
+.notifications-page .notification-message,
+.notifications-page .notification-time {
+  color: var(--mute);
+}
+
+.notifications-page .notification-type {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-chip);
+  color: var(--brand);
+  padding: 2px 10px;
+  font-weight: 700;
+}
+
+.notifications-page .unread-dot {
+  background-color: var(--brand);
+}
+
+.notifications-page .delete-notification-btn {
+  border-radius: var(--sf-r-chip);
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--mute);
+  transition: transform 0.15s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.notifications-page .empty-notifications {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 44px 20px;
+  border: 0;
+  border-radius: var(--sf-r-card);
+  background: var(--surface-2);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.notifications-page .empty-notifications p {
+  color: var(--mute);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.orders-page .orders-list {
+  margin-top: 1.5rem;
+}
+
+.orders-page .order-number {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.orders-page .order-status {
+  background: var(--soft);
+  border: 0;
+  border-radius: var(--sf-r-chip);
+  color: var(--brand-ink);
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.orders-page .order-items li {
+  color: var(--mute);
+}
+
+.orders-page .order-date,
+.orders-page .order-address {
+  color: var(--mute);
+}
+
+.orders-page .order-total {
+  color: var(--brand);
+}
+
+@media (hover: hover) {
+  /* صفوف شيفات المفضلة بس هي القابلة للضغط (ليها ‎cursor: pointer‎)،
+     وصفوف أطباق المفضلة والطلبات لا، فمفيش رفع هوفر عليها. */
+  .favorites-page .favorite-item[style*="pointer"]:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sf-shadow-hover);
+  }
+
+  .favorites-page .favorite-remove:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: var(--surface);
+  }
+
+  .favorites-page .empty-cta:hover,
+  .orders-page .empty-cta:hover,
+  .notifications-page .mark-all-read-btn:hover {
+    filter: none;
+    transform: none;
+    background: var(--brand);
+  }
+
+  .notifications-page .filter-btn:not(.active):hover {
+    background: var(--soft);
+  }
+
+  .notifications-page .notification-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sf-shadow-hover);
+    border: 0;
+  }
+
+  .notifications-page .delete-notification-btn:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .favorites-page .empty-cta:active,
+  .orders-page .empty-cta:active,
+  .notifications-page .mark-all-read-btn:active,
+  .notifications-page .filter-btn:active,
+  .notifications-page .delete-notification-btn:active,
+  .favorites-page .favorite-remove:active {
+    transform: scale(0.95);
+  }
+}
+
+/* الأساس المشترك على البروفايل والاشتراكات وانضمام الشيفات: نفس نهج
+   المجموعات اللي قبلها، محددات محصورة بكل صفحة وقيم من التوكنز المشتركة
+   ومن غير ألوان ثابتة. التكست إيريا متعددة الأسطر زاويتها نص زاوية الكارت
+   ‎calc(var(--sf-r-card) / 2)‎ = 15px، أصغر من زاوية الخانات الدائرية 27px. */
+.profile-page .page-header h1,
+.subscriptions-page .page-header h1,
+.join-chef-page .page-header h1 {
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.profile-page .page-header p,
+.subscriptions-page .page-header p,
+.join-chef-page .page-header p {
+  color: var(--mute);
+}
+
+.profile-page .profile-section,
+.subscriptions-page .subscription-form,
+.join-chef-page .chef-application-form,
+.subscriptions-page .confirmation-message,
+.join-chef-page .confirmation-message {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.profile-page .profile-section h2,
+.subscriptions-page .subscription-form h2 {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.profile-page .address-form {
+  background: var(--surface-2);
+  border: 0;
+  border-radius: calc(var(--sf-r-card) / 2);
+  color: var(--ink);
+}
+
+.profile-page .address-card,
+.profile-page .order-summary-card,
+.profile-page .subscription-card {
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.profile-page .address-header h3,
+.profile-page .subscription-header h3,
+.profile-page .order-number,
+.profile-page .favorites-count,
+.profile-page .favorite-item {
+  color: var(--ink);
+}
+
+.profile-page .address-phone,
+.profile-page .address-area,
+.profile-page .address-text,
+.profile-page .subscription-date,
+.profile-page .next-billing,
+.profile-page .order-date,
+.profile-page .order-address {
+  color: var(--mute);
+}
+
+.profile-page .subscription-price,
+.profile-page .order-total {
+  color: var(--brand);
+}
+
+.profile-page .favorite-item svg {
+  color: var(--brand);
+}
+
+.profile-page .default-badge,
+.profile-page .status-badge,
+.profile-page .order-status {
+  border: 0;
+  border-radius: var(--sf-r-chip);
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.profile-page .default-badge,
+.profile-page .status-badge.active,
+.profile-page .order-status {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.profile-page .status-badge.inactive {
+  background: var(--soft);
+  color: var(--brand-ink);
+}
+
+.profile-page .order-number {
+  font-weight: 700;
+}
+
+.profile-page .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 44px 20px;
+  border: 0;
+  border-radius: var(--sf-r-card);
+  background: var(--surface-2);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.profile-page .empty-state p {
+  color: var(--mute);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.profile-page .add-address-btn,
+.profile-page .submit-button,
+.profile-page .set-default-btn,
+.subscriptions-page .submit-button,
+.subscriptions-page .back-button,
+.join-chef-page .submit-button,
+.join-chef-page .back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.profile-page .submit-button,
+.subscriptions-page .submit-button,
+.join-chef-page .submit-button {
+  width: 100%;
+}
+
+.profile-page .add-address-btn:focus-visible,
+.profile-page .submit-button:focus-visible,
+.profile-page .set-default-btn:focus-visible,
+.profile-page .delete-address-btn:focus-visible,
+.subscriptions-page .submit-button:focus-visible,
+.subscriptions-page .back-button:focus-visible,
+.join-chef-page .submit-button:focus-visible,
+.join-chef-page .back-button:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.profile-page .delete-address-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--surface);
+  color: var(--danger);
+  font-weight: 700;
+  border: 1px solid var(--danger);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.profile-page .form-group label,
+.subscriptions-page .form-group label,
+.join-chef-page .form-group label {
+  color: var(--ink);
+}
+
+.profile-page .form-input,
+.subscriptions-page .subscription-form .form-group input,
+.subscriptions-page .subscription-form .form-group select,
+.join-chef-page .form-group input {
+  width: 100%;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: var(--sf-r-input);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.profile-page .form-textarea,
+.join-chef-page .form-group textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: calc(var(--sf-r-card) / 2);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.join-chef-page .form-group textarea {
+  min-height: 120px;
+}
+
+.profile-page .form-input:focus,
+.profile-page .form-textarea:focus,
+.profile-page .form-input:focus-visible,
+.profile-page .form-textarea:focus-visible,
+.subscriptions-page .subscription-form .form-group input:focus,
+.subscriptions-page .subscription-form .form-group select:focus,
+.subscriptions-page .subscription-form .form-group input:focus-visible,
+.subscriptions-page .subscription-form .form-group select:focus-visible,
+.join-chef-page .form-group input:focus,
+.join-chef-page .form-group textarea:focus,
+.join-chef-page .form-group input:focus-visible,
+.join-chef-page .form-group textarea:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.profile-page .form-textarea::placeholder,
+.join-chef-page .form-group textarea::placeholder,
+.join-chef-page .form-group input::placeholder,
+.subscriptions-page .subscription-form .form-group input::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+.subscriptions-page .subscription-form .form-group input.error,
+.subscriptions-page .subscription-form .form-group select.error,
+.join-chef-page .form-group input.error,
+.join-chef-page .form-group textarea.error {
+  border-color: var(--danger);
+}
+
+.profile-page .form-error,
+.subscriptions-page .error-message,
+.join-chef-page .error-message {
+  color: var(--danger);
+}
+
+.profile-page .form-checkbox {
+  accent-color: var(--brand);
+}
+
+.subscriptions-page .plan-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+}
+
+.subscriptions-page .plan-card.selected {
+  background: var(--soft);
+  border: 0;
+  box-shadow: 0 0 0 2px var(--brand), var(--sf-shadow-card);
+}
+
+.subscriptions-page .plan-card::before {
+  background: var(--brand);
+}
+
+.subscriptions-page .plan-header h3 {
+  color: var(--ink);
+}
+
+.subscriptions-page .price {
+  color: var(--brand);
+}
+
+.subscriptions-page .plan-description {
+  color: var(--mute);
+}
+
+.subscriptions-page .plan-features li {
+  color: var(--ink);
+}
+
+.subscriptions-page .plan-features li::before {
+  color: var(--brand);
+}
+
+.subscriptions-page .selected-plan-summary {
+  background: var(--soft);
+  border: 0;
+  border-radius: calc(var(--sf-r-card) / 2);
+  color: var(--ink);
+}
+
+.subscriptions-page .selected-plan-summary h3 {
+  color: var(--brand-ink);
+}
+
+.subscriptions-page .confirmation-message h1,
+.join-chef-page .confirmation-message h1 {
+  color: var(--ink);
+}
+
+.subscriptions-page .confirmation-message p,
+.join-chef-page .confirmation-message p {
+  color: var(--mute);
+}
+
+@media (hover: hover) {
+  .subscriptions-page .plan-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sf-shadow-hover);
+    border: 0;
+  }
+
+  .subscriptions-page .plan-card.selected:hover {
+    box-shadow: 0 0 0 2px var(--brand), var(--sf-shadow-hover);
+  }
+
+  .profile-page .add-address-btn:hover,
+  .profile-page .submit-button:hover,
+  .profile-page .set-default-btn:hover,
+  .subscriptions-page .submit-button:hover,
+  .subscriptions-page .back-button:hover,
+  .join-chef-page .submit-button:hover,
+  .join-chef-page .back-button:hover {
+    filter: none;
+    transform: none;
+    background: var(--brand);
+  }
+
+  .profile-page .delete-address-btn:hover {
+    background: var(--soft);
+    color: var(--danger);
+    border-color: var(--danger);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .profile-page .add-address-btn:active,
+  .profile-page .submit-button:active,
+  .profile-page .set-default-btn:active,
+  .profile-page .delete-address-btn:active,
+  .subscriptions-page .submit-button:active,
+  .subscriptions-page .back-button:active,
+  .join-chef-page .submit-button:active,
+  .join-chef-page .back-button:active {
+    transform: scale(0.95);
+  }
+
+  .subscriptions-page .plan-card:active {
+    transform: scale(0.985);
+  }
+}
+
+/* الأساس المشترك على تتبع الطلب وداشبورد الشيف والباقات والنقاط والخريطة
+   وطبق اليوم: نفس نهج المجموعات اللي قبلها، محددات محصورة بكل صفحة وقيم من
+   التوكنز المشتركة ومن غير ألوان ثابتة. قواعد الصفحات دي الخاصة في ملفاتها
+   بتفضل زي ما هي للتخطيط، والكتلة دي بتغلّبها بقيم الأساس بس. */
+.order-tracking-page {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.order-tracking-page h1 {
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.order-tracking-page .orders-list,
+.order-tracking-page .empty-state {
+  margin-top: 1.5rem;
+}
+
+.order-tracking-page .order-card,
+.order-tracking-page .order-info,
+.order-tracking-page .timeline-step .step-content {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+}
+
+.order-tracking-page .timeline-step .step-content {
+  border-radius: calc(var(--sf-r-card) / 2);
+}
+
+.order-tracking-page .timeline-step.completed .step-content {
+  border: 0;
+  background: var(--soft);
+}
+
+.order-tracking-page .timeline-step.current .step-content {
+  border: 0;
+  background: var(--soft);
+  box-shadow: 0 0 0 2px var(--brand), var(--sf-shadow-card);
+}
+
+.order-tracking-page .order-number {
+  color: var(--ink);
+}
+
+.order-tracking-page .order-status {
+  border-radius: var(--sf-r-chip);
+  padding: 4px 12px;
+  font-weight: 700;
+  border: 0;
+}
+
+.order-tracking-page .order-status.preparing,
+.order-tracking-page .order-status.ready,
+.order-tracking-page .order-status.delivery {
+  background: var(--soft);
+  color: var(--brand-ink);
+  border: 0;
+}
+
+.order-tracking-page .order-status.delivered {
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 0;
+}
+
+.order-tracking-page .order-date,
+.order-tracking-page .info-row .label,
+.order-tracking-page .step-description {
+  color: var(--mute);
+}
+
+.order-tracking-page .order-total,
+.order-tracking-page .step-time,
+.order-tracking-page .info-row .value.preparing,
+.order-tracking-page .info-row .value.ready,
+.order-tracking-page .info-row .value.delivery {
+  color: var(--brand);
+}
+
+.order-tracking-page .info-row .value.delivered {
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
+.order-tracking-page .step-name {
+  color: var(--ink);
+}
+
+.order-tracking-page .empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 44px 20px;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.order-tracking-page .empty-state p {
+  color: var(--mute);
+  max-width: 34ch;
+  margin: 0;
+}
+
+.order-tracking-page .home-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.order-tracking-page .back-button {
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--brand);
+  font-size: 1.2rem;
+  box-shadow: var(--sf-shadow-card);
+  transition: transform 0.15s, background 0.25s;
+}
+
+.order-tracking-page .home-button:focus-visible,
+.order-tracking-page .back-button:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.order-tracking-page .timeline-steps::before {
+  background-color: var(--line);
+}
+
+.order-tracking-page .timeline-step .step-icon {
+  background-color: var(--surface);
+  border-color: var(--line);
+  color: var(--mute);
+}
+
+.order-tracking-page .timeline-step.completed .step-icon,
+.order-tracking-page .timeline-step.current .step-icon {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.chef-dashboard .chef-header,
+.chef-dashboard .orders-section,
+.chef-dashboard .dishes-section,
+.chef-dashboard .reviews-section {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.chef-dashboard .chef-header h1 {
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.chef-dashboard .chef-stats {
+  margin-top: 1.5rem;
+}
+
+.chef-dashboard .stat-item,
+.chef-dashboard .order-card,
+.chef-dashboard .dish-card,
+.chef-dashboard .review-card {
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.chef-dashboard .reviews-summary {
+  background: var(--surface-2);
+  border-radius: calc(var(--sf-r-card) / 2);
+}
+
+.chef-dashboard .orders-section h2,
+.chef-dashboard .dishes-section h2,
+.chef-dashboard .reviews-section h2 {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.chef-dashboard .stat-value,
+.chef-dashboard .rating-value,
+.chef-dashboard .dish-price,
+.chef-dashboard .total-value {
+  color: var(--brand);
+}
+
+.chef-dashboard .stat-label,
+.chef-dashboard .total-label,
+.chef-dashboard .reviews-count,
+.chef-dashboard .review-date {
+  color: var(--mute);
+}
+
+.chef-dashboard .order-number,
+.chef-dashboard .order-customer,
+.chef-dashboard .dish-info h3,
+.chef-dashboard .reviewer-name,
+.chef-dashboard .review-comment {
+  color: var(--ink);
+}
+
+.chef-dashboard .dish-name {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-chip);
+  color: var(--mute);
+  padding: 4px 12px;
+  font-weight: 600;
+}
+
+.chef-dashboard .status-btn,
+.chef-dashboard .availability-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--sf-r-chip);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--mute);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.chef-dashboard .status-btn.active,
+.chef-dashboard .availability-btn.available {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-color: var(--brand);
+}
+
+.chef-dashboard .availability-btn.unavailable {
+  background: var(--soft);
+  color: var(--brand-ink);
+  border: 0;
+}
+
+.chef-dashboard .star {
+  color: var(--ink-3);
+}
+
+.chef-dashboard .star.filled {
+  color: var(--brand);
+}
+
+.chef-dashboard .status-btn:focus-visible,
+.chef-dashboard .availability-btn:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.packages-container {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.packages-container .packages-title {
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.packages-container .packages-title::after {
+  background-color: var(--brand);
+}
+
+.packages-container .packages-grid {
+  margin-top: 3rem;
+}
+
+.packages-container .package-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 0.35s;
+}
+
+.packages-container .package-header {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.packages-container .package-people,
+.packages-container .package-price {
+  background: color-mix(in srgb, var(--on-brand) 20%, transparent);
+  border-radius: var(--sf-r-chip);
+  color: var(--on-brand);
+  padding: 4px 12px;
+}
+
+.packages-container .dishes-title,
+.packages-container .dish-item,
+.packages-container .chef-name {
+  color: var(--ink);
+}
+
+.packages-container .dish-item {
+  background: var(--surface-2);
+  border: 0;
+  border-inline-start: 4px solid var(--brand);
+  border-radius: var(--sf-r-chip);
+}
+
+.packages-container .package-chef {
+  background: var(--surface-2);
+  border: 0;
+  border-radius: calc(var(--sf-r-card) / 2);
+}
+
+.packages-container .chef-label {
+  color: var(--mute);
+}
+
+.packages-container .chef-name {
+  margin: 0;
+  font-weight: 700;
+}
+
+.packages-container .package-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 0 0 var(--sf-r-card) var(--sf-r-card);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.25s, color 0.25s;
+}
+
+.packages-container .package-button.selected {
+  background: var(--soft);
+  color: var(--brand-ink);
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+
+.packages-container .package-button:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.points-container {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.points-container .points-balance-card {
+  background: var(--brand-grad);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--on-brand);
+}
+
+.points-container .section-title {
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+
+.points-container .section-title::after {
+  background-color: var(--brand);
+}
+
+.points-container .transaction-item,
+.points-container .reward-card,
+.points-container .example-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.points-container .order-number,
+.points-container .reward-name,
+.points-container .step-title,
+.points-container .example-title {
+  color: var(--ink);
+}
+
+.points-container .transaction-date,
+.points-container .reward-description,
+.points-container .step-description,
+.points-container .example-text {
+  color: var(--mute);
+}
+
+.points-container .transaction-points {
+  border-radius: var(--sf-r-chip);
+  padding: 4px 12px;
+  font-weight: 700;
+  border: 0;
+}
+
+.points-container .transaction-points.اكسبت {
+  background: var(--soft);
+  color: var(--brand-ink);
+}
+
+.points-container .transaction-points.أنفقت {
+  background: var(--soft);
+  color: var(--danger);
+}
+
+.points-container .reward-points {
+  background: var(--brand);
+  color: var(--on-brand);
+  border-radius: var(--sf-r-chip);
+  padding: 4px 12px;
+  font-weight: 700;
+}
+
+.points-container .reward-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.25s, color 0.25s;
+}
+
+.points-container .reward-button:disabled,
+.points-container .reward-button.redeemed {
+  background: var(--surface-2);
+  color: var(--mute);
+  cursor: not-allowed;
+}
+
+.points-container .reward-button:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.points-container .step-number {
+  background-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.points-container .example-amount,
+.points-container .example-points {
+  color: var(--brand);
+}
+
+/* إشعار النقاط: تحت فوق الدوك السفلي على الجوال بمسافة أمان، زي إشعار التطبيق العام.
+   حركة دخول الصفحة على الحاوية بتخلي العناصر الثابتة جواها تتحسب بالنسبة
+   للحاوية الطويلة، فبنلغي حركتها بس طالما الإشعار ظاهر عشان الثبات يبقى
+   بالنسبة للشاشة فعلًا (الشكل النهائي للحركتين واحد أصلًا: من غير تحويل). */
+.app main > .points-container:has(> .success-message) {
+  animation: none;
+}
+
+.points-container .success-message {
+  top: auto;
+  right: 20px;
+  bottom: 24px;
+  background-color: var(--brand);
+  color: var(--on-brand);
+  border-radius: var(--sf-r-btn);
+  box-shadow: var(--shadow-lg);
+}
+
+.points-container .success-message.error-mode {
+  background-color: var(--danger);
+}
+
+@media (max-width: 899px) {
+  .points-container .success-message {
+    bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.صفحة-الخريطة {
+  background-color: var(--bg);
+  color: var(--ink);
+}
+
+.صفحة-الخريطة .بطاقة-زجاجية {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.صفحة-الخريطة .بطاقة-زجاجية h1,
+.صفحة-الخريطة .بطاقة-زجاجية h2 {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.صفحة-الخريطة .بطاقة-زجاجية h1 {
+  margin: 0 0 8px;
+}
+
+.صفحة-الخريطة .بطاقة-زجاجية p {
+  color: var(--mute);
+}
+
+.صفحة-الخريطة .زر-منطقة {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: var(--sf-r-chip);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  transition: transform 0.15s, background 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.صفحة-الخريطة .زر-منطقة.محدد {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+  box-shadow: none;
+}
+
+.صفحة-الخريطة .زر-منطقة:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.صفحة-الخريطة .خريطة-الشيفات {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+}
+
+.صفحة-الخريطة .خريطة-تنبيه {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-chip);
+  color: var(--mute);
+}
+
+.صفحة-الخريطة .خريطة-خلفية-رسمية {
+  fill: var(--surface-2);
+}
+
+.صفحة-الخريطة .نهر-النيل {
+  stroke: var(--mute);
+}
+
+.صفحة-الخريطة .حد-منطقة {
+  fill: color-mix(in srgb, var(--brand) 6%, transparent);
+  stroke: var(--line);
+}
+
+.صفحة-الخريطة .نص-مدينة {
+  fill: var(--mute);
+}
+
+.صفحة-الخريطة .دائرة-شيف {
+  fill: var(--brand);
+  stroke: var(--surface);
+}
+
+.صفحة-الخريطة .دائرة-شيف.محددة {
+  fill: var(--brand-2);
+  stroke: var(--surface);
+}
+
+.صفحة-الخريطة .نقطة-شيف {
+  fill: var(--surface);
+}
+
+.صفحة-الخريطة .نص-شيف {
+  fill: var(--ink);
+  stroke: var(--surface-2);
+}
+
+.صفحة-الخريطة .خلفية-معلومات-الشيف {
+  fill: var(--surface);
+  stroke: var(--brand);
+}
+
+.صفحة-الخريطة .معلومات-اسم-الشيف {
+  fill: var(--ink);
+}
+
+.صفحة-الخريطة .معلومات-تقييم-الشيف {
+  fill: var(--brand);
+}
+
+.صفحة-الخريطة .شيف-بطاقة {
+  background: var(--surface-2);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.صفحة-الخريطة .اسم-شيف {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.صفحة-الخريطة .منطقة-شيف,
+.صفحة-الخريطة .طبق-مميز,
+.صفحة-الخريطة .وقت-توصيل {
+  color: var(--mute);
+}
+
+.صفحة-الخريطة .تقييم-شيف,
+.صفحة-الخريطة .سعر-بداية {
+  color: var(--brand);
+}
+
+.dish-page-container {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.dish-page-container .main-title {
+  color: var(--ink);
+  margin: 0 0 8px;
+  line-height: 1.3;
+}
+
+.dish-page-container .today-date {
+  color: var(--mute);
+}
+
+.dish-page-container .today-dish-card,
+.dish-page-container .dish-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.dish-page-container .dish-card.today {
+  background: var(--soft);
+  border: 0;
+  box-shadow: 0 0 0 2px var(--brand), var(--sf-shadow-card);
+}
+
+.dish-page-container .dish-card.today::before {
+  background-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.dish-page-container .badge {
+  background-color: var(--brand);
+  color: var(--on-brand);
+  border-radius: var(--sf-r-chip);
+  padding: 4px 12px;
+  font-weight: 700;
+}
+
+.dish-page-container .today-dish-card h2,
+.dish-page-container .dish-card h3,
+.dish-page-container .dish-card p,
+.dish-page-container .description,
+.dish-page-container .timer,
+.dish-page-container .section-title {
+  color: var(--ink);
+}
+
+.dish-page-container .chef-name,
+.dish-page-container .old-price,
+.dish-page-container .card-chef {
+  color: var(--mute);
+}
+
+.dish-page-container .new-price,
+.dish-page-container .card-price {
+  color: var(--brand);
+}
+
+.dish-page-container .timer svg {
+  color: var(--brand);
+}
+
+.dish-page-container .order-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--sf-r-btn);
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.15s, background 0.25s, color 0.25s;
+}
+
+.dish-page-container .order-button.disabled {
+  background: var(--surface-2);
+  color: var(--mute);
+  cursor: not-allowed;
+}
+
+.dish-page-container .order-button:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .order-tracking-page .order-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--sf-shadow-hover);
+    border: 0;
+  }
+
+  .order-tracking-page .home-button:hover,
+  .packages-container .package-button:hover,
+  .points-container .reward-button:hover:not(:disabled),
+  .dish-page-container .order-button:hover {
+    filter: none;
+    transform: none;
+    background: var(--brand);
+  }
+
+  .order-tracking-page .back-button:hover {
+    background: var(--soft);
+  }
+
+  .chef-dashboard .stat-item:hover,
+  .chef-dashboard .order-card:hover,
+  .chef-dashboard .dish-card:hover,
+  .chef-dashboard .review-card:hover,
+  .chef-dashboard .availability-btn:hover,
+  .packages-container .package-card:hover,
+  .packages-container .dish-item:hover,
+  .points-container .transaction-item:hover,
+  .points-container .reward-card:hover,
+  .صفحة-الخريطة .شيف-بطاقة:hover {
+    transform: none;
+    box-shadow: var(--sf-shadow-card);
+    border: 0;
+  }
+
+  .chef-dashboard .status-btn:not(.active):hover {
+    background: var(--soft);
+    transform: none;
+    box-shadow: none;
+  }
+
+  .chef-dashboard .availability-btn:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .packages-container .package-button.selected:hover {
+    filter: none;
+    background: var(--soft);
+  }
+
+  .صفحة-الخريطة .زر-منطقة:not(.محدد):hover {
+    background: var(--soft);
+    color: var(--ink);
+    border-color: var(--line);
+    transform: none;
+  }
+
+  .dish-page-container .order-button.disabled:hover {
+    background: var(--surface-2);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .order-tracking-page .home-button:active,
+  .order-tracking-page .back-button:active,
+  .chef-dashboard .status-btn:active,
+  .chef-dashboard .availability-btn:active,
+  .packages-container .package-button:active,
+  .points-container .reward-button:active,
+  .صفحة-الخريطة .زر-منطقة:active,
+  .dish-page-container .order-button:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ==========================================================================
+   إصلاحات المراجعة البصرية: قواعد محصورة في آخر الملف عشان تغلّب القواعد
+   القديمة بنفس طريقة المجموعات اللي قبلها، بقيم من التوكنز بس ومن غير
+   تغيير في أي سلوك أو بيانات.
+   ========================================================================== */
+
+/* 1) مودال الطبق: حركة دخول الصفحة على حاوية الشيف بتخلي الحاوية هي مرجع
+   العناصر الثابتة جواها، فبنلغي حركتها بس طالما المودال مفتوح (زي إصلاح
+   إشعار النقاط فوق). وبنثبت الستارة على الشاشة كلها والبانل في النص. */
+.app main > .chef-page:has(.dish-modal-overlay) {
+  animation: none;
+}
+
+.dish-modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.dish-modal {
+  width: min(560px, 100%);
+  max-width: 560px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+
+/* الصورة في المودال بتتمدد على ارتفاع عمود المعلومات، عشان ميبقاش تحتها فراغ */
+.dish-modal-content {
+  align-items: stretch;
+}
+
+.dish-modal .dish-photo {
+  flex: 0 0 180px;
+  align-self: stretch;
+  width: 180px;
+  height: auto;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .dish-modal .dish-photo {
+    flex: none;
+    align-self: auto;
+    width: 100%;
+    height: 180px;
+  }
+}
+
+/* 2) علامات مميزات خطط الاشتراك: الأيقونة جوه الصف جنب النص من جهة البداية */
+.subscriptions-page .plan-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline-start: 0;
+  padding-left: 0;
+}
+
+.subscriptions-page .plan-features li::before {
+  content: none;
+}
+
+.subscriptions-page .plan-feature-check {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--brand);
+}
+
+.subscriptions-page .price {
+  white-space: nowrap;
+  font-size: 1.45rem;
+}
+
+/* 3) خانات الوضع الليلي: خلفية سطح مختلفة عن الكارت وحد أوضح،
+   مع الحفاظ على حلقة الفوكس البرتقالية. النهاري زي المعتمد من غير تغيير. */
+:root[data-theme="dark"] .checkout-page .form-input,
+:root[data-theme="dark"] .cart-page .promo-input,
+:root[data-theme="dark"] .profile-page .form-input,
+:root[data-theme="dark"] .profile-page .form-textarea,
+:root[data-theme="dark"] .subscriptions-page .subscription-form .form-group input,
+:root[data-theme="dark"] .subscriptions-page .subscription-form .form-group select,
+:root[data-theme="dark"] .join-chef-page .form-group input,
+:root[data-theme="dark"] .join-chef-page .form-group select,
+:root[data-theme="dark"] .join-chef-page .form-group textarea,
+:root[data-theme="dark"] .chef-page .form-input {
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+}
+
+/* 4) صفحة الشيف: الهيرو بيبقى أعرض حجمه متوازن في النص، والأطباق شبكة
+   عمودين على الشاشات الواسعة عشان المحتوى يملأ الصفحة. الجوال عمود واحد زي ما هو. */
+.chef-page .chef-hero {
+  max-width: 920px;
+  margin-inline: auto;
+}
+
+.chef-page .chef-cover {
+  flex-basis: 260px;
+  min-height: 190px;
+}
+
+.chef-page .chef-bio {
+  max-width: 60ch;
+  font-size: 1.05rem;
+}
+
+.chef-page .chef-dishes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.chef-page .chef-dishes h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+
+.chef-page .chef-dish-card {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+@media (min-width: 900px) {
+  .chef-page .chef-dishes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 5) المفضلة: كروت شبكة عمودين على الواسع بنفس شكل كارت الشيف، وزرار
+   القلب 40x40 بالظبط، والصفحة ليها ارتفاع أدنى عشان الفوتر ميتعلقش في النص */
+.favorites-page {
+  max-width: 1080px;
+  min-height: max(480px, calc(100dvh - 240px));
+}
+
+.favorites-page .favorites-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .favorites-page .favorites-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.favorites-page .favorite-item {
+  height: 100%;
+}
+
+.favorites-page .favorite-item-photo {
+  width: 96px;
+  height: 88px;
+  flex: none;
+}
+
+.favorites-page .favorite-remove {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  flex: none;
+  align-self: flex-start;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: var(--soft);
+  color: var(--brand);
+  font-size: 0;
+  line-height: 0;
+}
+
+.favorites-page .favorite-remove svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 6) العروض: من غير حد خالص بالوضعين، وكروت متساوية الارتفاع والفوتر
+   مثبت تحت في نفس الصف على كل الكروت */
+.offers-page {
+  max-width: 1120px;
+}
+
+.offers-page .offer-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 0;
+}
+
+.offers-page .offer-card.is-applied {
+  border: 0;
+  box-shadow: 0 0 0 2px var(--brand), var(--sf-shadow-card);
+}
+
+.offers-page .offer-footer {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  flex-wrap: nowrap;
+}
+
+.offers-page .offer-code {
+  white-space: nowrap;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.offers-page .offer-cta {
+  flex: none;
+  white-space: nowrap;
+  padding: 0 16px;
+  font-size: 0.9rem;
+}
+
+/* 8أ) شارة أول حرف من اسم الشيف: خلفية برتقالية وحرف أبيض مقروء بالوضعين.
+   وقلب الطبق بعيد عن ركن الصورة المصغرة، على الطرف المقابل بحجم 40x40. */
+.chef-page .chef-cover-badge {
+  background: var(--brand);
+  color: var(--on-brand);
+  border: 2px solid var(--surface);
+}
+
+.chef-page .dish-favorite-heart {
+  top: 12px;
+  right: auto;
+  inset-inline-end: 12px;
+}
+
+.chef-page .dish-favorite-heart:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* 8ب) السلة: الكود تحت الأصناف جنب الملخص، وعداد الكمية كبسولة زي المودال،
+   والسعر ثابت على سطر واحد، وصفوف الإجمالي مفروقة يمين وشمال */
+.cart-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-page .cart-items {
+  order: 1;
+}
+
+.cart-page .promo-box {
+  order: 2;
+  margin-top: 1.5rem;
+  width: 100%;
+}
+
+.cart-page .promo-error,
+.cart-page .promo-applied {
+  order: 3;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cart-page .cart-summary {
+  order: 4;
+  width: min(560px, 100%);
+  align-self: center;
+  box-sizing: border-box;
+}
+
+.cart-page .cart-item-qty {
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-chip);
+  background: var(--surface);
+  padding: 6px;
+}
+
+.cart-page .qty-btn {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.cart-page .cart-item-price,
+.cart-page .cart-item-line {
+  white-space: nowrap;
+}
+
+.cart-page .cart-subtotal,
+.cart-page .cart-fee,
+.cart-page .cart-discount,
+.cart-page .cart-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* 8ج) الدفع: صفوف الإجمالي مفروقة، وزرار الرجوع بنفس عرض كارت النموذج */
+.checkout-page .cart-subtotal,
+.checkout-page .cart-fee,
+.checkout-page .cart-discount,
+.checkout-page .cart-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.checkout-page .checkout-back {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 8د) البروفايل: النموذج محدود العرض زي الانضمام، والعناوين في جهة البداية،
+   وحالات الفراغ مش طويلة، وميبقاش زرار إضافة مكرر تحت */
+.profile-page .profile-form,
+.profile-page .address-form {
+  max-width: 640px;
+}
+
+.profile-page .profile-section h2 {
+  text-align: start;
+}
+
+.profile-page .empty-state {
+  padding: 24px 20px;
+}
+
+.profile-page .empty-state .add-address-btn {
+  display: none;
+}
+
+/* 8هـ) الإشعارات: غير المقروء مميز بوضوح، وحذف مقروء في الليلي،
+   والوقت جنب نوع الإشعار عند البداية مش يتيم في آخر الصف */
+.notifications-page .notification-card.unread {
+  background: var(--soft);
+  box-shadow: inset 0 0 0 2px var(--brand), var(--sf-shadow-card);
+}
+
+.notifications-page .notification-card.read {
+  background: var(--surface-2);
+}
+
+.notifications-page .notification-meta {
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+:root[data-theme="dark"] .notifications-page .delete-notification-btn {
+  color: var(--ink);
+  background: var(--surface);
+}
+
+@media (max-width: 390px) {
+  .offers-page .offer-footer {
+    flex-wrap: wrap;
+  }
+
+  .offers-page .offer-cta {
+    white-space: normal;
+  }
+}
+
+/* ==========================================================================
+   إصلاحات إعادة الفحص (934px): قواعد إضافية في آخر الملف تغلّب قواعد
+   الجولة اللي فاتت لنفس الصفحات، بنفس التوكنز ومن غير تغيير سلوك.
+   ========================================================================== */
+
+/* العروض: الإطار البرتقالي اللي كان بيظهر على الكارت المطبق كان ظل خاتم
+   2px مش حد، فشيلنا الخاتم خالص وكل الكروت ظل بس بالوضعين. والفوتر صف
+   واحد الزرار فيه بيتمدد ويقبل النص على سطرين عند الحاجة، عشان الكود
+   والزرار يفضلوا جوه الكارت على كل المقاسات من غير ما يطلع برّه. */
+.offers-page .offer-card.is-applied {
+  border: 0;
+  box-shadow: var(--sf-shadow-card);
+}
+
+.offers-page .offer-footer {
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.offers-page .offer-code {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+  padding: 0.35rem 0.6rem;
+}
+
+.offers-page .offer-cta {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+  text-align: center;
+  padding: 0 12px;
+  font-size: 0.9rem;
+}
+
+/* المفضلة: كروت الشيفات من مكوّن ‎ChefCard‎ نفسه وكروت الأطباق بنفس
+   الكلاسات، شبكة عمودين على الواسع وعمود على الجوال، ونص الكارت في النص */
+.favorites-page .favorites-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 620px) {
+  .favorites-page .favorites-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.favorites-page .sf-card .sf-body {
+  text-align: center;
+}
+
+.favorites-page .sf-chef-name {
+  text-align: center;
+}
+
+.favorites-page .sf-meta {
+  justify-content: center;
+}
+
+.favorites-page .sf-sig {
+  align-self: center;
+}
+
+.favorites-page .sf-foot {
+  justify-content: center;
+}
+
+.favorites-page .favorite-remove-heart:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* البروفايل: النموذج محدود العرض ومتوسّط جوه القسم زي نماذج الانضمام */
+.profile-page .profile-form,
+.profile-page .address-form {
+  margin-inline: auto;
+}
+
+/* السلة: سعر الوحدة على سطر واحد دايمًا مهما ضاق العمود */
+.cart-page .cart-item-info {
+  min-width: 0;
+}
+
+.cart-page .cart-item-price {
+  display: block;
+  white-space: nowrap;
+}
+
+/* الدفع: زرار الرجوع بنفس عرض ومحاذاة كارت النموذج على كل المقاسات */
+.checkout-page .checkout-form {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.checkout-page .checkout-back {
+  width: 100%;
+  margin-inline: 0;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   استكمال أساس تتبع الطلب وداشبورد الشيف والباقات والنقاط والخريطة وطبق
+   اليوم: ثلاث حاجات صغيرة متبقية من نفس الكتلة اللي فاتت، بقيم من التوكنز
+   بس ومن غير أي تغيير في أي سلوك أو بيانات.
+   ========================================================================== */
+
+/* عنوان رصيد النقاط: لونه كان ثابت في ملف الصفحة الخاصة في الليلي،
+   فبيبقى من نفس توكن لون النص على البراند زي باقي عناصر الكارت */
+.points-container .balance-title {
+  color: var(--on-brand);
+}
+
+/* نبضة خطوة التتبع الحالية: نفس الحركة والتوقيت، بس الظل من البراند
+   بالتوكن بدل اللون الثابت في ملف الصفحة */
+@keyframes sf-step-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 40%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--brand) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 0%, transparent);
+  }
+}
+
+.order-tracking-page .timeline-step.current .step-icon {
+  animation-name: sf-step-pulse;
+}
+
+/* الخريطة: حالة مفيش شيفات في المنطقة بنفس شكل السطح الداخلي الموحد */
+.صفحة-الخريطة .قائمة-الشيفات .بطاقة-زجاجية > p {
+  background: var(--surface-2);
+  border: 0;
+  border-radius: calc(var(--sf-r-card) / 2);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--mute);
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ==========================================================================
+   مراجعة بصرية: داشبورد الشيف والباقات والخريطة والنقاط وطبق اليوم.
+   نفس نهج الكتل اللي فاتت: محددات محصورة بكل صفحة وقيم من التوكنز بس،
+   ومن غير أي تغيير في أي سلوك أو بيانات.
+   ========================================================================== */
+
+/* الداشبورد: اسم الطبق في كارت الطبق كان واخد شكل كبسولة ممتدة بعرض
+   الكارت كله، فبيبقى عنوان عادي، والكبسولات بتفضل لشرايح الطلبات بس */
+.chef-dashboard .dish-info .dish-name {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--ink);
+  font-weight: 700;
+  padding: 0;
+}
+
+/* الداشبورد: أطباق الشيف والتقييمات شبكة عمودين على الشاشات الواسعة
+   زي أطباق صفحة الشيف، عشان المحتوى ميبقاش على الأطراف بس */
+@media (min-width: 900px) {
+  .chef-dashboard .dishes-list,
+  .chef-dashboard .reviews-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* الداشبورد: كارت ملخص التقييم محدود العرض ومتوسّط وبنفس Radius الكروت،
+   ونجوم الملخص براند زي النجوم الممتلئة في كروت التقييمات */
+.chef-dashboard .reviews-summary {
+  border-radius: var(--sf-r-card);
+  margin-inline: auto;
+  max-width: 560px;
+  width: 100%;
+}
+
+.chef-dashboard .star:not(.filled) {
+  color: color-mix(in srgb, var(--ink-3) 55%, var(--line));
+}
+
+.chef-dashboard .rating-stars .star:not(.filled) {
+  color: var(--brand);
+}
+
+/* الداشبورد: مسافة واضحة بين رقم الطلب واسم العميل في العنوان */
+.chef-dashboard .order-number {
+  margin-inline-end: 8px;
+}
+
+/* الباقات: الزرار كبسولة جوه الكارت بهامش من كل الجهات، وعمودين متوازنين
+   على الشاشات الواسعة بدل باقة لوحدها في صف فاضي، من غير خط جانبي
+   برتقالي على صفوف المنتجات */
+.packages-container .package-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.packages-container .package-content {
+  flex: 1;
+}
+
+.packages-container .package-button {
+  border-radius: var(--sf-r-btn);
+  margin: 0 16px 16px;
+  width: auto;
+}
+
+.packages-container .dish-item {
+  border: 0;
+}
+
+@media (min-width: 900px) {
+  .packages-container .packages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .packages-container .package-card {
+    justify-self: center;
+    max-width: 560px;
+    width: 100%;
+  }
+}
+
+/* الخريطة: الأرضية بلمسة مزرقة خفيفة من التوكنز، والنيل بلون مية واضح
+   مشتق من التوكنز، وحدود المناطق أوضح، وكروت الشيفات كروت أساس على
+   الخلفية نفسها من غير لوحة بيضا وراها وبحافة خط في الليلي */
+.صفحة-الخريطة .خريطة-خلفية-رسمية {
+  fill: color-mix(in srgb, var(--c4) 40%, var(--surface));
+}
+
+.صفحة-الخريطة .نهر-النيل {
+  opacity: 0.85;
+  stroke: color-mix(in srgb, var(--leaf) 65%, var(--c4));
+}
+
+.صفحة-الخريطة .حد-منطقة {
+  fill: color-mix(in srgb, var(--brand) 10%, transparent);
+  stroke: color-mix(in srgb, var(--brand) 30%, var(--line));
+}
+
+.صفحة-الخريطة .نص-شيف {
+  stroke: var(--surface);
+}
+
+.صفحة-الخريطة .قائمة-الشيفات .بطاقة-زجاجية {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.صفحة-الخريطة .شيف-بطاقة {
+  background: var(--surface);
+  border: 0;
+}
+
+:root[data-theme="dark"] .صفحة-الخريطة .شيف-بطاقة {
+  border: 1px solid var(--line);
+}
+
+/* النقاط: زرار الجائزة غير المتاحة شكله معطّل بخلفية ونص هاديين،
+   والمتاحة بتفضل براند زي ما هي، حتى مع الهوفر */
+.points-container .reward-button.unavailable {
+  background: var(--surface-2);
+  color: var(--mute);
+}
+
+@media (hover: hover) {
+  .points-container .reward-button.unavailable:hover {
+    background: var(--surface-2);
+  }
+}
+
+/* طبق اليوم: كارت اليوم الرئيسي بنفس خاتم البراند بتاع كارت اليوم
+   في شبكة الأسبوع */
+.dish-page-container .today-dish-card {
+  box-shadow: 0 0 0 2px var(--brand), var(--sf-shadow-card);
+}
+
+/* ==========================================================================
+   الأساس المشترك على من نحن والأسئلة الشائعة والتواصل والشروط والخصوصية
+   والطلبات المجدولة: نفس نهج المجموعات اللي قبلها، محددات محصورة بكل
+   صفحة وقيم من التوكنز المشتركة ومن غير ألوان ثابتة. الصفحات النصية
+   عرض محتواها محدود ومتوسّط عشان القراءة تفضل مريحة على الشاشات الواسعة.
+   ========================================================================== */
+
+/* من نحن: عمود محتوى محدود ومتوسّط، وكروت بظل بس من غير حدود */
+.صفحة-من-نحن {
+  background: var(--bg);
+  color: var(--ink);
+  margin-inline: auto;
+  max-width: 1120px;
+}
+
+.صفحة-من-نحن .بطاقة-زجاجية {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.صفحة-من-نحن .بطاقة-زجاجية h1 {
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.صفحة-من-نحن h2 {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.صفحة-من-نحن h3 {
+  color: var(--ink);
+}
+
+.صفحة-من-نحن p {
+  color: var(--ink);
+}
+
+.صفحة-من-نحن .شبكة-أقسام {
+  max-width: none;
+}
+
+.صفحة-من-نحن .أيقونة-صغيرة * {
+  stroke: var(--brand);
+}
+
+.صفحة-من-نحن .أيقونة-صغيرة circle[fill="#ff5722"] {
+  fill: var(--brand);
+}
+
+.صفحة-من-نحن .زر-اطلب-دلوقتي {
+  align-items: center;
+  background: var(--brand);
+  border: 0;
+  border-radius: var(--sf-r-btn);
+  color: var(--on-brand);
+  display: flex;
+  font-weight: 700;
+  justify-content: center;
+  margin: 2rem auto;
+  min-height: 46px;
+  padding: 0 22px;
+  width: fit-content;
+}
+
+.صفحة-من-نحن .زر-اطلب-دلوقتي:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* التواصل: عمود محدود ومتوسّط، وكروت بظل بس، وخانات الأساس والنص
+   بنصف Radius الكارت الكبير */
+.صفحة-التواصل {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  margin-inline: auto;
+  max-width: 1120px;
+}
+
+.صفحة-التواصل .شبكة-أقسام {
+  max-width: none;
+}
+
+@media (min-width: 769px) {
+  .صفحة-التواصل .شبكة-أقسام {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.صفحة-التواصل .بطاقة-زجاجية {
+  backdrop-filter: none;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.صفحة-التواصل .بطاقة-زجاجية h1 {
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.صفحة-التواصل .بطاقة-زجاجية h2,
+.صفحة-التواصل .بطاقة-زجاجية h3 {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.صفحة-التواصل .بطاقة-زجاجية p {
+  color: var(--mute);
+}
+
+.صفحة-التواصل .أيقونة-كبيرة path {
+  fill: var(--brand);
+}
+
+.صفحة-التواصل .مدخل-نموذج {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-input);
+  color: var(--ink);
+  font-family: inherit;
+  min-height: 54px;
+  padding: 0 18px;
+}
+
+.صفحة-التواصل textarea.مدخل-نموذج {
+  border-radius: calc(var(--sf-r-card) / 2);
+  min-height: 120px;
+  padding: 14px 18px;
+  resize: vertical;
+}
+
+.صفحة-التواصل .مدخل-نموذج:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.صفحة-التواصل .مدخل-نموذج:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.صفحة-التواصل .مدخل-نموذج::placeholder {
+  color: var(--mute);
+}
+
+:root[data-theme="dark"] .صفحة-التواصل .مدخل-نموذج {
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+}
+
+.صفحة-التواصل .زر-إرسال {
+  align-items: center;
+  background: var(--brand);
+  border: 0;
+  border-radius: var(--sf-r-btn);
+  color: var(--on-brand);
+  display: inline-flex;
+  font-size: 1rem;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+}
+
+.صفحة-التواصل .زر-إرسال:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.صفحة-التواصل .رسالة-خطأ {
+  background: var(--soft);
+  border-radius: var(--sf-r-chip);
+  color: var(--danger);
+}
+
+.صفحة-التواصل .رسالة-نجاح {
+  background: var(--soft);
+  border-radius: var(--sf-r-chip);
+  color: var(--brand-ink);
+}
+
+/* الشروط: عمود قراءة محدود ومتوسّط، وكارت محتوى واحد بظل بس */
+.صفحة-الشروط {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  margin-inline: auto;
+  max-width: 920px;
+}
+
+.صفحة-الشروط .بطاقة-زجاجية {
+  backdrop-filter: none;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+}
+
+.صفحة-الشروط .بطاقة-زجاجية h1 {
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.صفحة-الشروط .بطاقة-زجاجية h2 {
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.صفحة-الشروط .بطاقة-زجاجية p {
+  color: var(--ink);
+}
+
+.صفحة-الشروط .تواصل-للدعم {
+  background: var(--soft);
+  border: 0;
+  border-radius: calc(var(--sf-r-card) / 2);
+}
+
+.صفحة-الشروط .تواصل-للدعم li::before {
+  color: var(--brand);
+}
+
+/* الخصوصية: الهيرو والأقسام كروت أساس بظل بس من غير تدرج أبيض ثابت */
+.privacy-page {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.privacy-hero {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+}
+
+.privacy-eyebrow {
+  background: var(--soft);
+  border-radius: var(--sf-r-chip);
+  color: var(--brand-ink);
+}
+
+.privacy-hero h1 {
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.privacy-intro,
+.privacy-updated {
+  color: var(--mute);
+}
+
+.privacy-section {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+}
+
+.privacy-section h2 {
+  color: var(--ink);
+}
+
+.privacy-section h2::before {
+  background: var(--brand);
+}
+
+.privacy-section p,
+.privacy-list {
+  color: var(--ink);
+}
+
+.privacy-note {
+  background: var(--surface-2);
+  border: 0;
+  border-radius: calc(var(--sf-r-card) / 2);
+}
+
+.privacy-link {
+  background: var(--brand);
+  border-radius: var(--sf-r-btn);
+  box-shadow: none;
+  color: var(--on-brand);
+  min-height: 46px;
+  padding: 0 22px;
+}
+
+.privacy-link-secondary {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.privacy-link:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* الأسئلة الشائعة: صف السؤال كارت أساس، والحالة المفتوحة واضحة بلون
+   السؤال ولفة السهم من غير خاتم ظل، وأزرار الفئات كبسولات أساس */
+.faq-page {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.faq-page .faq-header h1 {
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.faq-page .faq-header p {
+  color: var(--mute);
+}
+
+.faq-page .search-icon {
+  color: var(--mute);
+}
+
+.faq-page .search-input {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-input);
+  color: var(--ink);
+  min-height: 54px;
+}
+
+.faq-page .search-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+.faq-page .search-input:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .faq-page .search-input {
+  background: var(--surface-2);
+  border: 1.5px solid var(--line);
+}
+
+.faq-page .category-btn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-chip);
+  color: var(--ink);
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 18px;
+}
+
+.faq-page .category-btn.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.faq-page .faq-item {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+}
+
+.faq-page .question-text {
+  color: var(--ink);
+}
+
+.faq-page .faq-question.expanded .question-text {
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+
+.faq-page .chevron {
+  color: var(--brand);
+}
+
+.faq-page .faq-answer p {
+  color: var(--mute);
+}
+
+.faq-page .no-results {
+  align-items: center;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 44px 20px;
+}
+
+.faq-page .no-results p {
+  color: var(--mute);
+  margin: 0;
+  max-width: 34ch;
+}
+
+.faq-page .help-section {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+}
+
+.faq-page .help-button {
+  align-items: center;
+  background: var(--brand);
+  border: 0;
+  border-radius: var(--sf-r-btn);
+  color: var(--on-brand);
+  display: inline-flex;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+}
+
+.faq-page .category-btn:focus-visible,
+.faq-page .faq-question:focus-visible,
+.faq-page .help-button:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* الطلبات المجدولة ومنتقي الوقت: كروت أساس، وكبسولة الوقت بلون
+   البراند عند الاختيار، والحالة الفارغة بشكل الأساس المشترك */
+.scheduled-orders-page {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.scheduled-orders-page h1 {
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+
+.scheduled-orders-page .scheduled-order-card {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+}
+
+.scheduled-orders-page .scheduled-order-date {
+  color: var(--ink);
+}
+
+.scheduled-orders-page .scheduled-order-slot {
+  background: var(--soft);
+  border: 0;
+  border-radius: var(--sf-r-chip);
+  color: var(--brand-ink);
+  font-weight: 700;
+  padding: 4px 12px;
+}
+
+.scheduled-orders-page .scheduled-order-dishes {
+  color: var(--mute);
+}
+
+.scheduled-orders-page .scheduled-order-footer {
+  border-top: 1px solid var(--line);
+}
+
+.scheduled-orders-page .scheduled-order-total {
+  color: var(--brand);
+}
+
+.scheduled-orders-page .scheduled-order-cancel {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-chip);
+  color: var(--ink);
+  display: inline-flex;
+  font-weight: 600;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.scheduled-orders-page .scheduled-order-cancel:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+.scheduled-orders-page .scheduled-orders-empty {
+  align-items: center;
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 44px 20px;
+  text-align: center;
+}
+
+.scheduled-orders-page .scheduled-orders-empty p {
+  color: var(--mute);
+  margin: 0;
+  max-width: 34ch;
+}
+
+.schedule-picker {
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--sf-r-card);
+  box-shadow: var(--sf-shadow-card);
+}
+
+.schedule-picker-label {
+  color: var(--mute);
+}
+
+.schedule-picker-option {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-chip);
+  color: var(--ink);
+  font-weight: 600;
+  min-height: 40px;
+  padding: 0 16px;
+}
+
+.schedule-picker-option-selected {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.schedule-picker-option:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .صفحة-من-نحن .زر-اطلب-دلوقتي:hover {
+    background: var(--brand);
+    filter: none;
+    transform: none;
+  }
+
+  .صفحة-التواصل .بطاقة-زجاجية:hover {
+    box-shadow: var(--sf-shadow-card);
+    transform: none;
+  }
+
+  .صفحة-التواصل .زر-إرسال:hover {
+    background: var(--brand);
+    box-shadow: none;
+    filter: none;
+    transform: none;
+  }
+
+  .privacy-link:hover {
+    opacity: 1;
+    transform: none;
+  }
+
+  .privacy-link-secondary:hover {
+    background: var(--soft);
+  }
+
+  .faq-page .faq-item:hover {
+    box-shadow: var(--sf-shadow-card);
+    transform: none;
+  }
+
+  .faq-page .faq-question:hover {
+    background: color-mix(in srgb, var(--brand) 6%, transparent);
+  }
+
+  .faq-page .category-btn:not(.active):hover {
+    background: var(--soft);
+    border-color: var(--line);
+    color: var(--ink);
+  }
+
+  .faq-page .help-button:hover {
+    background: var(--brand);
+    box-shadow: none;
+    filter: none;
+    transform: none;
+  }
+
+  .scheduled-orders-page .scheduled-order-card:hover {
+    box-shadow: var(--sf-shadow-card);
+    transform: none;
+  }
+
+  .scheduled-orders-page .scheduled-order-cancel:hover {
+    background: var(--soft);
+  }
+
+  .schedule-picker-option:not(.schedule-picker-option-selected):hover {
+    background: var(--soft);
+    border-color: var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .صفحة-من-نحن .زر-اطلب-دلوقتي:active,
+  .صفحة-التواصل .زر-إرسال:active,
+  .privacy-link:active,
+  .faq-page .category-btn:active,
+  .faq-page .help-button:active,
+  .scheduled-orders-page .scheduled-order-cancel:active,
+  .schedule-picker-option:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ==========================================================================
+   مراجعة بصرية أخيرة: من نحن والتواصل والشروط ونقطة قوائم الخصوصية.
+   القواعد محصورة في آخر الملف بنفس النهج، ومن غير أي تغيير في أي سلوك
+   أو محتوى.
+   ========================================================================== */
+
+/* من نحن: كروت الإحصائيات الرقم كبير وبراند في النص فوق التسمية،
+   وباقي كروت الشبكات نصها متوسّط زي محتواها */
+.صفحة-من-نحن .شبكة-أقسام .بطاقة-زجاجية {
+  text-align: center;
+}
+
+.صفحة-من-نحن .شبكة-أقسام .بطاقة-زجاجية:has(> h3):has(> p) {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.صفحة-من-نحن .شبكة-أقسام .بطاقة-زجاجية:has(> h3):has(> p) > p {
+  color: var(--brand);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  order: -1;
+  text-align: center;
+}
+
+.صفحة-من-نحن .شبكة-أقسام .بطاقة-زجاجية:has(> h3):has(> p) > h3 {
+  color: var(--mute);
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+/* من نحن: مسافة طبيعية بعد زرار الطلب لحد الفوتر، وحيّز الدوك العام
+   على الجوال بيتعادل جوه الصفحة دي بس */
+.صفحة-من-نحن {
+  padding-bottom: 0;
+}
+
+.صفحة-من-نحن .زر-اطلب-دلوقتي {
+  margin-bottom: 0;
+}
+
+@media (max-width: 899px) {
+  .صفحة-من-نحن {
+    margin-bottom: -64px;
+  }
+}
+
+/* التواصل: العمودان بيبدؤوا من فوق من غير تمدد، ومحتوى كروت المعلومات
+   متوسّط عموديًا وأفقيًا وبأيقونات بمقاس الأساس */
+.صفحة-التواصل .شبكة-أقسام {
+  align-items: start;
+}
+
+.صفحة-التواصل .بطاقة-زجاجية p {
+  text-align: center;
+}
+
+.صفحة-التواصل .معلومات-اتصال .بطاقة-زجاجية {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.صفحة-التواصل .أيقونة-كبيرة {
+  height: 40px;
+  width: 40px;
+}
+
+/* الشروط: لينك الدعم بلون البراند في الثيمين، ونقط القوائم جنب نصها
+   في الاتجاه الصح، والنص العادي بيبدأ من أول السطر على الجوال */
+.صفحة-الشروط .تواصل-للدعم a {
+  color: var(--brand-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.صفحة-الشروط .تواصل-للدعم li {
+  padding-inline-start: 24px;
+  padding-left: 0;
+  text-align: start;
+}
+
+.صفحة-الشروط .تواصل-للدعم li::before {
+  inset-inline-start: 4px;
+  left: auto;
+}
+
+@media (hover: hover) {
+  .صفحة-الشروط .تواصل-للدعم a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 768px) {
+  .صفحة-الشروط .بطاقة-زجاجية p {
+    text-align: start;
+  }
+}
+
+/* الخصوصية: نقط القائمة قريبة من نصها بلون البراند */
+.privacy-list {
+  padding-inline-start: 14px;
+}
+
+/* من نحن: نص الخطوات والأسباب متوسّط زي كروته، مش مبرر من قاعدة
+   صفحات تانية واصلة للنص على طول */
+.صفحة-من-نحن .شبكة-أقسام .بطاقة-زجاجية p {
+  text-align: center;
+}
+
+/* التواصل: وصف كروت المعلومات من غير هامش سفلي عشان المحتوى
+   يبقى متوسّط عموديًا فعلًا جوه الكارت */
+.صفحة-التواصل .معلومات-اتصال .بطاقة-زجاجية p {
+  margin: 0;
+}
+
+.privacy-list li::marker {
+  color: var(--brand);
+}
+
+/* الطلبات المجدولة في الدفع: قسم اختياري جوه نموذج الدفع، كارت المنتقي
+   المعرّف فوق هو الكارت نفسه، والنص المساعد بلون الأساس الهادي */
+.checkout-page .checkout-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  min-width: 0;
+}
+
+.checkout-page .checkout-schedule .schedule-picker {
+  min-width: 0;
+}
+
+/* توجل ميعاد التوصيل: اختيار واحد من اتنين، والمختار بلون البراند زي الأساس */
+.checkout-page .checkout-delivery-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.checkout-page .checkout-delivery-choice {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--sf-r-chip);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+}
+
+.checkout-page .checkout-delivery-choice-selected {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.checkout-page .checkout-delivery-choice:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .checkout-page .checkout-delivery-choice:not(.checkout-delivery-choice-selected):hover {
+    background: var(--soft);
+  }
+}
+
+.checkout-page .checkout-schedule-helper {
+  color: var(--mute);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* الأوقات والأرقام في سطور عربية تتعزل في الاتجاهين عشان ما تتلخبطش */
+.checkout-page .schedule-picker-option,
+.scheduled-orders-page .scheduled-order-date,
+.scheduled-orders-page .scheduled-order-slot,
+.scheduled-orders-page .scheduled-order-dishes {
+  unicode-bidi: isolate;
+}
+

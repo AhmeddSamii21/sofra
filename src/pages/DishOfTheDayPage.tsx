@@ -138,13 +138,13 @@ export default function DishOfTheDayPage({ onAddToCart }: DishOfTheDayPageProps)
       <p className="today-date">{todayDate}</p>
 
       <div className="today-dish-card">
-        <div className="badge">خصم 20%</div>
+        <div className="badge">خصم <bdi dir="ltr">20%</bdi></div>
         <h2>{todayDish.name}</h2>
         <p className="chef-name">الشيف: {todayDish.chef}</p>
         <p className="description">{todayDish.description}</p>
         <div className="price-container">
-          <span className="old-price">{todayDish.price} جنيه</span>
-          <span className="new-price">{todayDish.discountedPrice} جنيه</span>
+          <span className="old-price"><span dir="ltr">{todayDish.price} جنيه</span></span>
+          <span className="new-price"><span dir="ltr">{todayDish.discountedPrice} جنيه</span></span>
         </div>
         <p className="timer">
           {timeLeft === 'انتهى العرض' ? (
@@ -176,13 +176,13 @@ export default function DishOfTheDayPage({ onAddToCart }: DishOfTheDayPageProps)
       </div>
 
       <h2 className="section-title">قائمة الأسبوع</h2>
-      <div className="week-grid">
+      <div className="week-grid sf-stagger">
         {weeklyDishes.map((dish, index) => (
           <div key={dish.id} className={`dish-card ${index === todayIndex ? 'today' : ''}`}>
             <h3>{daysOfWeek[index]}</h3>
             <p>{dish.name}</p>
             <p className="card-chef">الشيف: {dish.chef}</p>
-            <p className="card-price">{dish.discountedPrice} جنيه</p>
+            <p className="card-price"><span dir="ltr">{dish.discountedPrice} جنيه</span></p>
           </div>
         ))}
       </div>

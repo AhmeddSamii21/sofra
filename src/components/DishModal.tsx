@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { SyntheticEvent } from 'react'
 import type { Chef, Dish } from '../data/chefs'
 import { HeartIcon } from './icons/index'
@@ -25,6 +25,14 @@ const DishModal = ({
   const [quantity, setQuantity] = useState(1)
   const ingredients: string[] = (dish as DishWithIngredients).ingredients ?? []
   const total = dish.price * quantity
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [onClose])
 
   const handleOverlayClick = (e: SyntheticEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {

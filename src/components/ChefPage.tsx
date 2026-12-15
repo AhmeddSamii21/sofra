@@ -6,11 +6,19 @@ import {
   type Chef,
   type Dish,
 } from '../data/chefs'
-import { chefImages, chefImageFallback } from '../data/chefImages'
+import { chefImageFallback } from '../data/chefImages'
+import DishArt from './sf/DishArt'
 import { HeartIcon, StarIcon } from './icons/index'
 import RatingStars from './RatingStars'
 import DishModal from './DishModal'
 import type { FavoritesState } from '../types'
+
+type DishKind = 'grill' | 'stuffed' | 'sweets' | 'breakfast' | 'salad' | 'feast'
+
+const kindForChefId = (id: number): DishKind => {
+  const map: Record<number, DishKind> = { 1: 'grill', 2: 'stuffed', 3: 'sweets', 4: 'breakfast', 5: 'salad', 6: 'feast', 7: 'sweets', 8: 'grill' }
+  return map[id] ?? 'feast'
+}
 
 interface ChefPageProps {
   chef: Chef
@@ -37,6 +45,8 @@ const ChefPage = ({
   const reviews = getChefReviews(chef)
   const averageRating = getChefAverageRating(chef)
   const femaleChef = [1, 3, 5, 7].includes(chef.id)
+  const tintIndex = (((chef.id - 1) % 6) + 6) % 6
+  const chefInitial = chef.name.trim().replace(/^الشيف\s+/, '').match(/[\u0621-\u064A]/)?.[0] ?? chef.name.trim().charAt(0)
   const isFavoriteDish = (dishName: string) =>
     favorites.dishes.some((dish) => dish.chefId === chef.id && dish.dishName === dishName)
 
@@ -110,20 +120,22 @@ const ChefPage = ({
   return (
     <section className="chef-page">
       <div className="chef-hero">
-        <img
-          className="chef-avatar"
-          src={chefImages[chef.id] ?? chefImageFallback}
-          alt={chef.name}
-          loading="lazy"
-          onError={handleImageError}
-        />
+        <div
+          className="chef-cover"
+          style={{ ['--cv' as string]: `var(--c${tintIndex})` }}
+          role="img"
+          aria-label={chef.name}
+        >
+          <DishArt kind={kindForChefId(chef.id)} />
+          <span className="chef-cover-badge" aria-hidden="true">{chefInitial}</span>
+        </div>
         <div className="chef-info">
           <h1 className="chef-name">{chef.name}</h1>
           <div className="chef-meta">
-            <span>{chef.area}</span>
-            <span>التقييم {averageRating.toFixed(1)}</span>
-            <span>{chef.deliveryTime}</span>
-            <span>ابتداءً من {chef.startingPrice} جنيه</span>
+            <span>{chef.area}</span>{' '}
+            <span>التقييم {averageRating.toFixed(1)}</span>{' '}
+            <span><bdi dir="rtl">{chef.deliveryTime}</bdi></span>{' '}
+            <span><bdi dir="rtl">ابتداءً من {chef.startingPrice} جنيه</bdi></span>
           </div>
           <p className="chef-signature">
             {femaleChef ? 'أشهر أطباقها' : 'أشهر أطباقه'}: {chef.signatureDish}
@@ -132,7 +144,7 @@ const ChefPage = ({
         </div>
       </div>
 
-      <div className="chef-dishes">
+      <div className="chef-dishes sf-stagger">
         <h2>الأطباق</h2>
                 {chef.dishes.map((dish) => {
           const favorite = isFavoriteDish(dish.name)
@@ -169,15 +181,15 @@ const ChefPage = ({
       <section className="reviews-section">
         <h2>التعليقات</h2>
         <div className="reviews-summary">
-          <span className="reviews-average">{averageRating.toFixed(1)}</span>
-          <RatingStars rating={averageRating} />
+          <span className="reviews-average">{averageRating.toFixed(1)}</span>{' '}
+          <RatingStars rating={averageRating} />{' '}
           <span className="reviews-count">{reviews.length} تعليق</span>
         </div>
-        <div className="reviews-list">
+        <div className="reviews-list sf-stagger">
           {reviews.map((review) => (
             <div key={review.id} className="review-card">
               <div className="review-card-header">
-                <span className="review-author">{review.author}</span>
+                <span className="review-author">{review.author}</span>{' '}
                 <RatingStars rating={review.rating} />
               </div>
               <p className="review-comment">{review.comment}</p>

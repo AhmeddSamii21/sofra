@@ -332,7 +332,7 @@ const ProfilePage = () => {
           )}
           
           {addresses.length > 0 && (
-            <div className="addresses-list">
+            <div className="addresses-list sf-stagger">
               {addresses.map((address) => (
                 <div key={address.id} className="address-card">
                   <div className="address-header">
@@ -384,7 +384,7 @@ const ProfilePage = () => {
         <section className="profile-section">
           <h2>طلباتي ({orders.length})</h2>
           {orders.length > 0 ? (
-            <div className="orders-summary">
+            <div className="orders-summary sf-stagger">
               {orders.slice(-3).map((order) => (
                 <div key={order.id} className="order-summary-card">
                   <div className="order-header">
@@ -445,7 +445,7 @@ const ProfilePage = () => {
               <p className="favorites-count">
                 لديك {favorites.dishes.length} طبق مفضل و {favorites.chefIds.length} شيف مفضل
               </p>
-              <div className="favorites-list">
+              <div className="favorites-list sf-stagger">
                 {favorites.dishes.slice(0, 5).map((dish, index) => (
                   <div key={index} className="favorite-item">
                     <PinIcon />

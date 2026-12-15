@@ -34,11 +34,11 @@ const OrdersPage = ({ orders, onBrowse }: OrdersPageProps) => {
           </button>
         </div>
       ) : (
-        <div className="orders-list">
+        <div className="orders-list sf-stagger">
           {orders.map((order) => (
             <div key={order.id} className="order-card">
               <div className="order-card-header">
-                <span className="order-number">{order.number}</span>
+                <span className="order-number">{order.number}</span>{' '}
                 <span className="order-status">{order.status === 'اتسلم' ? 'تم الاستلام' : order.status}</span>
               </div>
               <ul className="order-items">

@@ -94,7 +94,7 @@ const CartPage = ({
           </button>
         </p>
       )}
-      <div className="cart-items">
+      <div className="cart-items sf-stagger">
         {items.map((item) => {
           const chef = chefs.find((c) => c.id === item.chefId)
           const dish = chef?.dishes.find((d) => d.name === item.dishName)
@@ -145,12 +145,12 @@ const CartPage = ({
         })}
       </div>
       <aside className="cart-summary">
-        <p className="cart-subtotal">المجموع الفرعي: {pricing.subtotal} جنيه</p>
+        <p className="cart-subtotal"><span>المجموع الفرعي:</span><span>{pricing.subtotal} جنيه</span></p>
         {pricing.discount > 0 && (
-          <p className="cart-discount">خصم الكود {promoCode}: -{pricing.discount} جنيه</p>
+          <p className="cart-discount"><span>خصم الكود {promoCode}:</span><span>-{pricing.discount} جنيه</span></p>
         )}
-        <p className="cart-fee">رسوم التوصيل: {pricing.deliveryFee} جنيه</p>
-        <p className="cart-total">الإجمالي: {pricing.total} جنيه</p>
+        <p className="cart-fee"><span>رسوم التوصيل:</span><span>{pricing.deliveryFee} جنيه</span></p>
+        <p className="cart-total"><span>الإجمالي:</span><span>{pricing.total} جنيه</span></p>
         <button type="button" className="cart-actions" onClick={onCheckout}>
           إتمام الشراء
         </button>

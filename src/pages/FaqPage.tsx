@@ -169,7 +169,7 @@ const FaqPage = () => {
         </div>
 
         {/* FAQ Accordion */}
-        <div className="faq-accordion">
+        <div className="faq-accordion sf-stagger">
           {filteredFaqs.length > 0 ? (
             filteredFaqs.map((faq) => (
               <div key={faq.id} className="faq-item">

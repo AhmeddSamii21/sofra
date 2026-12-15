@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react' // تحديث شعار النشر
+import { useEffect, useRef, useState } from 'react' // تحديث شعار النشر
 import {
   chefs,
   getChefAverageRating,
@@ -9,8 +9,8 @@ import {
 import type { CartItem, Order, FavoritesState } from './types'
 import Header from './components/Header'
 import Footer from './components/Footer'
-import Hero from './components/Hero'
 import Categories from './components/Categories'
+import ChefFilters from './components/sf/ChefFilters'
 import FeaturedChefs from './components/FeaturedChefs'
 import ChefPage from './components/ChefPage'
 import CartPage from './components/CartPage'
@@ -35,6 +35,7 @@ import TermsPage from './pages/TermsPage'
 import ChefsPage from './pages/ChefsPage'
 import DishesPage from './pages/DishesPage'
 import PrivacyPage from './pages/PrivacyPage'
+import ScheduledOrdersPage from './pages/ScheduledOrdersPage'
 import { applyPromoCode } from './utils/pricing'
 import { demoTransactions, pointsRules, type PointsTransaction } from './data/points'
 
@@ -47,6 +48,7 @@ const RedirectTo = ({ to }: { to: string }) => {
   return null
 }
 import './App.css'
+import './styles/sofra-pages.css'
 
 const normalizeArabic = (value: string): string => {
   return value
@@ -139,26 +141,19 @@ function App() {
     }
   })
   const [reviewsVersion, setReviewsVersion] = useState(0)
-  const [toast, setToast] = useState('')
+  const [toast, setToast] = useState<{ id: number; message: string } | null>(null)
+  const toastSeqRef = useRef(0)
   const route = useHashRoute()
 
   useEffect(() => {
     if (route !== '/') setSearchQuery('')
   }, [route])
 
+  // كائن جديد في كل مرة يعني المؤقت بيبدأ من الأول حتى لو الرسالة اتكررت
   useEffect(() => {
     if (!toast) return
-    const timeout = window.setTimeout(() => setToast(''), 2800)
+    const timeout = window.setTimeout(() => setToast(null), 2500)
     return () => window.clearTimeout(timeout)
-  }, [toast])
-
-  useEffect(() => {
-    if (toast) {
-      const toastElement = document.querySelector('.toast')
-      if (toastElement) {
-        toastElement.classList.add('show')
-      }
-    }
   }, [toast])
 
   useEffect(() => {
@@ -195,7 +190,8 @@ function App() {
       }
       return [...current, { chefId, dishName, quantity }]
     })
-    setToast(`تمت إضافة ${dishName} إلى السلة`)
+    toastSeqRef.current += 1
+    setToast({ id: toastSeqRef.current, message: `تمت إضافة ${dishName} إلى السلة` })
   }
 
   const updateQuantity = (chefId: number, dishName: string, quantity: number) => {
@@ -330,6 +326,12 @@ function App() {
 
   const areas = Array.from(new Set(chefs.map((chef) => chef.area)))
 
+  const chefSortBy =
+    sortBy === 'delivery' ? 'fastest' : sortBy === 'price' ? 'cheapest' : sortBy === 'rating' ? 'rating' : ''
+  const handleChefSort = (value: string) => {
+    setSortBy(value === 'fastest' ? 'delivery' : value === 'cheapest' ? 'price' : value)
+  }
+
   const chefMatch = /^\/chef\/(\d+)$/.exec(route)
   const chef: Chef | undefined = chefMatch
     ? chefs.find((candidate) => candidate.id === Number(chefMatch[1]))
@@ -383,6 +385,10 @@ function App() {
 
     if (route === '/orders') {
       return <OrdersPage orders={orders} onBrowse={() => navigate('/dishes')} />
+    }
+
+    if (route === '/scheduled-orders') {
+      return <ScheduledOrdersPage />
     }
 
     if (route === '/track' || route === '/tracking') {
@@ -477,59 +483,57 @@ function App() {
     }
 
     return (
-      <>
-        <Hero searchValue={searchQuery} onSearch={setSearchQuery} />
-        <section className="browse-section">
-          <div className="browse-card">
-            <Categories selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
-            <div className="home-filters">
-              <label className="filter-field">
-                <span className="filter-label">المنطقة</span>
-                <select
-                  className="filter-select"
-                  value={areaFilter}
-                  onChange={(event) => setAreaFilter(event.target.value)}
-                  aria-label="المنطقة"
-                >
-                  <option value="الكل">كل المناطق</option>
-                  {areas.map((area) => (
-                    <option key={area} value={area}>
-                      {area}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label className="filter-field">
-                <span className="filter-label">الترتيب</span>
-                <select
-                  className="filter-select"
-                  value={sortBy}
-                  onChange={(event) => setSortBy(event.target.value)}
-                  aria-label="ترتيب النتائج"
-                >
-                  <option value="none">الترتيب الافتراضي</option>
-                  <option value="rating">الأعلى تقييماً</option>
-                  <option value="price">الأقل سعراً</option>
-                  <option value="delivery">الأسرع توصيلاً</option>
-                </select>
-              </label>
-            </div>
-          </div>
+      <div className="sf-chefs-page home-page">
+        <section className="sf-hero" id="home">
+          <span className="sf-orb sf-orb1" aria-hidden="true"></span>
+          <span className="sf-orb sf-orb2" aria-hidden="true"></span>
+          <span className="sf-orb sf-orb3" aria-hidden="true"></span>
+          <h1 className="sf-hero-title">وجبات منزلية طازجة</h1>
+          <p className="sf-hero-sub">أكل بيتي من شيفات في منطقتك، يوصلك سخن لحد البيت</p>
+          <form
+            className="sf-search home-search"
+            onSubmit={(event) => event.preventDefault()}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-4-4" />
+            </svg>
+            <input
+              type="search"
+              placeholder="ابحث عن طبق أو شيف..."
+              autoComplete="off"
+              aria-label="ابحث عن شيف أو طبق"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+            />
+            <button type="submit" className="home-search-btn">بحث</button>
+          </form>
         </section>
+
+        <Categories selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
+
+        <ChefFilters
+          areas={['الكل', ...areas]}
+          selectedArea={areaFilter}
+          onSelectArea={setAreaFilter}
+          sortBy={chefSortBy}
+          onSelectSort={handleChefSort}
+          count={filteredChefs.length}
+        />
+
         {filteredChefs.length > 0 ? (
           <FeaturedChefs
             chefs={filteredChefs}
             favorites={favorites}
             onChefClick={(id) => navigate(`/chef/${id}`)}
             onToggleFavoriteChef={toggleFavoriteChef}
-            onToggleFavoriteDish={toggleFavoriteDish}
           />
         ) : (
           <section className="empty-state">
             <p>لم نجد شيفاً أو طبقاً مطابقاً لبحثك</p>
           </section>
         )}
-      </>
+      </div>
     )
   }
 
@@ -538,11 +542,16 @@ function App() {
       <Header cartCount={cartCount} favoritesCount={favoritesCount} />
       <main>{renderPage()}</main>
       <Footer />
-      {toast && (
-        <div className="toast show" role="status" aria-live="polite">
-          {toast}
-        </div>
-      )}
+      <div className={`toast${toast ? ' show' : ''}`} role="status" aria-live="polite">
+        {toast && (
+          <span key={toast.id} className="toast-content">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+            <span>{toast.message}</span>
+          </span>
+        )}
+      </div>
     </div>
   )
 }

@@ -1,8 +1,8 @@
 import type { SyntheticEvent } from 'react'
-import { chefs, getChefAverageRating } from '../data/chefs'
-import { chefImages, chefImageFallback } from '../data/chefImages'
+import { chefs } from '../data/chefs'
+import { chefImageFallback } from '../data/chefImages'
 import { HeartIcon } from './icons/index'
-import RatingStars from './RatingStars'
+import ChefCard from './sf/ChefCard'
 import type { FavoritesState } from '../types'
 
 interface FavoritesPageProps {
@@ -57,40 +57,16 @@ const FavoritesPage = ({
           {favoriteChefs.length > 0 && (
             <div className="favorites-section">
               <h2 className="favorites-section-title">الشيفات المفضلة</h2>
-              <div className="favorites-list">
-                {favoriteChefs.map((chef) => (
-                  <div
+              <div className="favorites-grid sf-stagger">
+                {favoriteChefs.map((chef, index) => (
+                  <ChefCard
                     key={`chef-${chef.id}`}
-                    className="favorite-item"
-                    style={{ cursor: onChefClick ? 'pointer' : 'default' }}
-                    onClick={() => onChefClick?.(chef.id)}
-                  >
-                    <img
-                      className="favorite-item-photo"
-                      src={chefImages[chef.id] ?? chefImageFallback}
-                      alt={chef.name}
-                      loading="lazy"
-                      onError={handleImageError}
-                    />
-                    <div className="favorite-item-info">
-                      <p className="favorite-item-name">{chef.name}</p>
-                      <p className="favorite-item-meta">{chef.area}</p>
-                      <div className="favorite-item-rating">
-                        <RatingStars rating={getChefAverageRating(chef)} />
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      className="favorite-remove"
-                      onClick={(event) => {
-                        event.stopPropagation()
-                        onRemoveChef(chef.id)
-                      }}
-                    >
-                      <HeartIcon filled />
-                      إزالة
-                    </button>
-                  </div>
+                    chef={chef}
+                    index={index}
+                    isFavorite
+                    onOpen={(chefId) => onChefClick?.(chefId)}
+                    onToggleFavorite={onRemoveChef}
+                  />
                 ))}
               </div>
             </div>
@@ -99,30 +75,41 @@ const FavoritesPage = ({
           {favoriteDishes.length > 0 && (
             <div className="favorites-section">
               <h2 className="favorites-section-title">الأطباق المفضلة</h2>
-              <div className="favorites-list">
+              <div className="favorites-grid sf-stagger">
                 {favoriteDishes.map(({ chef, dish }) => (
-                  <div key={`dish-${chef.id}-${dish.name}`} className="favorite-item">
-                    <img
-                      className="favorite-item-photo"
-                      src={dish.photo}
-                      alt={dish.name}
-                      loading="lazy"
-                      onError={handleImageError}
-                    />
-                    <div className="favorite-item-info">
-                      <p className="favorite-item-name">{dish.name}</p>
-                      <p className="favorite-item-meta">{chef.name}</p>
-                      <p className="favorite-item-dish">{dish.price} جنيه</p>
+                  <article key={`dish-${chef.id}-${dish.name}`} className="sf-card favorite-dish-card">
+                    <div className="sf-cover">
+                      <img
+                        className="sf-cover-photo"
+                        src={dish.photo}
+                        alt={dish.name}
+                        loading="lazy"
+                        onError={handleImageError}
+                      />
                     </div>
                     <button
                       type="button"
-                      className="favorite-remove"
+                      className="sf-heart sf-heart-on favorite-remove-heart"
+                      aria-pressed={true}
+                      aria-label={`إزالة ${dish.name} من المفضلة`}
                       onClick={() => onRemoveDish(chef.id, dish.name)}
                     >
                       <HeartIcon filled />
-                      إزالة
                     </button>
-                  </div>
+                    <div className="sf-body">
+                      <h3 className="sf-chef-name">{dish.name}</h3>
+                      <div className="sf-meta">
+                        <span>{chef.name}</span>
+                      </div>
+                      <div className="sf-foot">
+                        <div className="sf-price">
+                          <span>من </span>
+                          <b className="sf-num"><bdi dir="ltr">{dish.price}</bdi></b>
+                          <small> جنيه</small>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>

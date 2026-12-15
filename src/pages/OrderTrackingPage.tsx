@@ -98,7 +98,7 @@ const OrderTrackingPage = () => {
             <h1>تتبع الطلب</h1>
 
             {orders.length > 0 ? (
-              <div className="orders-list">
+              <div className="orders-list sf-stagger">
                 {orders.map((order) => (
                   <div key={order.id} className="order-card" onClick={() => setSelectedOrder(order)}>
                     <div className="order-header">
@@ -148,7 +148,7 @@ const OrderTrackingPage = () => {
             </div>
 
             <div className="timeline">
-              <div className="timeline-steps">
+              <div className="timeline-steps sf-stagger">
                 {timelineSteps.map((step) => (
                   <div key={step.id} className={`timeline-step ${step.completed ? 'completed' : ''} ${step.current ? 'current' : ''}`}>
                     <div className="step-icon">

@@ -2,6 +2,13 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { chefs } from '../data/chefs'
 import { calculatePricing } from '../utils/pricing'
+import SchedulePicker from './SchedulePicker'
+import {
+  addScheduledOrder,
+  getDateLabel,
+  isValidDateValue,
+  TIME_SLOTS,
+} from '../utils/scheduledOrders'
 import type { CartItem, Order, OrderItem } from '../types'
 
 interface CheckoutPageProps {
@@ -27,12 +34,46 @@ const CheckoutPage = ({
   const [phone, setPhone] = useState('')
   const [address, setAddress] = useState('')
   const [area, setArea] = useState('')
-  const [deliveryDay, setDeliveryDay] = useState('اليوم')
-  const [deliveryTime, setDeliveryTime] = useState('2:00 مساءً')
+  // الاختيار الافتراضي «في أقرب وقت» من غير جدولة. تفعيل «جدولة الطلب» بيرجع
+  // اليوم والوقت للقيم الأولية، والرجوع لأقرب وقت بيلغي الجدولة خالص
+  const [wantsScheduled, setWantsScheduled] = useState(false)
+  const [scheduledDate, setScheduledDate] = useState('اليوم')
+  const [scheduledSlot, setScheduledSlot] = useState(TIME_SLOTS[0])
   const [error, setError] = useState('')
   const [placedOrder, setPlacedOrder] = useState<Order | null>(null)
 
-  const deliverySlot = `${deliveryDay} - ${deliveryTime}`
+  const hasScheduledChoice =
+    wantsScheduled && isValidDateValue(scheduledDate) && TIME_SLOTS.includes(scheduledSlot)
+
+  const handleSelectAsap = () => {
+    if (!wantsScheduled) return
+    setWantsScheduled(false)
+    setScheduledDate('اليوم')
+    setScheduledSlot(TIME_SLOTS[0])
+    setError('')
+  }
+
+  const handleSelectScheduled = () => {
+    if (wantsScheduled) return
+    setWantsScheduled(true)
+    setScheduledDate('اليوم')
+    setScheduledSlot(TIME_SLOTS[0])
+    setError('')
+  }
+
+  const handleScheduleDateChange = (value: string) => {
+    setScheduledDate(value)
+    setError('')
+  }
+
+  const handleScheduleSlotChange = (value: string) => {
+    setScheduledSlot(value)
+    setError('')
+  }
+
+  const deliverySlot = hasScheduledChoice
+    ? `${getDateLabel(scheduledDate)} - ${scheduledSlot}`
+    : 'في أقرب وقت'
 
   const subtotal = items.reduce((sum, item) => {
     const chef = chefs.find((c) => c.id === item.chefId)
@@ -64,10 +105,6 @@ const CheckoutPage = ({
       setError('الرجاء إدخال المنطقة')
       return
     }
-    if (!deliveryTime) {
-      setError('الرجاء اختيار وقت التوصيل')
-      return
-    }
     const order: Order = {
       id: `order-${Date.now()}`,
       number: `SF-${nextOrderNumber}`,
@@ -92,6 +129,23 @@ const CheckoutPage = ({
       total: pricing.total,
       discount: pricing.discount,
     }
+    if (hasScheduledChoice) {
+      try {
+        addScheduledOrder({
+          id: order.id,
+          dateValue: scheduledDate,
+          slot: scheduledSlot,
+          items: order.items.map((item) => ({
+            dishName: item.dishName,
+            quantity: item.quantity,
+            price: item.price,
+          })),
+          total: pricing.total,
+        })
+      } catch {
+        // تجاهل فشل تخزين الطلب المجدول، الطلب نفسه العادي بيكمل زي ما هو
+      }
+    }
     onPlaceOrder(order)
     setPlacedOrder(order)
   }
@@ -102,6 +156,11 @@ const CheckoutPage = ({
         <div className="order-confirm">
           <h2>تم استلام طلبك</h2>
           <p>رقم طلبك هو {placedOrder.number}</p>
+          {hasScheduledChoice && (
+            <p>
+              ميعاد التوصيل المجدول: <bdi>{placedOrder.deliverySlot}</bdi>
+            </p>
+          )}
           <p className="order-confirm-total">الإجمالي: {placedOrder.total} جنيه</p>
           <div className="order-confirm-actions">
             <a className="order-track-link" href="#/track">
@@ -135,7 +194,7 @@ const CheckoutPage = ({
       <h2 className="checkout-title">إتمام الشراء</h2>
       <aside className="cart-summary checkout-summary">
         <h3 className="checkout-summary-title">ملخص الطلب</h3>
-        <ul className="checkout-summary-items">
+        <ul className="checkout-summary-items sf-stagger">
           {items.map((item) => {
             const chef = chefs.find((c) => c.id === item.chefId)
             const dish = chef?.dishes.find((d) => d.name === item.dishName)
@@ -143,19 +202,21 @@ const CheckoutPage = ({
             return (
               <li key={`${item.chefId}-${item.dishName}`} className="checkout-summary-item">
                 <span className="checkout-summary-name">
-                  {item.dishName} × {item.quantity}
+                  {item.dishName} <bdi dir="rtl">× {item.quantity}</bdi>
+                </span>{' '}
+                <span className="checkout-summary-price">
+                  <bdi dir="ltr">{lineTotal}</bdi> جنيه
                 </span>
-                <span className="checkout-summary-price">{lineTotal} جنيه</span>
               </li>
             )
           })}
         </ul>
-        <p className="cart-subtotal">المجموع الفرعي: {pricing.subtotal} جنيه</p>
+        <p className="cart-subtotal"><span>المجموع الفرعي:</span><span>{pricing.subtotal} جنيه</span></p>
         {pricing.discount > 0 && (
-          <p className="cart-discount">خصم الكود {promoCode}: -{pricing.discount} جنيه</p>
+          <p className="cart-discount"><span>خصم الكود {promoCode}:</span><span>-{pricing.discount} جنيه</span></p>
         )}
-        <p className="cart-fee">رسوم التوصيل: {pricing.deliveryFee} جنيه</p>
-        <p className="cart-total">الإجمالي: {pricing.total} جنيه</p>
+        <p className="cart-fee"><span>رسوم التوصيل:</span><span>{pricing.deliveryFee} جنيه</span></p>
+        <p className="cart-total"><span>الإجمالي:</span><span>{pricing.total} جنيه</span></p>
       </aside>
       <form className="checkout-form" onSubmit={handleSubmit}>
         <div className="form-group">
@@ -219,34 +280,41 @@ const CheckoutPage = ({
             required
           />
         </div>
-        <div className="form-group">
-          <label className="form-label" htmlFor="deliveryDay">
-            يوم التوصيل
-          </label>
-          <select id="deliveryDay" className="form-input" value={deliveryDay} onChange={(e) => setDeliveryDay(e.target.value)}>
-            <option value="اليوم">اليوم</option>
-            <option value="غداً">غداً</option>
-          </select>
-        </div>
-        <div className="form-group">
-          <label className="form-label" htmlFor="deliveryTime">
-            وقت التوصيل
-          </label>
-          <select
-            id="deliveryTime"
-            className="form-input"
-            value={deliveryTime}
-            onChange={(e) => {
-              setDeliveryTime(e.target.value)
-              setError('')
-            }}
-            required
-          >
-            <option value="2:00 مساءً">2:00 مساءً</option>
-            <option value="4:00 مساءً">4:00 مساءً</option>
-            <option value="6:00 مساءً">6:00 مساءً</option>
-            <option value="8:00 مساءً">8:00 مساءً</option>
-          </select>
+        <div className="checkout-schedule" role="group" aria-labelledby="checkoutScheduleTitle">
+          <span className="form-label" id="checkoutScheduleTitle">
+            ميعاد التوصيل
+          </span>
+          <div className="checkout-delivery-toggle">
+            <button
+              type="button"
+              className={`checkout-delivery-choice${!wantsScheduled ? ' checkout-delivery-choice-selected' : ''}`}
+              aria-pressed={!wantsScheduled}
+              onClick={handleSelectAsap}
+            >
+              في أقرب وقت
+            </button>
+            <button
+              type="button"
+              className={`checkout-delivery-choice${wantsScheduled ? ' checkout-delivery-choice-selected' : ''}`}
+              aria-pressed={wantsScheduled}
+              onClick={handleSelectScheduled}
+            >
+              جدولة الطلب
+            </button>
+          </div>
+          {wantsScheduled && (
+            <>
+              <SchedulePicker
+                date={scheduledDate}
+                onDateChange={handleScheduleDateChange}
+                slot={scheduledSlot}
+                onSlotChange={handleScheduleSlotChange}
+              />
+              <p className="checkout-schedule-helper">
+                اليوم والوقت المختارين هما اللي هيتسجّلوا على الطلب المجدول.
+              </p>
+            </>
+          )}
         </div>
         {error && <p className="form-error">{error}</p>}
         <button type="submit" className="cart-actions">

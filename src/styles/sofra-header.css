@@ -1,0 +1,358 @@
+﻿/* ترويسة سفرة - أسلوب زجاجي مع شريط سفلي للجوال */
+.sf-top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+  margin-inline: 0;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+
+.sf-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  color: inherit;
+  text-decoration: none;
+}
+.sf-logo img {
+  width: 38px;
+  height: 38px;
+  display: block;
+  border-radius: 12px;
+}
+.sf-logo b {
+  font-size: 24px;
+  color: var(--brand);
+}
+
+.sf-menu {
+  display: none;
+  position: relative;
+  margin-inline: auto;
+  gap: 2px;
+  padding: 5px;
+  border-radius: 30px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  align-items: center;
+}
+.sf-menu a,
+.sf-more summary {
+  position: relative;
+  z-index: 1;
+  padding: 6px 16px;
+  border-radius: 24px;
+  font-weight: 500;
+  color: var(--mute);
+  transition: color 0.25s;
+  text-decoration: none;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+}
+.sf-menu a:hover,
+.sf-menu a[aria-current="page"],
+.sf-more[open] > summary,
+.sf-more summary:hover {
+  color: var(--ink);
+}
+.sf-more summary::-webkit-details-marker { display: none; }
+.sf-pill {
+  position: absolute;
+  z-index: 0;
+  top: 5px;
+  bottom: 5px;
+  border-radius: 24px;
+  background: var(--soft);
+  transition: inset-inline-start 0.35s cubic-bezier(0.3, 1.3, 0.5, 1), width 0.35s cubic-bezier(0.3, 1.3, 0.5, 1);
+  pointer-events: none;
+}
+
+.sf-acts {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+  align-items: center;
+}
+.sf-menu + .sf-acts {
+  margin-inline-start: 0;
+}
+.sf-ib {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  transition: transform 0.15s;
+  color: var(--ink);
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+.sf-ib:active { transform: scale(0.9); }
+.sf-ib svg { width: 21px; height: 21px; }
+.sf-ib[aria-current="page"] {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+}
+.sf-badge {
+  position: absolute;
+  top: -4px;
+  inset-inline-end: -4px;
+  min-width: 19px;
+  height: 19px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: #fff;
+  font: 700 11px/19px 'Readex Pro', sans-serif;
+  text-align: center;
+  padding: 0 5px;
+  border: 2px solid var(--bg);
+}
+.sf-bump { animation: sf-bump 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+/* قائمة المزيد */
+.sf-more { position: relative; }
+.sf-more summary.sf-more-active {
+  color: var(--ink);
+  background: var(--soft);
+}
+.sf-more-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  inset-inline-start: 0;
+  min-width: 220px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  gap: 2px;
+  z-index: 30;
+}
+.sf-more-menu a {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+}
+.sf-more-menu a:hover,
+.sf-more-menu a:focus-visible {
+  background: var(--soft);
+  color: var(--brand);
+}
+.sf-more-menu a.sf-more-link-active {
+  background: var(--soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* الشريط السفلي للجوال */
+.sf-dock {
+  position: fixed;
+  z-index: 110;
+  inset-inline: max(14px, env(safe-area-inset-left, 0px));
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  max-width: 520px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px;
+  border-radius: 32px;
+  background: var(--surface);
+  box-shadow: 0 14px 30px -12px #5a1c0a66, 0 0 0 1px var(--line);
+}
+.sf-dock a,
+.sf-dock-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 3px 0;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mute);
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+.sf-ni {
+  width: 52px;
+  height: 32px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  transition: background 0.3s, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.sf-dock svg { width: 22px; height: 22px; }
+.sf-dock a[aria-current="page"],
+.sf-dock-btn.sf-dock-active { color: var(--ink); }
+.sf-dock a[aria-current="page"] .sf-ni,
+.sf-dock-btn.sf-dock-active .sf-ni {
+  background: var(--brand);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* ورقة المزيد للجوال */
+.sf-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 115;
+  background: rgb(0 0 0 / 0.35);
+}
+.sf-sheet {
+  position: absolute;
+  inset-inline: 14px;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  max-width: 520px;
+  margin-inline: auto;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+  animation: sf-sheet-in 0.22s ease-out;
+}
+.sf-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+}
+.sf-sheet-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.sf-sheet-close {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--ink);
+  border: 0;
+  cursor: pointer;
+}
+.sf-sheet-close svg { width: 20px; height: 20px; }
+.sf-sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  overflow-y: auto;
+  padding-top: 4px;
+}
+.sf-sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.sf-sheet-item:active { transform: scale(0.98); }
+.sf-sheet-item-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+.sf-sheet-icon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  color: var(--brand);
+}
+.sf-sheet-item-active .sf-sheet-icon {
+  background: rgb(255 255 255 / 0.22);
+  color: #fff;
+}
+.sf-sheet-icon svg { width: 24px; height: 24px; }
+
+@keyframes sf-sheet-in {
+  from { transform: translateY(18px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* مساحة أسفل الصفحة حتى لا يغطي الشريط المحتوى */
+@media (max-width: 899px) {
+  .sf-acts .sf-ib-fav { display: none; }
+
+  .app main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .app .footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 430px) {
+  .sf-top {
+    gap: 6px;
+    padding-inline: max(10px, env(safe-area-inset-left, 0px)) max(10px, env(safe-area-inset-right, 0px));
+  }
+  .sf-logo { gap: 6px; }
+  .sf-logo img { width: 32px; height: 32px; }
+  .sf-logo b { font-size: 20px; }
+  .sf-acts { gap: 6px; }
+}
+
+@media (min-width: 900px) {
+  .sf-dock { display: none; }
+  .sf-sheet-backdrop { display: none; }
+  .sf-menu { display: flex; }
+  .app main { padding-bottom: 28px; }
+}
+
+@keyframes sf-bump {
+  40% { transform: scale(1.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-pill,
+  .sf-ib,
+  .sf-ni,
+  .sf-badge,
+  .sf-sheet {
+    animation: none !important;
+    transition: none !important;
+  }
+}

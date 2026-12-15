@@ -1,0 +1,125 @@
+/* Scoped to .scheduled-orders-page so this page cannot affect the rest of the app */
+.scheduled-orders-page{
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background-color: var(--bg-color, #fff);
+  color: var(--text-color, #333);
+}
+.scheduled-orders-page .container{
+  max-width: 800px;
+  margin: 0 auto;
+}
+.scheduled-orders-page h1{
+  text-align: center;
+  color: var(--text-color, #333);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+.scheduled-orders-page .scheduled-orders-list{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.scheduled-orders-page .scheduled-order-card{
+  background-color: var(--card-bg, #f9f9f9);
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow, 0 2px 8px rgba(0, 0, 0, 0.1));
+  transition: var(--transition, all 0.3s ease);
+}
+.scheduled-orders-page .scheduled-order-card:hover{
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+.scheduled-orders-page .scheduled-order-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.scheduled-orders-page .scheduled-order-date{
+  font-weight: bold;
+  color: var(--primary-color, #ff5722);
+  font-size: 1.1rem;
+}
+.scheduled-orders-page .scheduled-order-slot{
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--primary-color, #ff5722);
+  border: 1px solid var(--primary-color, #ff5722);
+  background-color: rgba(255, 87, 34, 0.1);
+}
+.scheduled-orders-page .scheduled-order-dishes{
+  color: var(--text-color, #333);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+.scheduled-orders-page .scheduled-order-footer{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border-color, #e0e0e0);
+  padding-top: 0.75rem;
+}
+.scheduled-orders-page .scheduled-order-total{
+  font-weight: bold;
+  color: var(--primary-color, #ff5722);
+  font-size: 1.1rem;
+}
+.scheduled-orders-page .scheduled-order-cancel{
+  background-color: var(--primary-color, #ff5722);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: var(--transition, all 0.3s ease);
+}
+.scheduled-orders-page .scheduled-order-cancel:hover{
+  background-color: var(--secondary-color, #ff7043);
+}
+.scheduled-orders-page .scheduled-orders-empty{
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-light, #666);
+  font-size: 1.2rem;
+  background-color: var(--card-bg, #f9f9f9);
+  border: 1px dashed var(--border-color, #e0e0e0);
+  border-radius: 12px;
+}
+@media (max-width: 768px){
+  .scheduled-orders-page{
+    padding: 1.5rem 0.75rem;
+  }
+  .scheduled-orders-page h1{
+    font-size: 1.7rem;
+    margin-bottom: 1.5rem;
+  }
+  .scheduled-orders-page .scheduled-order-header{
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+  .scheduled-orders-page .scheduled-order-footer{
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+@media (max-width: 390px){
+  .scheduled-orders-page{
+    padding: 1rem 0.5rem;
+  }
+  .scheduled-orders-page h1{
+    font-size: 1.5rem;
+  }
+  .scheduled-orders-page .scheduled-order-card{
+    padding: 1rem 1.25rem;
+  }
+}

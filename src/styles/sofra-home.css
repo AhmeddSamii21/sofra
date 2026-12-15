@@ -1,0 +1,57 @@
+/* الصفحة الرئيسية - ستايل سفرة (بادئة home-)
+   الهيرو والفلاتر والكروت نفس كلاسات صفحة الشيفات (sf-)،
+   وهنا بس مسافات الأقسام وزرار البحث في الهيرو. */
+
+/* زرار البحث جوه هيرو الصفحة الرئيسية */
+.home-search-btn {
+  flex: none;
+  height: 38px;
+  padding-inline: 20px;
+  border: 0;
+  border-radius: 19px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.home-search-btn:active { transform: scale(0.95); }
+.home-search-btn:focus-visible { outline: 3px solid var(--saffron); outline-offset: 2px; }
+
+/* مسافات الأقسام: إيقاع واضح بين الهيرو والفئات والفلاتر والشبكة */
+.home-categories { margin-top: 28px; }
+.home-categories h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  color: var(--ink);
+}
+.home-page .sf-bar { margin-top: 24px; margin-bottom: 0; }
+.home-featured { margin-top: 28px; }
+.home-featured h2 {
+  position: relative;
+  width: 100%;
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 28px;
+  color: var(--ink);
+}
+.home-featured h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: 50%;
+  transform: translateX(50%);
+  width: 60px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--brand), var(--brand-2));
+}
+.home-page .empty-state { margin-top: 28px; }
+
+/* صف الفئات: بيلتف من غير ما يتقص في النص، والحالة المختارة برتقالية في الوضعين */
+.home-page .pills { padding: 4px 2px 10px; }
+.home-page .pill.active { background: var(--brand); color: var(--on-brand); }
+
+/* الترتيب في الرئيسية زي الشيفات بالظبط: المختار برتقالي بنص أبيض بالوضعين */
+.home-page .sf-seg button { color: var(--ink-2); }
+.home-page .sf-seg button[aria-pressed="true"] { background: var(--brand); color: var(--on-brand); }

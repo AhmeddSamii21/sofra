@@ -239,14 +239,14 @@ const ChefDashboardPage = () => {
 
         <section className="orders-section">
           <h2>الطلبات</h2>
-          <div className="orders-list">
+          <div className="orders-list sf-stagger">
             {orders.map((order) => {
               const lineTotal = order.items.reduce((sum, item) => sum + item.price * item.quantity, 0);
               return (
                 <div key={order.id} className="order-card">
                   <div className="order-header">
                     <div className="order-info">
-                      <span className="order-number">طلب {order.number}</span>
+                      <span className="order-number">طلب <bdi dir="ltr">{order.number}</bdi></span>{' '}
                       <span className="order-customer">{order.customerName}</span>
                     </div>
                     <div className="order-dishes">
@@ -294,7 +294,7 @@ const ChefDashboardPage = () => {
 
         <section className="dishes-section">
           <h2>أطباق الشيف</h2>
-          <div className="dishes-list">
+          <div className="dishes-list sf-stagger">
             {dishes.map((dish) => (
               <div key={dish.id} className="dish-card">
                 <div className="dish-info">
@@ -330,7 +330,7 @@ const ChefDashboardPage = () => {
               <span>{chefReviews.length} تقييم</span>
             </div>
           </div>
-          <div className="reviews-list">
+          <div className="reviews-list sf-stagger">
             {chefReviews.map((review) => (
               <div key={review.id} className="review-card">
                 <div className="review-header">

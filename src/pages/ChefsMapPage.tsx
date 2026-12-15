@@ -142,18 +142,18 @@ const ChefsMapPage: React.FC = () => {
           <div className="بطاقة-زجاجية">
             <h2>الشيفات في {selectedArea === 'الكل' ? 'جميع المناطق' : selectedArea}</h2>
             {filteredChefs.length > 0 ? (
-              <div className="شيفات-قائمة">
+              <div className="شيفات-قائمة sf-stagger">
                 {filteredChefs.map((chef) => (
                   <div key={chef.id} className="شيف-بطاقة">
                     <div className="شيف-معلومات">
                       <h3 className="اسم-شيف">{chef.name}</h3>
                       <div className="منطقة-شيف">المنطقة: {chef.area}</div>
-                      <div className="تقييم-شيف">التقييم: {getChefAverageRating(chef).toFixed(1)}</div>
+                      <div className="تقييم-شيف">التقييم:{' '}<bdi dir="ltr">{getChefAverageRating(chef).toFixed(1)}</bdi></div>
                       <div className="طبق-مميز">طبق مميز: {chef.signatureDish}</div>
                     </div>
                     <div className="شيف-تفاصيل">
-                      <div className="سعر-بداية">من {chef.startingPrice} جنيه</div>
-                      <div className="وقت-توصيل">{chef.deliveryTime}</div>
+                      <div className="سعر-بداية"><bdi dir="rtl">من {chef.startingPrice} جنيه</bdi></div>
+                      <div className="وقت-توصيل"><bdi dir="rtl">{chef.deliveryTime}</bdi></div>
                     </div>
                   </div>
                 ))}

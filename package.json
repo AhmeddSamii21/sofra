@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "check:overflow": "node scripts/check-overflow.mjs",
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
@@ -21,6 +22,7 @@
     "@vitejs/plugin-react": "^6.3.0",
     "gh-pages": "^6.3.0",
     "oxlint": "^1.94.0",
+    "playwright": "^1.66.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
   }

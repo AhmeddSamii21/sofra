@@ -1,0 +1,49 @@
+/* Scoped to .schedule-picker so this component cannot affect the rest of the app */
+.schedule-picker{
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background-color: var(--card-bg, #f9f9f9);
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow, 0 2px 8px rgba(0, 0, 0, 0.1));
+}
+.schedule-picker-group{
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.schedule-picker-label{
+  margin: 0;
+  color: var(--text-light, #666);
+  font-size: 0.95rem;
+}
+.schedule-picker-options{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.schedule-picker-option{
+  background-color: var(--bg-color, #fff);
+  color: var(--text-color, #333);
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition, all 0.3s ease);
+}
+.schedule-picker-option:hover{
+  border-color: var(--primary-color, #ff5722);
+}
+.schedule-picker-option-selected{
+  background-color: var(--primary-color, #ff5722);
+  border-color: var(--primary-color, #ff5722);
+  color: white;
+}
+@media (max-width: 768px){
+  .schedule-picker{
+    padding: 1rem;
+  }
+}

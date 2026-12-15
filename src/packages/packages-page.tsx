@@ -39,7 +39,7 @@ const PackagesPage: React.FC = () => {
     <div className="packages-container">
       <h1 className="packages-title">الباقات الجاهزة</h1>
       
-      <div className="packages-grid">
+      <div className="packages-grid sf-stagger">
         {packagesData.map((pkg) => (
           <div key={pkg.id} className="package-card">
             <div className="package-header">

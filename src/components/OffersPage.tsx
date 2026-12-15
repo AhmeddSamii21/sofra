@@ -68,14 +68,14 @@ const OffersPage = ({ onApplyPromo }: OffersPageProps) => {
             <div className="offer-footer">
               {offer.code ? (
                 <>
-                  <span className="offer-code">{offer.code}</span>
+                  <span className="offer-code">{offer.code}</span>{' '}
                   <button type="button" className="offer-cta" onClick={() => handleApply(offer.code!)}>
                     {appliedCode === offer.code ? 'تم التطبيق' : offer.cta}
                   </button>
                 </>
               ) : (
                 <>
-                  <span className="offer-code">عرض خاص</span>
+                  <span className="offer-code">عرض خاص</span>{' '}
                   <button type="button" className="offer-cta" onClick={() => { window.location.hash = '#/packages' }}>
                     {offer.cta}
                   </button>

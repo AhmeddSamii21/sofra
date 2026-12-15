@@ -133,7 +133,7 @@ const PointsPage: React.FC = () => {
 
       <div className="points-section">
         <h3 className="section-title">آخر المعاملات</h3>
-        <div className="transactions-list">
+        <div className="transactions-list sf-stagger">
           {transactions.map((transaction) => (
             <div key={transaction.id} className="transaction-item">
               <div className="transaction-info">
@@ -141,8 +141,7 @@ const PointsPage: React.FC = () => {
                 <span className="transaction-date">{formatTransactionDate(transaction.date)}</span>
               </div>
               <div className={`transaction-points ${transaction.type}`}>
-                {transaction.points > 0 ? '+' : ''}
-                {transaction.points} نقطة
+                <span dir="ltr">{transaction.points > 0 ? '+' : ''}{transaction.points} نقطة</span>
               </div>
             </div>
           ))}
@@ -151,7 +150,7 @@ const PointsPage: React.FC = () => {
 
       <div className="points-section">
         <h3 className="section-title">الجوائز المتاحة للاستبدال</h3>
-        <div className="rewards-grid">
+        <div className="rewards-grid sf-stagger">
           {rewards.map((reward) => (
             <div key={reward.id} className="reward-card">
               <div className="reward-header">
@@ -161,7 +160,7 @@ const PointsPage: React.FC = () => {
               <p className="reward-description">{reward.description}</p>
               <button
                 type="button"
-                className={`reward-button ${isRewardRedeemed(reward.id) ? 'redeemed' : ''}`}
+                className={`reward-button ${isRewardRedeemed(reward.id) ? 'redeemed' : ''} ${!canRedeemReward(reward.id) && !isRewardRedeemed(reward.id) ? 'unavailable' : ''}`}
                 onClick={() => handleRedeemReward(reward.id)}
                 disabled={isRewardRedeemed(reward.id)}
               >
@@ -178,7 +177,7 @@ const PointsPage: React.FC = () => {
 
       <div className="points-section">
         <h3 className="section-title">كيف تكسب نقاط؟</h3>
-        <div className="steps-list">
+        <div className="steps-list sf-stagger">
           <div className="step-item">
             <div className="step-number">1</div>
             <div className="step-content">

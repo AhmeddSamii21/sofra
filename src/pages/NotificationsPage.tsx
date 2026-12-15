@@ -174,7 +174,7 @@ const NotificationsPage = () => {
           </button>
         </div>
 
-        <div className="notifications-list">
+        <div className="notifications-list sf-stagger">
           {sortedNotifications.length > 0 ? (
             sortedNotifications.map((notification) => (
               <div
